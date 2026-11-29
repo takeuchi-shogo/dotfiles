@@ -65,14 +65,14 @@ Codex (GPT系) は `apply_patch` 形式に最適化されているが、`str_rep
 
 ## トークン予算による実装委譲
 
-長時間セッションや並列セッションで Claude のトークン消費が大きい場合、重い実装タスクを Codex に委譲してトークンを分散する。
+実装の既定の委譲先は Sonnet subagent (グローバル CLAUDE.md「モデル役割の徹底」)。以下は、それに加えて Codex にトークンを分散したい場合の選択肢。
 
 | 状況 | アクション |
 |------|----------|
 | セッション後半で大きな実装が残っている | `codex exec` で実装を委譲し、Claude はレビュー・統合に集中 |
-| 並列セッションが 3+ 同時稼働中 | 新規の実装タスクは Codex に委譲を優先 |
-| Plan は完成、実装が機械的 | Plan を `codex exec -p` に渡して実装を委譲 |
-| **新規実装が100行超の見込み** | Codex に委譲を優先（Claude の3-4倍のトークン消費を回避） |
+| 並列セッションが 3+ 同時稼働中 | 新規の実装タスクを Codex に委譲してよい |
+| Plan は完成、実装が機械的 | 下の「委譲方法」の形で Plan ファイルを `codex exec` に渡して実装を委譲 |
+| **新規実装が100行超の見込み** | Codex への委譲を検討する（Claude の3-4倍のトークン消費を回避） |
 | **テストコード生成が主タスク** | Codex が得意領域（Terminal-Bench 77.3%）。テスト生成は委譲優先 |
 
 **コスト根拠**: 同一タスクで Claude は Codex の3〜4倍のトークンを消費する（Figmaプラグイン: 4.2倍、API統合: 3.6倍）。Rate Limit 制では実装オフロードの効果が特に大きい。
@@ -94,7 +94,7 @@ Claude はプラン策定・レビュー・統合の上流/下流を担当し、
 | タスク性質 | 推奨先 | 理由 |
 |-----------|--------|------|
 | fix / debug / root-cause | Codex | 深い推論が必要。reasoning effort: high〜xhigh |
-| feat / refactor / large-scope | Gemini | 広いコンテキストが必要。1M ウィンドウ活用 |
+| large-scope の読解・分析 | Gemini | 広いコンテキストが必要。1M ウィンドウ活用（実装は Sonnet、構造判断は Fable: CLAUDE.md） |
 | review / security | Codex + Claude | 多角的検証。異種シグナルの組み合わせ |
 | docs / config / small-edit | Claude 直接 | 委譲のオーバーヘッドが利益を上回る |
 
