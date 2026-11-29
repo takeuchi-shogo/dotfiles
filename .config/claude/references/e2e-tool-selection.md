@@ -54,8 +54,8 @@ npx agent-browser             # コールドスタートなし
 
 全ての E2E ツールの共通原則: アクセシビリティツリー経由で UI 操作。
 - Web: agent-browser
-- Mobile: mobile-mcp / XcodeBuild MCP
-- Desktop: Terminator (Windows) / macos-ui-automation-mcp (macOS)
+- モバイル: mobile-mcp / XcodeBuild MCP
+- デスクトップ: Terminator (Windows) / macos-ui-automation-mcp (macOS)
 - CLI: stdout/stderr (bats-core / pexpect)
 
 ## API/バックエンド E2E: Hurl

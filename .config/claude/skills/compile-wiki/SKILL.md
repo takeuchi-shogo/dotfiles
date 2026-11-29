@@ -14,7 +14,7 @@ metadata:
 disable-model-invocation: true
 ---
 
-# /compile-wiki — Research Wiki Compiler
+# /compile-wiki: リサーチ wiki コンパイラ
 
 docs/research/ の 130+ 分析レポートを概念ベースの wiki にコンパイルする。
 

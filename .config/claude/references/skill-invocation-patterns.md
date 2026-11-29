@@ -3,7 +3,7 @@ status: active
 last_reviewed: 2026-04-23
 ---
 
-# Skill Invocation Patterns
+# Skill 呼び出しパターン
 
 > 出典: Garry Tan "Thin Harness, Fat Skills" 原則 1 + 10（Recipes, Not Orders / Same Process, Different World）
 > 紐付け: `skill-writing-principles.md` 原則 1, 3.5
@@ -108,7 +108,7 @@ skill を書くときは以下の 3 つを分けて記述する:
 
 ## アンチパターン
 
-| # | ❌ Don't | ✅ Do Instead |
+| # | ❌ やらない | ✅ 代わりにやる |
 |---|---------|--------------|
 | 1 | Process が変わるのに同じ skill 名で分岐 | 別 skill に split する |
 | 2 | Parameters を frontmatter に仕様化して形式を太らせる | skill 本文の Usage セクションで宣言する |

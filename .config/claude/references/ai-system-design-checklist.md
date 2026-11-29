@@ -17,7 +17,7 @@ AI/RAG システムの設計・レビュー時に使用するセルフチェッ�
 
 - [ ] RAG vs Fine-tuning vs Long-context LLM の選択根拠は明確か？
 - [ ] RAG の6つの失敗モードのうち、どれが最も起きやすいか特定したか？
-  - Retrieval fails / Chunk size mismatch / Semantic gap / Multi-hop / Temporal / LLM ignores context
+  - 検索の失敗 (Retrieval fails) / Chunk size の不一致 / 意味のずれ (Semantic gap) / Multi-hop / 時間的な食い違い (Temporal) / LLM がコンテキストを無視する
 - [ ] Embedding モデルの選定基準（dimensionality, domain適合性, pooling strategy）は検討したか？
 - [ ] Chunk size は適切か？（小さすぎ: 50-100 tokens → ノイズ、大きすぎ: 2000+ → 精度低下）
   - 推奨: 512 tokens + 64 overlap から開始、Context Precision@5 で評価
@@ -146,7 +146,7 @@ Retrieval metrics (Recall@K) が低い？
     → NO: 回答品質は OK
 ```
 
-### Hybrid Retrieval Architecture
+### ハイブリッド検索の構成
 ```
 Index: Recursive split (512 tok) → Dense embed (BGE-large) + BM25 index
 Query: LLM rewrite → Dense top-20 + BM25 top-20 → RRF (0.3/0.7) → Cross-encoder re-rank → top-5
@@ -159,7 +159,7 @@ Guard: Drop cosine < 0.65, deduplicate, trim to context window
 3. Recall 不足 → domain triplets で fine-tune
 4. 次元柔軟性 → MRL (Matryoshka) embeddings
 
-### Cosine vs Dot Product
+### cosine と dot product の使い分け
 - 非正規化ベクトル → cosine（長さバイアス除去）
 - L2正規化済み → dot product（高速、cosine と等価）
 - 実用: Index 時に L2-norm → dot product = cosine at zero cost

@@ -3,7 +3,7 @@ status: reference
 last_reviewed: 2026-05-23
 ---
 
-# Claude Skill Inventory
+# Claude skill 一覧
 
 Claude Code の skill を、常用すべき core と必要時だけ使う optional に分ける。
 
@@ -81,7 +81,7 @@ workflow 自体を改善するときに使う。
 | obsidian-knowledge | tool-wrapper | MCP-Enhance |
 | obsidian-content | generator | Doc |
 
-## Default Guidance
+## 既定の指針
 
 - まず `Core Workflow` の skill で足りるか確認する
 - domain skill は task が明確に一致したときだけ使う
@@ -90,7 +90,7 @@ workflow 自体を改善するときに使う。
 - **件数カウント**: `origin: external`（例: imozuru）は native ではなく installed 側。現状の目安は native ~57 + installed 65 = 122
 - **Category 偏りチェック**: 1 tier に Reference / Doc / MCP-Enhance のいずれかが集中していたら抽象階層を見直す
 
-## Relationships (SkillNet)
+## skill 間の関係 (SkillNet)
 
 スキル間の形式的関係。[arXiv:2603.04448](https://arxiv.org/abs/2603.04448) SkillNet ontology に基づく。
 skill-audit の conflict 検出と triage-router のスキル選択に使用。
@@ -152,13 +152,13 @@ skill-audit の conflict 検出と triage-router のスキル選択に使用。
 - **`compose_with`** 関係にあるスキルは、連鎖実行を検討する
 - **`similar_to` と `conflicts_with` の違い**: similar は同時使用可能だが冗長、conflicts は同時有効化が禁止（設計指針が矛盾）
 
-## Capability Coverage
+## Capability の網羅状況
 
 各 agent/skill が行使する atomic capability のマッピング。
 5 capability は [arXiv:2604.05013](https://arxiv.org/abs/2604.05013) の SE 分解に基づく。
 Codex 批評: atomicity は skill 層ではなく agent/capability 層に課す。
 
-| Capability | Primary Agent(s) | Supporting Skill(s) |
+| Capability | 主担当の Agent | 補助の Skill |
 |------------|-------------------|---------------------|
 | **Localization** (バグ・修正箇所の特定) | debugger, Explore | check-health |
 | **Editing** (コード修正・生成) | （直接実装） | epd, rpi, spike, frontend-design |
@@ -172,7 +172,7 @@ Codex 批評: atomicity は skill 層ではなく agent/capability 層に課す�
 - 1 capability に複数の agent が存在するのは正常（粒度・専門性が異なる）
 - capability カバレッジの偏りは skill-audit で検出する
 
-## Pattern Distribution
+## Pattern の分布
 
 > 2026-09 の skill 退役 (PR #252 / batch 2) より前の集計。件数・例示には退役済みの skill を含む。
 

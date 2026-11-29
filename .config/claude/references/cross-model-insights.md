@@ -44,7 +44,7 @@ HACRL (Heterogeneous Agent Collaborative RL) の双方向知識転移に基づ�
 
 ---
 
-## Model Empathy (Same-Model Pairing)
+## Model Empathy (同一モデルの組み合わせ)
 
 > AutoAgent (kevinrgu/autoagent, 2026-04): 同じモデルをメタ/タスクの両方に使うと最も効果的。
 > メタエージェントは自身の推論傾向を暗黙的に理解しているため、タスクエージェントの失敗モードを
@@ -189,7 +189,7 @@ MTI の理論的基盤: Agent = Core (architecture + trained weights) + Shell (s
 
 出典: 逆瀬川 "Coding Agent Workflow 2026" — AI on AI Review セクション
 
-## Harness Optimization Strategy Comparison
+## harness 最適化戦略の比較
 
 | 特性 | Meta-Harness (Lee+ 2026) | DGM-H / Hyperagents (arXiv:2603.19461) |
 |------|--------------------------|----------------------------------------|
@@ -203,7 +203,7 @@ MTI の理論的基盤: Agent = Core (architecture + trained weights) + Shell (s
 
 > 出典: Neural AVB ブログ記事 "Meta-Harness - Automated model harness optimization" (2026-04) の比較分析。AutoEvolve は両方の戦略を状況に応じて使い分ける: 通常改善 → Meta-Harness 方式、飽和検出後 → DGM-H 方式。
 
-## Cross-Domain Transfer Candidates
+## ドメイン間で転用できる候補
 
 > Hyperagents (arXiv:2603.19461): ドメイン固有の改善パターンが別ドメインに60-80%転移する。
 > `scripts/learner/cross-domain-mapper.py` の出力を手動レビューし、有効な転移候補をここに記録する。

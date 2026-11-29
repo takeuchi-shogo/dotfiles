@@ -323,7 +323,7 @@ agent.md / SKILL.md の 3 種の境界記述は完全に直交する。重複さ
 | 4 agent 限定 | 30 日後 friction-events で「対象外 agent で escalation すべき事案」が 1 件以上 → Tier 2 拡大 | 2026-06-16 |
 | Prompt-only enforcement | 「rubric にあったが踏んだ」事案 1 件以上 → 静的 lint hook 別 plan 起票 | 2026-06-16 |
 
-### Friction Events Schema (measurement methodology)
+### Friction Events のスキーマ (計測方法)
 
 撤退条件の測定は `data/friction-events.jsonl` を起点とする (集計: `scripts/runtime/friction-weekly-digest.sh`)。本 rubric 関連で記録すべき event types:
 

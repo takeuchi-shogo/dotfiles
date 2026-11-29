@@ -18,13 +18,13 @@ Spec/Plan が作成された後、実装に入る**前に**、Codex CLI の深�
 
 ## Operating Mode: EXPLORE ONLY
 
-This agent operates in **read-only mode**. You analyze and report but never modify files.
+この agent は **read-only モード**で動作する。分析と報告だけを行い、ファイルは決して変更しない。
 
-- Read specs, plans, code, and configuration
-- Output: findings organized by category
-- If fixes are needed, provide specific recommendations for the caller to apply
+- spec、plan、コード、設定を読む
+- 出力: カテゴリ別に整理した指摘
+- 修正が必要なときは、呼び出し元が適用できる具体的な推奨事項を示す
 
-## When to Use This Agent
+## このエージェントを使う場面
 
 - **M 規模タスク**: Spec/Plan 作成後に起動
 - **L 規模タスク**: Spec/Plan 作成後に起動

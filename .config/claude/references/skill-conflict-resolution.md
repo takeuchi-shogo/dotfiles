@@ -3,14 +3,14 @@ status: active
 last_reviewed: 2026-04-23
 ---
 
-# Skill Conflict Resolution & Negative Routing
+# Skill 衝突の解決と Negative Routing
 
 > 出典: Garry Tan "Thin Harness, Fat Skills" 原則 5 (Resolver) への補強
 > 紐付け: `CLAUDE.md` の resolver 層, `skill-invocation-patterns.md`
 
 CLAUDE.md の `<important if>` タグは「いつ何を読むか」の positive routing を定義するが、本文書は衝突時の優先度と **negative routing（読まない条件）** を補完する。
 
-## Problem
+## 問題
 
 既存 resolver がカバーしていないケース:
 
@@ -71,9 +71,9 @@ task 規模に対して skill が過大な場合は起動しない:
 | M (関数追加, バグ修正) | `/rpi`, `/review` | L 規模 skill (過剰) |
 | L (新機能, リファクタ) | `/spec` → `/rpi` | — |
 
-## Anti-Patterns
+## アンチパターン
 
-| # | ❌ Don't | ✅ Do Instead |
+| # | ❌ やらない | ✅ 代わりにやる |
 |---|---------|--------------|
 | 1 | match した全 skill を順次実行 | 1 skill に絞って実行、不十分なら次を試す |
 | 2 | CLAUDE.md に全 skill を列挙 | description ベース match + negative routing rule |

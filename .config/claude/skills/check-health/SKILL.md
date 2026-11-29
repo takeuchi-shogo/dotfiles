@@ -4,7 +4,7 @@ description: >
   ドキュメント鮮度・コード乖離・参照整合性をチェックする。M/Lタスクの Plan ステージで自動実行、または手動で /check-health で実行。
   Triggers: 'ドキュメント古い', 'doc outdated', '参照切れ', 'broken reference', 'stale docs',
   'ヘルスチェック', 'health check', '整合性', 'consistency check'.
-  Use BEFORE starting investigation on unfamiliar code areas.
+  不慣れなコード領域の調査を始める前に使う (Use BEFORE starting investigation)。
 origin: self
 metadata:
   pattern: reviewer
@@ -134,7 +134,7 @@ python3 $HOME/.claude/scripts/learner/contradiction-scanner.py 2>/dev/null || tr
 - 各サーバーのトークン消費量が妥当か（セッションコンテキストの 15% 超は要注意）
 - 不要なサーバーは切断を推奨
 
-### Step 3.8: User-facing change → docs drift rubric
+### Step 3.8: ユーザー向けの変更 → docs drift rubric
 
 > 出典: Warp `oz-skills/docs-update` (2026-05-06 absorb) を rubric として移植。
 > 24h commit scan を自動実行する代わりに、health check の判定軸を 1 本追加する。

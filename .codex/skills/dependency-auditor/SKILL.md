@@ -25,13 +25,13 @@ metadata:
 - Subagent 委譲は Codex `[agents]` 経由で必要時のみ。デフォルトは shell 直接実行
 - `references/severity-matrix.md` を同梱
 
-## Philosophy
+## 方針
 
 - **検出は自動、判断は人**: scan は並列実行で網羅するが、修正優先度は severity-matrix に基づく提案に留める
 - **全部 update するな**: major version 一括 update は breaking change リスクが高い。段階的が原則
 - **Silent な放棄が最も危険**: CVE より deprecated/unmaintained の方が長期リスクが大きい
 
-## Workflow
+## ワークフロー
 
 ### Phase 1: Detect
 
@@ -117,9 +117,9 @@ pip-audit --format json
 
 ユーザーが保存を希望する場合のみ、`apply_patch` で `docs/audits/deps-{YYYY-MM-DD}.md` に書く (sandbox で許可されている時のみ)。
 
-## Anti-Patterns
+## アンチパターン
 
-| # | ❌ Don't | ✅ Do Instead |
+| # | ❌ やらない | ✅ 代わりにやる |
 |---|---------|--------------|
 | 1 | 全依存を一括 `npm update` | 優先度順に個別 update、PR 分割 |
 | 2 | CI なしで lockfile だけ更新 | test/build が通ることを必ず検証 |
@@ -127,18 +127,18 @@ pip-audit --format json
 | 4 | dev-dependency を本番と同列視 | dev は優先度を 1 段下げる |
 | 5 | `--force` で依存解決を強行 | peer dep 競合は upstream を確認 |
 
-## Edge Cases
+## エッジケース
 
 - **monorepo**: ルート + workspace 各 package の union を取る
 - **lockfile なし**: 脆弱性スキャンは不能。「lockfile を生成してください」と指示
 - **private registry**: `.npmrc` / `.netrc` の認証情報は読まない
 - **proxy 経由**: scan 失敗時はネットワーク確認を促す
 
-## Skill Assets
+## スキルの付属ファイル
 
-- `references/severity-matrix.md` — Critical/High/Medium/Low の判定基準
+- `references/severity-matrix.md`: Critical/High/Medium/Low の判定基準
 
-## Related (Codex)
+## 関連 (Codex)
 
 - コード品質レビュー → built-in subagent へ並列委譲
 - セキュリティ深掘り → `codex exec --sandbox read-only --config model_reasoning_effort="xhigh"`

@@ -1,12 +1,12 @@
 ---
-title: Agent/Skill/Hook Deployment Checklist (個人 harness 版)
+title: Agent/Skill/Hook デプロイチェックリスト (個人 harness 版)
 date: 2026-05-31
 status: active
 type: reference
 source: "Anthropic eBook — Zero Trust for AI Agents (2026-05-18) の 8-phase deployment lifecycle を個人 harness に翻訳"
 ---
 
-# Agent/Skill/Hook Deployment Checklist
+# Agent/Skill/Hook デプロイチェックリスト
 
 新しい **agent / skill / hook** を harness に導入する前の self-check。
 Anthropic eBook『Zero Trust for AI Agents』の 8-phase deployment lifecycle から、

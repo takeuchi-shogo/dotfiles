@@ -3,7 +3,7 @@ status: reference
 last_reviewed: 2026-04-23
 ---
 
-# Cross-Cutting Review Checklist
+# 横断レビューチェックリスト
 
 言語非依存の共通レビュー観点。`code-reviewer` が**全ての変更**に対して適用する。
 
@@ -96,7 +96,7 @@ LLM エージェントが反復的編集で蓄積する品質劣化パターン�
 - `consider:` elif/case チェーンが成長していないか → dispatch table やポリモーフィズムを検討
 - `consider:` 変更が「既存コードに追加」ではなく「設計を拡張」しているか
 
-## CC-10. Documentation Sync
+## CC-10. ドキュメントの同期
 
 Google eng-practices `looking-for.md` "Documentation" 由来。コード変更は対応する documentation の sync を伴わなければ陳腐化を蓄積する。
 
@@ -109,7 +109,7 @@ Google eng-practices `looking-for.md` "Documentation" 由来。コード変更�
 - CLI / コマンド / フラグ追加時に help text / usage example が追加されているか
 - 削除した機能の参照が docs に残っていないか (dead link / dead reference)
 
-### Severity
+### 重大度
 
 - `must:` 公開 API のシグネチャ変更 + docstring 不一致 (caller を誤誘導する)
 - `must:` CLI フラグ追加 + `--help` 文字列未追加 (利用者が新機能を発見不可)
@@ -127,7 +127,7 @@ Google eng-practices `looking-for.md` "Documentation" 由来。コード変更�
 - `agents/doc-gardener.md` — 既存ドキュメント陳腐化の定期スキャン (本 CL 範囲外の drift)
 - `agents/code-reviewer.md` Section C (Every-Line + Good Things) — 全行レビュー原則の一環として本 CC-10 を毎レビュー適用
 
-## CC-11. Presumptive Structural Blockers
+## CC-11. 構造上のブロッカーの推定 (Presumptive Structural Blockers)
 
 Cursor `thermo-nuclear-code-quality-review` skill 由来。「振る舞いは正しいが構造が悪化する」変更を presumptive blocker として扱う。
 代替設計 (code judo = behavior-preserving restructuring) が visible な場合、その path を merge 前に push する。
@@ -138,7 +138,7 @@ Cursor `thermo-nuclear-code-quality-review` skill 由来。「振る舞いは正
 - `consider:` code judo opportunity 見逃し: branch / helper / layer 全体を消す restructuring path が visible なら、現 patch ではなくそちらを push
 - `consider:` refactor が「complexity を移動させただけ」で concept 数を減らしていないか → モデル自体を simpler にできないか問う
 
-### Review Phrases (structural critique 用)
+### レビュー文例 (structural critique 用)
 
 - "this adds another special-case branch into an already busy flow. can we move this behind its own abstraction?"
 - "this abstraction seems unnecessary. can we just keep the direct flow?"
@@ -151,7 +151,7 @@ Cursor `thermo-nuclear-code-quality-review` skill 由来。「振る舞いは正
 - CC-9 (LLM 反復編集での劣化) と相補: CC-9 は AI 編集起点、CC-11 は構造退行起点
 - CC-12 (file size crossing) / CC-13 (canonical leak) と組合せて Cursor thermo-nuclear rubric の核を構成
 
-## CC-12. File Size Crossing Threshold
+## CC-12. ファイルサイズが閾値を超える変更
 
 Cursor `thermo-nuclear-code-quality-review` skill の 1k-line rule 由来。PR diff によって既存ファイルが 1000 行未満から 1000 行超に push される変更は presumptive blocker として扱う。
 
@@ -170,7 +170,7 @@ Cursor `thermo-nuclear-code-quality-review` skill の 1k-line rule 由来。PR d
 - 出典: Cursor `thermo-nuclear-code-quality-review` skill rule 1
 - `scripts/policy/structure-check.py` (edit-time 300 行 advisory)
 
-## CC-13. Canonical Helper / Layer Leak
+## CC-13. 正規の helper と層の漏れ
 
 Cursor `thermo-nuclear-code-quality-review` skill の canonical layer 由来。新規 helper / utility を追加する PR では、既存 canonical utility を duplicate していないか、logic が正しい layer (package / module) に置かれているかを検証する。
 
@@ -184,7 +184,7 @@ Cursor `thermo-nuclear-code-quality-review` skill の canonical layer 由来。�
 - 類似機能の派生命名 (例: `formatDate` / `dateToString` / `formatTimestamp`) も検索
 - 同じ振る舞いの canonical 実装が見つかれば作者に置換を push
 
-### Review Phrases
+### レビュー文例
 
 - "this looks like a bespoke helper for something we already have elsewhere. can we reuse the canonical one?"
 - "is this logic living in the canonical layer, or did the diff leak details across a boundary?"
@@ -222,13 +222,13 @@ Cursor `thermo-nuclear-code-quality-review` skill の canonical layer 由来。�
 - `consider:` A→B→C のとき、A が B を経由して C にアクセスしていないか → A→C に直接依存させる
 - `consider:` N:M 依存が存在する場合は中間レイヤーの導入を検討
 
-## CC-17. Performance with Real Data (N+1 / Over-fetch / Missing Index)
+## CC-17. 実データでの性能 (N+1 / Over-fetch / Missing Index)
 
 開発時の小規模 DB (12 行のテストデータ) では検出されず、production の大量データで初めて顕在化する performance 退化を検出する。
 LLM 生成コードは「動く」が「スケールしない」傾向が顕著 (記事 Mari 2026, AI Slop family)。
 本項目は **standard tier 以上** で発動 (light tier は省略)。
 
-### 17a. N+1 Query Pattern (loop + per-item query)
+### 17a. N+1 クエリのパターン (ループ + 項目ごとのクエリ)
 
 - `must:` ループ内で **DB アクセス系メソッド** が呼ばれていないか
   - 検出シグナル (言語別):

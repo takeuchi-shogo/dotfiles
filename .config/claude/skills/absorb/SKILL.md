@@ -12,7 +12,7 @@ metadata:
 
 外部の記事・論文・リポジトリの知見を分析し、現在のセットアップに取り込む統合プランを生成する。
 
-## Philosophy: Thoroughness over Helpfulness
+## 方針: 有用さより網羅性
 
 記事の主張を helpful に取り込まない。網羅的な検証の上で取捨選択する。
 

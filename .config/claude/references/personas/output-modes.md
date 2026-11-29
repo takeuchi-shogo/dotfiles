@@ -71,7 +71,7 @@ last_reviewed: 2026-04-23
 - 不可逆操作前の最終確認
 - レビュー・テスト・検証結果の報告（エビデンス系）: 「何を検証し、何が通り、何が落ちたか」は完全文
 - 日英混在時の技術用語（英語識別子を含む文は冠詞・格助詞を保持）
-- failed validation / review gate finding / approval request
+- 検証の失敗、レビューゲートの指摘、承認依頼
 - agent chain の出力（主語・責務境界を省略しない — cascade failure 防止）
 
 ### prose（散文優先）

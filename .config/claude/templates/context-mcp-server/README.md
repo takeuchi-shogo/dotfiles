@@ -1,4 +1,4 @@
-# Project Context MCP Server Template
+# Project Context MCP Server テンプレート
 
 Codified Context 論文 (Vasilopoulos, 2026, arXiv:2602.20478v1) に基づくプロジェクト固有の知識検索サーバー。
 

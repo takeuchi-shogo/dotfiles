@@ -3,7 +3,7 @@ status: reference
 last_reviewed: 2026-04-23
 ---
 
-# Dual-Audience CLI Design Guide
+# 人間と AI の両方に向けた CLI 設計ガイド
 
 CLI を人間とAIエージェントの両方から使えるように設計するための7原則。
 

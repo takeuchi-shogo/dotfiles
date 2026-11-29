@@ -1,4 +1,4 @@
-# agent-browser Server Lifecycle Notes
+# agent-browser サーバーのライフサイクルメモ
 
 > 出典: Warp `oz-skills/webapp-testing` (2026-05-06 absorb) の運用パターンを agent-browser 文脈に翻訳。
 > アーキ選択は agent-browser のまま（Playwright への乗り換えではない）。

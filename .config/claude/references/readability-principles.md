@@ -3,7 +3,7 @@ status: reference
 last_reviewed: 2026-04-23
 ---
 
-# Readability Principles Reference
+# 可読性の原則リファレンス
 
 munetoshi 氏のコード可読性シリーズ（全8セッション）および
 森崎修司「コードレビューに効く読みやすさの処方箋」（Findy, 2026-03）から抽出した、

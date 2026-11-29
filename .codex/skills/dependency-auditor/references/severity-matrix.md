@@ -81,7 +81,7 @@ Low       → backlog (四半期単位)
 5. 最終レベルに応じて修正アクションを提案
 ```
 
-## Anti-Patterns
+## アンチパターン
 
 - **CVSS だけで判定する**: deprecated は CVE がなくても長期リスクが大きい
 - **dev-dep を無視する**: supply chain attack (例: eslint-scope incident) は dev 経由で成立

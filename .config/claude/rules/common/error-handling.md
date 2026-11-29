@@ -1,30 +1,30 @@
-# Error Handling
+# エラーハンドリング
 
-## Principles
+## 原則
 
-1. **Handle errors explicitly** — Never silently swallow errors
-2. **Fail fast** — Detect errors early, report them immediately
-3. **Structured logging** — Use structured formats for server-side errors
-4. **User-friendly messages** — Generic messages for users, detailed logs for developers
-5. **Recovery when possible** — Graceful degradation over hard failures
+1. **エラーを明示的に扱う**: 黙って握り潰さない
+2. **Fail fast**: エラーを早く検出し、すぐ報告する
+3. **構造化ログ**: サーバー側のエラーは構造化した形式で記録する
+4. **ユーザーに分かりやすいメッセージ**: ユーザーには一般的なメッセージ、開発者には詳細なログを出す
+5. **可能なら回復する**: 完全な失敗より、機能を縮小して動き続けることを選ぶ
 
-## Patterns
+## パターン
 
-### DO
-- Return typed errors (not strings)
-- Log error context (what operation failed, with what input)
-- Use error boundaries in React (ErrorBoundary components)
-- Validate inputs at system boundaries
-- Use `try/catch` only when you can meaningfully handle the error
+### やること
+- 文字列ではなく、型付きのエラーを返す
+- エラーのコンテキスト (どの操作が、どの入力で失敗したか) をログに残す
+- React では error boundary (ErrorBoundary コンポーネント) を使う
+- システム境界で入力を検証する
+- `try/catch` は、そのエラーに意味のある対処ができるときだけ使う
 
-### DON'T
-- Catch and ignore errors (`catch (e) {}`)
-- Log sensitive data in error messages
-- Expose stack traces to users
-- Use `catch` as control flow
-- Swallow errors with `|| true` unless intentional and documented
+### やらないこと
+- エラーを catch して無視する (`catch (e) {}`)
+- エラーメッセージに機密データを出力する
+- スタックトレースをユーザーに見せる
+- `catch` を制御フローとして使う
+- 意図的で、その旨を文書化している場合を除き、`|| true` でエラーを握り潰さない
 
-### Few-shot Examples
+### Few-shot の例
 
 ```typescript
 // NG: 握り潰し
@@ -45,7 +45,7 @@ throw new Error("Error occurred");
 throw new Error(`Failed to update user ${userId}: email validation failed - ${detail}`);
 ```
 
-## Language-Specific
+## 言語別
 
 ### TypeScript
 ```typescript

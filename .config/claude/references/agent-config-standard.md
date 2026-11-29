@@ -9,8 +9,8 @@ last_reviewed: 2026-04-23
 
 | 基盤 | 形式 | パス | 含まれる情報 |
 |------|------|------|-------------|
-| Claude Code | Markdown | `.config/claude/agents/*.md` | name, description, role instructions |
-| Blueprints | YAML | `references/blueprints/*.yaml` | workflow DAG, tools scope, failure policy |
+| Claude Code | Markdown | `.config/claude/agents/*.md` | name, description, 役割の指示 |
+| Blueprints | YAML | `references/blueprints/*.yaml` | ワークフローの DAG、ツールの範囲、失敗時の方針 |
 
 ## Managed Agents の Agent 定義
 

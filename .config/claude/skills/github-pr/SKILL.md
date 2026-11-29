@@ -37,7 +37,7 @@ PR 本文を直すときは同 skill の `pr-body-*.md` を使う（Summary/Test
 - **レビュー後のrebase禁止**: レビュワーからコメントを受けた後はrebaseしない。コミットツリーが変わるとレビュー後の差分が追跡不能になる
 - **PR description更新は確認不要**: 実装が正。実装と乖離したdescriptionの修正は常に正しいため、ユーザー確認なしで実行してよい
 
-## Parallel Closeout: Format → (Tests ∥ Review)
+## 並列の締め作業: Format → (Tests ∥ Review)
 
 PR commit 直前の closeout として、以下の順序で並列化する。format を先行することで line 位置を確定させ、test と review を**安全に**並列化できる。
 

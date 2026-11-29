@@ -3,7 +3,7 @@ status: active
 last_reviewed: 2026-04-23
 ---
 
-# Review Consensus Policy
+# レビュー合意ポリシー
 
 > 論文 "Can AI Agents Agree?" (arXiv:2603.01213) の知見に基づく。
 > LLM エージェント群の合意は、benign 設定ですら信頼性が低く、
@@ -47,7 +47,7 @@ last_reviewed: 2026-04-23
 
 ---
 
-## 2. Agreement Rate Computation
+## 2. 一致率の計算 (Agreement Rate)
 
 レビューア間の一致度を定量化する。
 
@@ -182,7 +182,7 @@ NEEDS_FIX / BLOCK で再レビューに入る際、以下を実行する:
 
 ---
 
-## 4. Outlier Review Output Detection
+## 4. 外れ値レビュー出力の検出 (Outlier Review Output)
 
 ### 定義
 
@@ -305,9 +305,9 @@ hybrid_score = 0.5 * normalized_agreement_rate + 0.5 * normalized_avg_confidence
 effective_weight(finding) = capability_score[reviewer][domain] * severity_multiplier
 ```
 
-#### Severity Multiplier
+#### 重大度ごとの倍率 (Severity Multiplier)
 
-| Severity | Multiplier |
+| Severity | 倍率 |
 |----------|-----------|
 | Critical | 3 |
 | Important | 2 |
@@ -519,11 +519,11 @@ review 出力前 self-check:
 
 ---
 
-## References
+## 参考文献
 
 - arXiv:2603.01213 "Can AI Agents Agree?" (Berdoz et al., 2026)
-- arXiv:2603.18507 "Expert Personas Improve LLM Alignment but Damage Accuracy" (Hu et al., 2026) — Verbosity bias mitigation
-- arXiv:2603.02604 "Heterogeneous Agent Collaborative Reinforcement Learning" (Zhang et al., 2026) — Capability-weighted synthesis (Section 6)
-- `reviewer-capability-scores.md` — Reviewer x Domain score table (Section 6)
-- `agency-safety-framework.md` - Adversarial framing trade-offs section
+- arXiv:2603.18507 "Expert Personas Improve LLM Alignment but Damage Accuracy" (Hu et al., 2026) — verbosity bias の緩和
+- arXiv:2603.02604 "Heterogeneous Agent Collaborative Reinforcement Learning" (Zhang et al., 2026) — Capability-Weighted Synthesis (Section 6)
+- `reviewer-capability-scores.md` — レビューアー × ドメインのスコア表 (Section 6)
+- `agency-safety-framework.md` - Adversarial framing のトレードオフ節
 - `failure-taxonomy.md` - FM-009 (Resource Exhaustion / Timeout)

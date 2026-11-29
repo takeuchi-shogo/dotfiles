@@ -9,7 +9,7 @@ eval hill-climbing がメトリクスハック（Goodhart's Law）に陥って�
 
 > "When a measure becomes a target, it ceases to be a good measure." — Goodhart's Law
 
-## Quick Reference: gaming-detector Rules
+## クイックリファレンス: gaming-detector のルール
 
 | Rule | 検出対象 | 閾値 | 実装 |
 |------|---------|------|------|

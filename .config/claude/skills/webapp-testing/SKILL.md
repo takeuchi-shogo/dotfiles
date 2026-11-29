@@ -1,12 +1,11 @@
 ---
 name: webapp-testing
 description: >
-  Toolkit for interacting with and testing local web applications using agent-browser CLI.
-  Supports verifying frontend functionality, debugging UI behavior, capturing browser screenshots, and viewing browser logs.
+  agent-browser CLI でローカルの Web アプリを操作・テストするツールキット。
+  フロントエンドの動作確認、UI の挙動のデバッグ、ブラウザのスクリーンショット取得、ブラウザログの確認に使える。
   Triggers: 'ブラウザテスト', 'UIテスト', 'webapp test', 'browser test', 'スクリーンショット確認', 'UI動作確認'.
-  Use PROACTIVELY at the Verify stage of any change that affects rendered UI or browser-side behavior
-  (component/page/CSS/client-side JS): open it in a real browser and confirm, instead of claiming done
-  from tests or a diff alone.
+  Use PROACTIVELY: 描画される UI やブラウザ側の挙動に影響する変更 (component/page/CSS/client-side JS) の
+  Verify 段階で、テストや diff だけで完了と言わず、実ブラウザで開いて確かめる。
   Do NOT use for: ユニットテスト（use test-engineer agent）、API テスト（use Bash with curl/Hurl）。
 origin: self
 license: Complete terms in LICENSE.txt
@@ -16,7 +15,7 @@ metadata:
 
 # Web Application Testing
 
-Use **agent-browser** CLI for all browser automation. It provides an accessibility-tree-based workflow optimized for AI agents.
+ブラウザ自動化にはすべて **agent-browser** CLI を使う。AI エージェント向けに最適化された、アクセシビリティツリーを使うワークフローを提供する。
 
 **Prerequisites**: `agent-browser` は nix の自前 derivation (`nix/pkgs/agent-browser.nix`) で入る。
 更新はその derivation の version と hash を差し替えて `task nix:switch`。npm global 版を併存させると PATH 上で二重化する。
@@ -24,7 +23,7 @@ Use **agent-browser** CLI for all browser automation. It provides an accessibili
 **バージョン同梱スキル**: `agent-browser skills list` / `skills get core` で CLI 本体と version-matched な使い方が読める。
 同じサイトを繰り返し叩くと分かった時点で `skills get derive-client`（ブラウザ通信を HTTP クライアントに落とす）へ移行する。
 
-## Decision Tree: Choosing Your Approach
+## 判断ツリー: アプローチの選び方
 
 ```
 User task → Is the server already running?
@@ -46,7 +45,7 @@ User task → Is the server already running?
 
 ## Core Workflow: Snapshot-First
 
-Always start by getting the accessibility tree. This gives you semantic refs (`@e1`, `@e2`) for reliable element interaction.
+必ず最初にアクセシビリティツリーを取得する。ツリーから、要素を確実に操作できる semantic ref (`@e1`, `@e2`) が得られる。
 
 ```bash
 # 1. Open target
@@ -86,7 +85,7 @@ agent-browser snapshot -i -c        # combine: interactive + compact
 
 ## Element Discovery
 
-Use `find` commands for semantic element lookup:
+意味に基づいて要素を探すには `find` コマンドを使う。
 
 ```bash
 agent-browser find role button                    # all buttons
@@ -112,7 +111,7 @@ agent-browser is checked @e1            # check checkbox state
 
 ## State Change Detection
 
-Use diff to detect what changed after an action:
+操作のあとで何が変わったかは diff で検出する。
 
 ```bash
 # Save baseline
@@ -181,7 +180,7 @@ agent-browser eval "document.title"  # run arbitrary JS
 
 ## Session Isolation
 
-Use named sessions for parallel testing:
+並列でテストするときは名前付き session を使う。
 
 ```bash
 agent-browser --session test1 open http://localhost:3000
@@ -194,10 +193,10 @@ agent-browser --session test2 close
 
 ## Gotchas
 
-- **Don't** use CSS selectors when `@ref` from snapshot is available — refs are more reliable
-- **Don't** skip `snapshot` and guess element positions — always observe first
-- **Do** use `snapshot -i` when you only care about interactive elements (faster, less noise)
-- **Do** close the browser when done (`agent-browser close`) to free resources
+- **Don't**: snapshot の `@ref` が使えるなら CSS セレクタを使わない。ref のほうが確実
+- **Don't**: `snapshot` を飛ばして要素の位置を推測しない。必ず先に観察する
+- **Do**: 操作できる要素だけが必要なら `snapshot -i` を使う (速く、ノイズが少ない)
+- **Do**: 終わったらブラウザを閉じ (`agent-browser close`)、リソースを解放する
 - **snapshot が空**: ページのロード完了前に snapshot を取ると空になる。`agent-browser wait` でロード完了を待つこと
 - **@ref の寿命**: ページ遷移やDOMの大きな変更で @ref は無効化される。操作前に必ず再 snapshot
 - **ポート競合**: `npm run dev` が既にバックグラウンドで走っている場合、2重起動でポート競合する。`lsof -i :3000` で確認

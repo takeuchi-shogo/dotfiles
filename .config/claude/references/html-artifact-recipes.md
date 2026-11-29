@@ -13,12 +13,12 @@ last_reviewed: 2026-05-21
 
 | Template | カバーする use case |
 |----------|-------------------|
-| `design-playground` | visual design (color, typography, spacing, component variants) |
-| `data-explorer` | SQL / API / pipeline / regex / **prompt tuner with variable slots** |
-| `concept-map` | learning, knowledge gaps, scope mapping |
-| `document-critique` | document review (approve / reject / comment) / **annotation export** |
-| `diff-review` | PR / git diff line-by-line commenting |
-| `code-map` | codebase architecture (component graph, data flow, layers) |
+| `design-playground` | ビジュアルデザイン (色、タイポグラフィ、余白、コンポーネントの variant) |
+| `data-explorer` | SQL / API / pipeline / regex / **変数スロット付きの prompt チューナー** |
+| `concept-map` | 学習、知識の穴、スコープのマッピング |
+| `document-critique` | ドキュメントレビュー (承認 / 却下 / コメント) / **注釈のエクスポート** |
+| `diff-review` | PR / git diff の行単位のコメント |
+| `code-map` | コードベースのアーキテクチャ (コンポーネントグラフ、データフロー、レイヤー) |
 
 記事の例のうち以下は既存 templates でカバー済み:
 - "side-by-side prompt editor with variable slots highlighted, live render" → **`data-explorer`**
@@ -26,7 +26,7 @@ last_reviewed: 2026-05-21
 
 ## Gap recipes (既存 templates 外)
 
-### R1: Priority triage (drag-drop columns)
+### R1: 優先度の仕分け (ドラッグ&ドロップの列)
 
 **Use case**: Linear ticket / TODO / 30+ items を Now / Next / Later / Cut 列にドラッグ振り分けして markdown export
 

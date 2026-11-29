@@ -14,7 +14,7 @@ last_reviewed: 2026-04-23
 
 ## カテゴリ別デフォルト
 
-| Category | Default Model | maxTurns | Reasoning | Context Injection |
+| カテゴリ | 既定のモデル | maxTurns | 推論 | コンテキストの注入 |
 |----------|--------------|----------|-----------|-------------------|
 | **Analyzer** (reviewer系) | sonnet | 12 | default | diff + 変更ファイル周辺 |
 | **Deep Analyzer** (codex/gemini系) | haiku (→外部CLI) | 10 | high/xhigh | diff only (blind-first) |

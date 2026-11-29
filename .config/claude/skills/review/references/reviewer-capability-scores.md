@@ -9,7 +9,7 @@ review SKILL.md Step 4 Section 7 (Capability-Weighted Synthesis) で使用。
 
 ## Capability Matrix
 
-| Reviewer | security | architecture | style | correctness | performance | spec-compliance |
+| レビューアー | security | architecture | style | correctness | performance | spec-compliance |
 |----------|----------|-------------|-------|-------------|-------------|-----------------|
 | code-reviewer | 6 | 7 | 8 | 8 | 6 | 5 |
 | security-reviewer | 10 | 5 | 3 | 6 | 4 | 3 |

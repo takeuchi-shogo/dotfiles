@@ -3,7 +3,7 @@ status: reference
 last_reviewed: 2026-04-23
 ---
 
-# Reviewer Capability Scores
+# レビューアーの能力スコア
 
 > HACRL (arXiv:2603.02604) の知見に基づく。
 > 能力差を無視した等価重み付けは、特に困難なケースで大幅に劣化する (AIME2025 で -44%)。
@@ -15,7 +15,7 @@ last_reviewed: 2026-04-23
 
 各スコアは 0.0-1.0。レビューアーの設計意図・専門性に基づく手動キャリブレーション初期値。
 
-| Reviewer | Logic | Security | Performance | Style | Architecture | UX | Documentation | Overall |
+| レビューアー | Logic | Security | Performance | Style | Architecture | UX | Documentation | Overall |
 |---|---|---|---|---|---|---|---|---|
 | code-reviewer | 0.80 | 0.75 | 0.75 | 0.90 | 0.70 | 0.30 | 0.60 | 0.80 |
 | codex-reviewer | 0.90 | 0.70 | 0.80 | 0.55 | 0.75 | 0.20 | 0.50 | 0.74 |
@@ -30,7 +30,7 @@ last_reviewed: 2026-04-23
 | product-reviewer | 0.65 | 0.40 | 0.40 | 0.60 | 0.55 | 0.80 | 0.65 | 0.51 |
 | design-reviewer | 0.60 | 0.45 | 0.50 | 0.85 | 0.45 | 0.95 | 0.50 | 0.60 |
 
-### Domain Signal Trust
+### ドメインシグナルの信頼度
 
 > Del et al. (arXiv:2603.19118): 不確実性信号の品質はドメインに強く依存する。
 > 検証可能な（deterministic）タスクでは confidence score (VC) の識別力が高く、
@@ -48,7 +48,7 @@ last_reviewed: 2026-04-23
 deterministic タスクでは confidence スコアの高い指摘をより信頼し、
 subjective タスクでは agreement rate の高い指摘を優先する（λ の微調整ではなく、判定の解釈指針として）。
 
-### Score Rationale
+### スコアの根拠
 
 - **code-reviewer**: 汎用レビューア。Style が最も高い (言語チェックリスト注入により精度向上)。全ドメインで安定
 - **codex-reviewer**: 深い推論 (reasoning effort: high/xhigh) により Logic が最高。Style は簡潔すぎる傾向
@@ -65,7 +65,7 @@ subjective タスクでは agreement rate の高い指摘を優先する（λ �
 
 ---
 
-## Domain Classification Guide
+## ドメイン分類ガイド
 
 指摘をどのドメインにマッピングするか:
 
@@ -96,7 +96,7 @@ subjective タスクでは agreement rate の高い指摘を優先する（λ �
 
 ---
 
-## Update Policy
+## 更新ポリシー
 
 - **更新サイクル**: `/improve` サイクルで段階的に更新
 - **詳細ルール**: [Score Calibration Feedback Loop](#score-calibration-feedback-loop) を参照
@@ -106,7 +106,7 @@ subjective タスクでは agreement rate の高い指摘を優先する（λ �
 
 ---
 
-## Usage
+## 使い方
 
 `/review` の Step 4 Synthesis で参照する。詳細な合成ルールは `review-consensus-policy.md` Section 6 を参照。
 
@@ -143,7 +143,7 @@ subjective タスクでは agreement rate の高い指摘を優先する（λ �
 ### 更新タイミング
 
 `/improve` サイクル時に `review-findings.jsonl` を集計し、上記ルールに基づいてスコアを更新する。
-手動更新は git commit メッセージに変更理由を記載すること（Update Policy 参照）。
+手動更新は git commit メッセージに変更理由を記載すること（更新ポリシー参照）。
 
 ### QA チューニング提案（R-12 連携）
 

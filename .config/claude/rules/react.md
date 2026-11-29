@@ -3,13 +3,13 @@ paths:
   - "**/*.tsx"
   - "**/*.jsx"
 ---
-# React Rules
+# React ルール
 
-## Hooks Rules
+## Hooks のルール
 
-- NEVER call hooks inside conditions, loops, or nested functions
-- Use `useRef` for values that should not trigger re-renders
-- Extract complex logic into custom hooks with `use` prefix
+- 条件分岐・ループ・ネストした関数の中で hooks を呼ばない (絶対に)
+- 再レンダーを起こしたくない値には `useRef` を使う
+- 複雑なロジックは、`use` プレフィックスを付けたカスタム hook に切り出す
 
 ## useEffect 禁止 — `useMountEffect` のみ許可
 
@@ -79,19 +79,19 @@ useEffect(() => { if (!isLoading) playVideo(); }, [isLoading]);
 // VideoPlayer 内で useMountEffect(() => playVideo())
 ```
 
-## Composition Over Props Drilling
+## Props のバケツリレーより Composition
 
-- Use children and render props to avoid passing data through many layers
-- Prefer component composition: split into Container + Presentational
-- Use context sparingly — only for truly global state (theme, auth, locale)
-- For deep data sharing, consider co-locating state closer to consumers
+- 多くの階層を経由してデータを渡さないよう、children や render props を使う
+- コンポーネントの合成を優先する。Container と Presentational に分ける
+- context は控えめに使う。本当にグローバルな状態 (theme, auth, locale) だけに限る
+- データを深く共有するときは、状態を利用側の近くに置くことを検討する
 
 ## Server Components (Next.js App Router)
 
-- Default to Server Components — add `"use client"` only when needed
-- Keep `"use client"` boundaries as low as possible in the component tree
-- Fetch data on the server — pass serializable props to client components
-- Never import server-only code in client components
+- Server Components を既定にする。`"use client"` は必要なときだけ付ける
+- `"use client"` の境界は、コンポーネントツリーのできるだけ下に置く
+- データはサーバーで取得し、シリアライズ可能な props を client components に渡す
+- サーバー専用のコードを client components に import しない (絶対に)
 
 ### Next.js 16 以降
 
@@ -99,19 +99,19 @@ useEffect(() => { if (!isLoading) playVideo(); }, [isLoading]);
 - `middleware.ts` は `proxy.ts` にリネームされた。ランタイムは nodejs 固定で、edge は使えない — 認証チェック等を edge 前提で書かない
 - `cookies()` / `headers()` / `params` / `searchParams` は非同期。codemod (`npx @next/codemod@latest upgrade`) で大半は機械変換できる
 
-## Memoization
+## メモ化
 
 - **React Compiler を既定で有効にする** — 1.0 stable (2025-10)。手動メモ化はコンパイラが外せなかった箇所だけに残す
   - React 19 未満 (17/18) でも使える。compiler config に `target` を指定し `react-compiler-runtime` を依存に追加する
   - lint は `eslint-plugin-react-hooks@latest` の recommended に統合済み。`eslint-plugin-react-compiler` を入れているなら削除する (コンパイラ未導入でも lint だけ先に上げてよい)
 - Compiler なしの環境でのみ: `useMemo` / `useCallback` は default で付けない。計測してから、expensive computation・deps の参照安定・子の再レンダー抑止のいずれかに該当する場合だけ
-- `React.memo()` for components that re-render with same props frequently
+- 同じ props のまま頻繁に再レンダーされるコンポーネントには `React.memo()` を使う
 
-## Keys & Lists
+## Key とリスト
 
-- NEVER use array index as `key` for dynamic lists
-- Use a stable, unique identifier from your data (e.g. `id`, `slug`)
-- If no natural key exists, generate one at data creation time — not at render
+- 動的なリストでは、配列の index を `key` に使わない (絶対に)
+- データの安定した一意の識別子 (`id`, `slug` など) を使う
+- 自然な key がなければ、レンダー時ではなくデータの作成時に生成する
 
 ```typescript
 // BAD

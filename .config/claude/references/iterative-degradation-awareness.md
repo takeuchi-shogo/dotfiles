@@ -8,7 +8,7 @@ last_reviewed: 2026-08-02
 SlopCodeBench (Orlanski et al., 2026) が実証した、エージェントの反復的コード品質劣化に関する知見。
 レビューアー・ワークフロー設計・プロンプト設計の全てに影響する。
 
-## Core Insight: Slope vs Intercept
+## 要点: 傾き (slope) と切片 (intercept)
 
 プロンプトによる品質指示（KISS, YAGNI, anti-slop）は **intercept（初期品質）を改善** するが、
 **slope（反復ごとの劣化速度）は変わらない**。

@@ -88,7 +88,7 @@ select → generate → edit
 
 **判断フロー**: タスク異質性が低い → select、異質性が高い → generate、実行中の対話性が高い → edit
 
-### Harness Module Addition Gate（"More Structure ≠ Better"）
+### Harness モジュール追加のゲート（"More Structure ≠ Better"）
 
 > 出典: Pan et al. 2026 "Natural-Language Agent Harnesses" RQ2 — SWE-bench で6モジュールを段階的に追加した結果、構造追加は単調な改善ではなく solved-set replacer として機能した。
 
@@ -788,7 +788,7 @@ LLM は長いコンテキストの中間部分を見落としやすい（Lost-in
 - タスク完了後は `/compact` または新セッションで切り替える
 - 例外: 密接に関連するタスク（同一機能のフロント + バック等）は同一セッションでOK
 
-### Context Management Ladder
+### コンテキスト管理の段階 (Context Management Ladder)
 
 コンテキスト圧力に応じた段階的対応。Anthropic の知見: Sonnet 4.5 はコンテキスト限界接近で早期終了行動を示す。**Compaction よりも Clean Session が安定**。
 
@@ -957,8 +957,8 @@ Harrison Chase "How Coding Agents Are Reshaping EPD" に基づく拡張ワーク
 | 層 | 検証内容 | ツール | 判定 |
 |---|---|---|---|
 | **Static** | lint + type check | 言語固有ツール（`tsc`, `go vet` 等） | PASS/FAIL |
-| **Dynamic** | unit test + E2E | `test-engineer` agent, `webapp-testing` | PASS/FAIL |
-| **Semantic** | code review + product validation | `/review`, `product-reviewer` agent | PASS/NEEDS_FIX/BLOCK |
+| **Dynamic** | ユニットテスト + E2E | `test-engineer` agent, `webapp-testing` | PASS/FAIL |
+| **Semantic** | コードレビュー + プロダクト検証 | `/review`, `product-reviewer` agent | PASS/NEEDS_FIX/BLOCK |
 
 ### 統合判定基準
 

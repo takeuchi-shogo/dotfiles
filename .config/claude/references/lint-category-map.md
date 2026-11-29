@@ -3,7 +3,7 @@ status: reference
 last_reviewed: 2026-04-23
 ---
 
-# Lint Category Map (Factory.ai 7-Category Framework)
+# Lint カテゴリマップ (Factory.ai の 7 カテゴリ枠組み)
 
 `harness-rationale.md` の旧4分類を拡張し、Agent-Native コード品質を7カテゴリで体系化する。
 
@@ -21,7 +21,7 @@ last_reviewed: 2026-04-23
 
 ## 既存 lint ツールの再分類
 
-### Biome (TS/JS/CSS) — via PostToolUse + lefthook
+### Biome (TS/JS/CSS): PostToolUse と lefthook 経由
 
 | カテゴリ | 寄与するルール |
 |---------|--------------|
@@ -33,7 +33,7 @@ last_reviewed: 2026-04-23
 | Observability | — |
 | Documentation | — |
 
-### Oxlint (TS/JS) — via PostToolUse + lefthook
+### Oxlint (TS/JS): PostToolUse と lefthook 経由
 
 | カテゴリ | 寄与するルール |
 |---------|--------------|
@@ -45,7 +45,7 @@ last_reviewed: 2026-04-23
 | Observability | — |
 | Documentation | — |
 
-### Ruff (Python) — via PostToolUse + lefthook
+### Ruff (Python): PostToolUse と lefthook 経由
 
 | カテゴリ | 寄与するルール |
 |---------|--------------|
@@ -57,7 +57,7 @@ last_reviewed: 2026-04-23
 | Observability | — |
 | Documentation | D: docstring 存在・形式チェック |
 
-### gofmt (Go) — via PostToolUse + lefthook
+### gofmt (Go): PostToolUse と lefthook 経由
 
 | カテゴリ | 寄与するルール |
 |---------|--------------|
