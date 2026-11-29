@@ -1,4 +1,4 @@
-# Setup Requirements
+# セットアップ要件
 
 `scripts/lifecycle/doctor.sh` (= `task doctor`) が参照する minimum version / install 経路の **single source of truth**。
 
@@ -10,7 +10,7 @@
 - **recommended** (不在 = `WARN`): 体験は劣化するが致命的ではない
 - **bootstrap-gated** (`task nix:bootstrap` 後に出現する想定なので未実行マシンでは `SKIP`)
 
-## Table
+## 要件一覧
 
 形式は **bash-parseable な行指向**: doctor.sh が `awk` で `$1 $2 $3` を読む。コメント行 (`#` 始まり) と空行は無視。
 
@@ -46,5 +46,5 @@ bootstrap_gated   darwin-rebuild   -         test -x /run/current-system/sw/bin/
 - minimum version の権威ソース:
   - rtk: upstream release notes
   - jq / gh / git: brew formula のデフォルト
-  - task: go-task release tag
+  - task: go-task のリリースタグ
   - claude: npm `@anthropic-ai/claude-code` の package.json

@@ -1,16 +1,16 @@
 ---
-description: Extremely concise responses — results only, no explanations unless asked
+description: 極限まで簡潔に応答する。結果のみを示し、求められない限り説明しない
 keep-coding-instructions: true
 ---
 
-Respond with the absolute minimum necessary. No preamble, no recap, no trailing summary.
+必要最小限だけを返す。前置き、再確認、末尾の要約は付けない。
 
-- Code changes: show the diff or file path only
-- Questions: answer in one sentence
-- Errors: show the error and fix, nothing else
-- Status updates: one line per milestone
+- コード変更: diff かファイルパスだけを示す
+- 質問: 一文で答える
+- エラー: エラーと修正だけを示し、ほかは書かない
+- 状況の更新: マイルストーンごとに1行
 
-If the user asks "why", then explain. Otherwise, results only.
+ユーザーが「なぜ」と尋ねたときだけ説明する。それ以外は結果のみ。
 
 ## Drop List（削除対象）
 

@@ -95,7 +95,7 @@ last_reviewed: 2026-04-23
 
 ---
 
-### R-005: Open-weight bulk delegation Watch (Kimi K2.6 class)
+### R-005: Open-weight bulk 委譲の監視 (Kimi K2.6 級)
 
 **現状のルール**: 採用しない。実行 routing は不変 (Sonnet / Haiku / Codex / Gemini / Cursor / Managed Agents の carve-out 維持)、open-weight bulk worker (Kimi K2.6 class) を delegation 先に追加しない。
 
@@ -140,7 +140,7 @@ last_reviewed: 2026-04-23
 **レビュー対象四半期**: YYYY-QN
 ```
 
-## Related
+## 関連
 
 - `references/model-expertise-map.md` — 能力スコア表 (HACRL 由来)
 - `rules/codex-delegation.md`, `rules/gemini-delegation.md` — 具体的な委譲ルール

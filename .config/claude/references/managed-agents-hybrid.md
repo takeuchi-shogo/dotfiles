@@ -3,7 +3,7 @@ status: reference
 last_reviewed: 2026-04-23
 ---
 
-# Managed Agents × Custom Harness — Hybrid Architecture
+# Managed Agents × 自作 Harness のハイブリッド構成
 
 ## 概要
 

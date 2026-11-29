@@ -30,7 +30,7 @@ Codex CLI v0.124.0+ の hooks framework が期待通り動作しない時の体�
 | 3 | event 名を snake_case (`post_tool_use`) にする | 認識されない。**PascalCase** (`PostToolUse`) 必須 |
 | 4 | v0.124.0 既知バグ #19199 | "invalid type: map, expected a sequence" で起動クラッシュ |
 
-## Symptom → Action マッピング
+## 症状 → 対処のマッピング
 
 | 症状 | 最も可能性の高い原因 | 確認手順 |
 |-----|-------------------|---------|
@@ -140,7 +140,7 @@ echo '{
 - `exit 2`: ブロック (理由は stderr に出力)
 - それ以外: failure 扱い
 
-## Step 5: stdout JSON / exit code
+## Step 5: stdout の JSON と exit code
 
 PostToolUse / PreToolUse の hook は **任意で** stdout に JSON を出せる:
 
@@ -195,7 +195,7 @@ config.toml と hooks.json の優先順位は **公式 docs に明記なし**。
 - [#18893](https://github.com/openai/codex/pull/18893): hooks 公式サポート PR
 - [#19012](https://github.com/openai/codex/pull/19012): codex_hooks stable 化 PR
 
-## Related
+## 関連
 
 - 公式 Hooks ガイド: https://developers.openai.com/codex/hooks
 - Config Reference: https://developers.openai.com/codex/config-reference

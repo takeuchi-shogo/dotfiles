@@ -3,7 +3,7 @@ status: reference
 last_reviewed: 2026-10-13
 ---
 
-# Deny Rules Catalog (settings.json permissions auditability)
+# Deny ルールカタログ (settings.json permissions の auditability)
 
 `.config/claude/settings.json` の `permissions` を **カテゴリ別**に読めるようにした台帳。
 目的は auditability — 88 件の deny / 72 件の allow / 21 件の ask の **意図** をカテゴリ単位で追えるようにする
@@ -14,7 +14,7 @@ last_reviewed: 2026-10-13
 > (`.bin/validate_configs.sh`) が settings.json と自動照合し、drift すると CI が fail する。
 > 手動同期に頼らず、件数が変わったらヘッダ・合計・カテゴリを直すこと。
 
-## Premise: agent runs with the user's privileges by default
+## 前提: agent はデフォルトでユーザーと同じ権限で動く
 
 > 出典（読めた範囲）:
 > - [@dkfj 2109473604069195827](https://x.com/dkfj/status/2109473604069195827)

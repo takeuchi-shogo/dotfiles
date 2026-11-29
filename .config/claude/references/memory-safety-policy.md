@@ -3,7 +3,7 @@ status: reference
 last_reviewed: 2026-04-23
 ---
 
-# Memory Safety Policy
+# メモリ安全ポリシー
 
 > Bengio の Scientist AI 論文の「永続的内部状態が situational awareness を生む」知見に基づく。
 > エージェントの学習データ保持と自己認識リスクを管理するポリシー。
@@ -95,7 +95,7 @@ AutoEvolve Garden フェーズで以下のデータを優先的に削除・統�
 
 ---
 
-## Failure Memory Accumulation & AI Conservatism
+## 失敗メモリの蓄積と AI の保守化
 
 ### 背景
 

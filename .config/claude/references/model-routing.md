@@ -29,7 +29,7 @@ last_reviewed: 2026-08-13
 - **表にない推論サブタスク (根本原因デバッグ、edge case 分析、レビュー統合) はメインが持つ** — 設計でも実装でもないので委譲先がない。調査の足回りだけ Sonnet に切り出す。メインと同じ Opus を並列に使いたいときは `Agent(model: "opus")` (別コンテキストなのでメインの窓を消費しない)
 - **組み込み agent (Explore / Plan / general-purpose) は `model` を必ず明示する** — 未指定はメインモデル (Opus 5.5) を継承し、fan-out が最高単価で走る。目安: Explore→`sonnet`、Plan→`fable`、general-purpose→タスク性質で選択
 - agents/*.md の frontmatter は役割整合済み (実装・定型レビュー系=sonnet / security-reviewer=opus / CLI driver=haiku)。設計判断が要る回だけ call-time `model: "fable"` で override する (call-time 指定が frontmatter に優先)
-- **subagent への model 指定はメインの prompt cache を壊さない** (子は別コンテキスト)。後述「Model Switch / Cache Invalidation Boundary」はメインセッション自体の model 切替の話
+- **subagent への model 指定はメインの prompt cache を壊さない** (子は別コンテキスト)。後述「モデル切替とキャッシュ無効化の境界」はメインセッション自体の model 切替の話
 
 ### 役割 (Claude 内) と Worker (外部) は直交
 
@@ -114,7 +114,7 @@ last_reviewed: 2026-08-13
 
 Claude Code v2.1.126 で `WebFetch` は内部 Haiku 要約 + 100k chars truncation を観測 (`docs/research/2026-05-06-webfetch-haiku-summary-absorb-analysis.md`)。Haiku 委譲時は二重圧縮 (Haiku 内部要約 → 委譲先要約) を回避するため、**生取得段階に限定**し要約は呼び出し側で行う。経路選択は `references/web-fetch-policy.md` に従う。
 
-## Model Switch / Cache Invalidation Boundary
+## モデル切替とキャッシュ無効化の境界
 
 > 出典: "How Anthropic Engineers Actually Save Tokens" (2026-05) + Codex review (2026-05-21) + 公式 [Claude Code prompt caching docs](https://code.claude.com/docs/en/prompt-caching)。
 
@@ -131,7 +131,7 @@ prompt cache は **model 固有**。プロンプトの prefix が変わる以下
 | **Claude Code 本体 upgrade** | system layer | base system prompt 変化 |
 | **CLAUDE.md / settings.json edit** | project layer | mid-session edit は restart まで未反映 (live cache は安全)。次起動時に rebuild |
 
-### Boundary Rule
+### 境界ルール
 
 - **opusplan は禁止しない**: plan 品質の向上 (Opus の deep reasoning) は token cost より価値が高いケースが多い。ただし「opusplan で毎ターン model 切替」を recurring loop に組み込まない
 - **切替は task boundary で**: 別タスクに移るタイミングでだけ model を変える。ターン中に「ちょっと Haiku に投げて戻す」は cache miss が累積する

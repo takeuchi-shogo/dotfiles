@@ -3,7 +3,7 @@ status: reference
 last_reviewed: 2026-05-21
 ---
 
-# Output Format Decision Table
+# 出力フォーマット決定表
 
 「この出力は markdown / HTML / Mermaid 埋込 / playground のどれで作るべきか」を 1 表で決める。
 
@@ -61,7 +61,7 @@ GitHub / VSCode / Obsidian 全てが Mermaid native render をサポート。
 
 - [`html-artifact-recipes.md`](html-artifact-recipes.md) — 記事の use case のうち playground 既存 6 templates でカバー外の 2 recipe
 - [`decision-tables-index.md`](decision-tables-index.md) — 全決定表の索引
-- `playground` skill — 6 templates (design / data-explorer / concept-map / document-critique / diff-review / code-map)
+- `playground` skill — テンプレート 6 種 (design / data-explorer / concept-map / document-critique / diff-review / code-map)
 - `frontend-design` skill — UI artifact 用 HTML/CSS/JS 生成
 
 ## 出典

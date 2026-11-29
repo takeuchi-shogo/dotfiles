@@ -11,7 +11,7 @@ metadata:
   pattern: tool-wrapper
 ---
 
-# Cursor Agent Skill Guide
+# Cursor Agent スキルガイド
 
 ## Running a Task
 
@@ -46,7 +46,7 @@ metadata:
 | `json`        | 構造化分析、スクリプト統合     |
 | `stream-json` | リアルタイム進捗トラッキング   |
 
-## When to Use Cursor Agent
+## Cursor Agent を使う場面
 
 - **使う**: マルチモデル比較（composer-2.5-fast vs claude-opus-4-7-thinking-max 等）、Cloud Agent で非同期タスク、Cursor のコードベースインデックスを活用した分析、画像/メディアの解析
 - **使わない**: 1M コンテキスト分析（→ Gemini）、深い推論/セキュリティ分析（→ Codex）、Claude 単体で十分なタスク（→ Agent tool）

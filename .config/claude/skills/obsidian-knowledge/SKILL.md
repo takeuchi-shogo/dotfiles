@@ -222,4 +222,4 @@ tags:
 
 ## Skill Assets
 
-- `templates/moc-template.md` — Map of Content template (core concepts, related topics, open questions, sources)
+- `templates/moc-template.md` — Map of Content のテンプレート (中核概念、関連トピック、未解決の問い、出典)

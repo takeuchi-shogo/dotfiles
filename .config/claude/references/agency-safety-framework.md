@@ -241,7 +241,7 @@ adversarial framing を使うべきか迷った場合:
 
 ---
 
-## Human-in-the-Loop Traps
+## Human-in-the-Loop の罠
 
 > Franklin et al. (2026) — エージェントではなく人間の監視者を攻撃対象とする脅威。
 

@@ -3,7 +3,7 @@ status: reference
 last_reviewed: 2026-04-23
 ---
 
-# Lint Rule Guides
+# Lint ルールガイド
 
 auto-format.js が lint エラー検出時に WHY/FIX コンテキストを注入するための
 ルール別ガイド。OpenAI の "Error Messages as Fix Instructions" パターンに基づく。

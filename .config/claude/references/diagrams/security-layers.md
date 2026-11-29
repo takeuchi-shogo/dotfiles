@@ -3,7 +3,7 @@ status: reference
 last_reviewed: 2026-04-23
 ---
 
-# Security Layers: Hook Chain + MCP Audit
+# セキュリティ層: Hook チェーンと MCP 監査
 
 入力から実行までのセキュリティ hook チェーンと MCP 監査パスを示す。
 

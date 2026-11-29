@@ -72,7 +72,7 @@ Google Research (2025) の実証: 逐次推論タスクにマルチエージェ�
 
 ---
 
-## Minimum Routing Granularity (Contextual Fragmentation Guard)
+## ルーティングの最小粒度 (Contextual Fragmentation Guard)
 
 ルーティング判断の最小粒度は「**思考ステップ**」。それより細かく切ると Contextual Fragmentation が発生し、推論チェーンが崩壊する。
 
@@ -191,7 +191,7 @@ context 逼迫を回避する中間層の挿入。サブエージェント群の
 
 ---
 
-## Decision Framework
+## 判断フレームワーク
 
 ```
 結果が次のステップに必要?        → Sync（Agent ツール）
@@ -245,7 +245,7 @@ capability を絞った subagent が「やれること」の境界は、harness 
 
 ---
 
-## Context Inheritance Policy (fork_context)
+## コンテキスト継承ポリシー (fork_context)
 
 > 出典: Pan et al. 2026 "Natural-Language Agent Harnesses" — IHR の fork_context=true/false で子エージェントのコンテキスト継承を制御
 
@@ -840,7 +840,7 @@ Async/Scheduled サブエージェントの成果物を追跡する軽量レジ�
 - **自動連携**: `/autonomous` の `run-session.sh` がセッション開始/完了時に自動登録・更新
 - **環境変数**: `TASK_REGISTRY_PATH` でパスを差し替え可能（テスト用）
 
-### task-registry.jsonl vs agent-invocations.jsonl
+### task-registry.jsonl と agent-invocations.jsonl の違い
 
 **重要**: dotfiles には 2 つの異なる Agent 観測ファイルが併存する。混同しないこと。
 
@@ -1047,7 +1047,7 @@ Sequential 原則を採用する 3 ステップ:
 
 ---
 
-## Anti-patterns
+## アンチパターン
 
 | やりがち | 代わりにやるべき |
 |---|---|
@@ -1139,7 +1139,7 @@ agent 定義のプロンプトで遵守を求める。
 
 ---
 
-## DAG Orchestration Pattern
+## DAG オーケストレーションパターン
 
 > Qoder: 「すべての SWE Agent は非同期並列がデフォルト。依存は DAG で管理」
 

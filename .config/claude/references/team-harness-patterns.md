@@ -2,7 +2,7 @@
 
 個人 dotfiles harness の仕組みを team project に持ち込むときの「何を / どう」翻訳するかの知識ベース。
 
-## Why this doc
+## このドキュメントの目的
 
 個人 harness (`scripts/policy/*.py`, `.config/claude/hooks/`, `settings.json`) を team repo にそのままコピーすると以下の問題が起きる:
 
@@ -31,7 +31,7 @@
 | `docs/plans/active/` Ralph Loop | Issue + PR workflow | team は Issue ベース |
 | `scripts/policy/completion-gate.py` の "proof required" | PR template の "Evidence" section (required) | 人間 review で enforce |
 
-## What NOT to port
+## 持ち込まないもの
 
 | 個人 harness 要素 | 持ち込み禁止理由 |
 |-----------------|----------------|
@@ -50,9 +50,9 @@
 | **Decision capture** | ADR (docs/adr/) | 同じ (ADR は team でも同構造) |
 | **Scope caps** | `rules/common/code-quality.md` (800 行/ファイル) | CLAUDE.md §5 + PR template の "Lines changed" check |
 | **Immutable fact index** | `references/*.md` | `docs/facts.md` (team で共有) |
-| **High-risk area** (auth/payment) | `rules/security.md` + code-reviewer agent | 2-sign-off CODEOWNERS + branch protection + security workflow |
+| **高リスク領域** (auth/payment) | `rules/security.md` + code-reviewer agent | 2-sign-off CODEOWNERS + branch protection + security workflow |
 
-## Cross-model routing in team context
+## team でのクロスモデルルーティング
 
 個人 harness は Claude / Codex / Gemini / Cursor を使い分けているが、team では:
 
@@ -62,7 +62,7 @@
 
 team repo の `CLAUDE.md` には「Primary/Subagent/Cross-Model の使い分けは dotfiles 側 references を参照」と一行ポインタだけ置き、詳細は個人側に委ねる。
 
-## Typical team "harness minimum"
+## team 向け harness の最小構成
 
 team project で最低限整備すべきもの (本 template が提供):
 
@@ -75,7 +75,7 @@ team project で最低限整備すべきもの (本 template が提供):
 
 これより厚い harness (CI workflow / secret scanning / 自動 retrospective) は project の成熟度 + team 規模に応じて段階的に追加する (YAGNI)。
 
-## Adoption Path
+## 導入の順序
 
 新規 project に導入する順序 (痛点が大きい順):
 
@@ -86,14 +86,14 @@ team project で最低限整備すべきもの (本 template が提供):
 5. **OWNERSHIP.md**: CODEOWNERS の人間可読版。人事変更を反映
 6. **auth-payment-policy**: 金銭 / 個人情報を扱い始めたとき
 
-## Related
+## 関連
 
 - Template 実体: `<dotfiles>/templates/team-project/{base,variants/}`
 - 適用手順: `<dotfiles>/templates/team-project/APPLY.md`
 - 設計根拠: `<dotfiles>/docs/plans/completed/2026-04-23-team-harness-template-plan.md`
 - 起点 research: `<dotfiles>/docs/research/2026-04-23-team-harness-template-analysis.md` (後日生成)
 
-## Review Cadence
+## レビューの頻度
 
 - 新 team project で適用するたびに「どの translation が機能した / しなかった」を本ドキュメントに追記
 - 四半期に 1 回 dead weight をレビュー (使われていない翻訳は削除)

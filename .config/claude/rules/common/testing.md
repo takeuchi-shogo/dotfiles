@@ -1,21 +1,21 @@
-# Testing Requirements
+# テスト要件
 
-## Test Coverage Target: 80%+
+## テストカバレッジの目標: 80%以上
 
-Test Types (all required for production code):
-1. **Unit Tests** — Individual functions, utilities, components
-2. **Integration Tests** — API endpoints, database operations
-3. **E2E Tests** — Critical user flows
+テストの種類 (本番コードではすべて必須):
+1. **Unit Tests**: 個々の関数、ユーティリティ、コンポーネント
+2. **Integration Tests**: API エンドポイント、データベース操作
+3. **E2E Tests**: 重要なユーザーフロー
 
-## Test-Driven Development
+## テスト駆動開発
 
-Preferred workflow:
-1. Write test first (RED)
-2. Run test — it should FAIL
-3. Write minimal implementation (GREEN)
-4. Run test — it should PASS
-5. Refactor (IMPROVE)
-6. Verify coverage
+推奨するワークフロー:
+1. 先にテストを書く (RED)
+2. テストを実行する。FAIL するはず
+3. 最小限の実装を書く (GREEN)
+4. テストを実行する。PASS するはず
+5. リファクタリングする (IMPROVE)
+6. カバレッジを確認する
 
 ### 後から書いたテストは識別力を確認する
 
@@ -41,16 +41,16 @@ TDD の RED は「先に書く」場合しかカバーしない。既存コー�
 1 つの関数が複数に該当するときは、先に「静かに誤るか」を判定する。該当すれば 1 に置き、
 残りを 2-5 に振り分ける。
 
-## Test Quality Rules
+## テスト品質ルール
 
-- Tests should be independent and isolated
-- No shared mutable state between tests
-- Use descriptive test names that explain the scenario
-- Arrange-Act-Assert pattern
-- Mock external dependencies, not internal logic
-- Test edge cases and error paths
+- テストは独立していて、互いに分離されていること
+- テスト間で可変な状態を共有しない
+- シナリオが分かるテスト名を付ける
+- Arrange-Act-Assert パターンにする
+- モックするのは外部依存であり、内部ロジックではない
+- エッジケースとエラーパスをテストする
 
-### Few-shot Examples
+### Few-shot の例
 
 ```typescript
 // NG: 不明瞭なテスト名
@@ -86,7 +86,7 @@ test("should activate user", () => {
 });
 ```
 
-## Test Comments (前提・事前条件・検証項目)
+## テストコメント (前提・事前条件・検証項目)
 
 > 出典: erukiti「実践フルAIコーディングのための考え方とノウハウ」(Zenn 2024-12) — AI が書くテストはコメントを省略しがちで、後で読んだ AI も人間も「何を検証しているか」が読み取れなくなる。
 
@@ -100,7 +100,7 @@ test("should activate user", () => {
 
 **粒度の基準**: 「**プロジェクト外の慣れていないエンジニアが読んで、このテストが何を保証しているか分かる**」水準。テスト名だけで全部書こうとせず、コメントに逃がす。
 
-### Few-shot Example (TypeScript / vitest)
+### Few-shot の例 (TypeScript / vitest)
 
 ```typescript
 // NG: 何を保証するテストか不明
@@ -124,9 +124,9 @@ test("returns INVALID_CREDENTIALS and increments failure count on wrong password
 });
 ```
 
-## Troubleshooting Test Failures
+## テスト失敗のトラブルシューティング
 
-1. Use **test-engineer** agent for test strategy
-2. Use **debugger** agent for root cause analysis
-3. Fix implementation, not tests (unless tests are wrong)
-4. Check test isolation — failing in CI but passing locally?
+1. テスト戦略は **test-engineer** agent を使う
+2. 根本原因の分析は **debugger** agent を使う
+3. テストが間違っている場合を除き、テストではなく実装を直す
+4. テストの分離を確認する。CI では失敗するのにローカルでは通っていないか

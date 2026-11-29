@@ -3,11 +3,11 @@ status: reference
 last_reviewed: 2026-04-23
 ---
 
-# Session Protocol
+# セッションプロトコル
 
 セッション境界を明確にし、マルチセッション開発の一貫性を保つプロトコル。
 
-## Session Start Protocol
+## セッション開始プロトコル
 
 セッション開始時に `session-load.js` が自動実行する項目:
 
@@ -18,7 +18,7 @@ last_reviewed: 2026-04-23
 5. **テストベースライン** — テストランナー検出と実行提案
 6. **Learnings ロード** — タスク関連の過去の学びを表示
 
-## Session End: Clean State Definition
+## セッション終了: クリーンな状態の定義
 
 セッション終了時に目指す状態（**main マージ可能レベル**）:
 
@@ -62,7 +62,7 @@ L タスクのセッション終了時は、変更の影響範囲を確認して
 3. **必須項目**: アプローチ名、失敗理由、次セッションへの学び
 4. **セッション開始時**: `HANDOFF.md` の Dead Ends セクションを必ず確認し、同じアプローチを再試行しない
 
-## Session Granularity Rules
+## セッションの粒度ルール
 
 `feature_list.json` が存在する L 規模プロジェクトでは:
 
@@ -71,7 +71,7 @@ L タスクのセッション終了時は、変更の影響範囲を確認して
 - S/M 規模タスクにはこのルールを適用しない（過剰制約を避ける）
 - `completion-gate.py` が 2 機能以上の同時完了を検出した場合、警告を出す
 
-## Compact vs Clear Decision Matrix
+## Compact と Clear の判断マトリクス
 
 > 出典: Anthropic "Using Claude Code: Session Management & 1M Context" (2026-04) — `/compact` (lossy auto-summary, steering 可) と `/clear` (自作 distilled brief + 新セッション) のトレードオフ。
 

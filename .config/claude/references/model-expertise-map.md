@@ -15,7 +15,7 @@ last_reviewed: 2026-04-23
 
 各スコアは 0.0-1.0。タスクドメインと各モデルの得意分野の近さを表す。
 
-| Domain | Claude (Opus) | Codex (gpt-5.6-terra) | Gemini (2.5) |
+| ドメイン | Claude (Opus) | Codex (gpt-5.6-terra) | Gemini (2.5) |
 |---|---|---|---|
 | System Design | 0.85 | 0.90 | 0.80 |
 | Frontend/React | 0.90 | 0.75 | 0.70 |
@@ -26,7 +26,7 @@ last_reviewed: 2026-04-23
 | Code Review | 0.85 | 0.90 | 0.75 |
 | Documentation | 0.85 | 0.65 | 0.80 |
 
-### Score Rationale
+### スコアの根拠
 
 - **Claude (Opus)**: Frontend/React と Documentation が最も高い。幅広いバランス
 - **Codex (gpt-5.6-terra)**: System Design, Go/Backend, Code Review で最高。深い推論が強み
@@ -34,7 +34,7 @@ last_reviewed: 2026-04-23
 
 ---
 
-## Domain Classification Guide
+## ドメイン分類ガイド
 
 cmux Worker hub-and-spoke の質問をどのドメインにマッピングするか:
 
@@ -68,7 +68,7 @@ cmux Worker hub-and-spoke の質問をどのドメインにマッピングする
 
 ---
 
-## Update Policy
+## 更新ポリシー
 
 - `reviewer-capability-scores.md` と同様に `/improve` サイクルで段階的に更新
 - cmux Worker hub-and-spoke の結果に対するユーザーの採用/不採用率をデータソースとする
@@ -76,14 +76,14 @@ cmux Worker hub-and-spoke の質問をどのドメインにマッピングする
 
 ---
 
-## Usage
+## 使い方
 
 cmux Worker hub-and-spoke の conductor 統合ステップで参照する。
 `codex-delegation.md` / `gemini-delegation.md` からも参照される。
 
 ---
 
-## Race Mode
+## Race Mode (競走モード)
 
 同一タスクを複数モデルに独立実装させ、最初の完了を採用する（AlphaLab Multi-Model Search）。
 

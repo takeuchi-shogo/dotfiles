@@ -3,7 +3,7 @@ status: reference
 last_reviewed: 2026-05-30
 ---
 
-# Retired Concepts Registry
+# 退役した概念のレジストリ
 
 退役した概念 (skill / command / agent / hook / 設計用語) を 1 箇所で台帳化する。
 目的は **auditability** — 「削除済みのものへ先祖返りで言及していないか」を legible にする

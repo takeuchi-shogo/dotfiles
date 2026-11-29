@@ -5,7 +5,7 @@ source_url: https://google.github.io/eng-practices/review/reviewer/comments.html
 source_repo: https://github.com/google/eng-practices/blob/master/review/reviewer/comments.md
 ---
 
-# Review Courtesy Examples
+# レビューの礼儀: 例文集
 
 Google eng-practices `comments.md` ([Web](https://google.github.io/eng-practices/review/reviewer/comments.html) / [Repo](https://github.com/google/eng-practices/blob/master/review/reviewer/comments.md)) "Courtesy" 原則の Bad/Good 例文集。
 `agents/code-reviewer.md` の Section B (courtesy core) から参照される。

@@ -11,7 +11,7 @@ origin: self
 
 # Smart Git Commit
 
-Create well-formatted commit: $ARGUMENTS
+整った形式のコミットを作成する: $ARGUMENTS
 
 ## 型の正本（コピーしない）
 

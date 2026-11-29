@@ -3,7 +3,7 @@ status: reference
 last_reviewed: 2026-04-23
 ---
 
-# Qualitative Signals Spec
+# 定性シグナル仕様
 
 > eval 実行で記録する定性シグナル (ambiguity / retry / failure_reason) のスキーマ定義。
 > 出典: mizchi/empirical-prompt-tuning (`SKILL.md` Dual-Axis Evaluation)
@@ -111,7 +111,7 @@ last_reviewed: 2026-04-23
 
 上記を全て満たすと収束 (改善ループ停止)。
 
-## Anti-Patterns
+## アンチパターン
 
 | NG | 理由 |
 |----|------|

@@ -4,7 +4,7 @@ last_reviewed: 2026-05-06
 observation_pinned: "Claude Code v2.1.126"
 ---
 
-# Web Fetch Policy
+# Web Fetch ポリシー
 
 URL 取得の経路選択。`WebFetch` の内部 Haiku 要約 + サイレント truncation 観測に対応するための decision table。
 

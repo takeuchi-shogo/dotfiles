@@ -3,10 +3,10 @@ status: reference
 last_reviewed: 2026-04-23
 ---
 
-# Structured Test-Time Scaling Theory
+# Structured Test-Time Scaling の理論
 
-> Source: Tu (2026) "Hierarchical MAS Theory"
-> Integration: 2026-03-26
+> 出典: Tu (2026) "Hierarchical MAS Theory"
+> 取り込み日: 2026-03-26
 
 長期推論の信頼性スケーリングを支える3層構造的デカップリングの理論的フレームワーク。
 既存の仕組み（サブエージェント委譲、スコープ分離、多段検証）が**なぜ**機能するかを数学的に説明し、

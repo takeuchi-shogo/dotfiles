@@ -36,7 +36,7 @@ metadata:
 4.5 Visual Output → 指摘を difit --comment でインライン表示（指摘 1 件以上時）
 ```
 
-## Review Principles (Google eng-practices)
+## レビューの原則 (Google eng-practices)
 
 レビューの primary purpose と feedback の規律を定義する。すべての reviewer 起動 (Step 3) に先立ち、本セクションの原則を適用する。
 
@@ -183,7 +183,7 @@ diff を見る**前に**、変更された関数・型の呼び出し元を特�
 - 10行以下の変更・export のないファイルのみの変更ではスキップ
 - PRE_ANALYSIS モードの `cross-file-reviewer` と異なり、ここでは**簡易版**（Grep 1回/export）に留める
 
-## Step 1.4: Navigation Order (Google navigate.md)
+## Step 1.4: ナビゲーション順 (Google navigate.md)
 
 Google eng-practices `navigate.md` のファイルナビゲーション順を AI review に転用する。Principle 3 (Design-First Gate) が **severity 順** を規定するのに対し、本 Step は **どのファイルから読むか** を規定する (直交)。
 

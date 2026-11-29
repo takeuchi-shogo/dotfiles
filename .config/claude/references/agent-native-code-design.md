@@ -3,7 +3,7 @@ status: reference
 last_reviewed: 2026-04-23
 ---
 
-# Agent-Native Code Design Guide
+# Agent-Native なコード設計ガイド
 
 エージェントが効率的にコードベースを理解・修正できるよう設計する5原則。
 出典: Factory.ai, every.to "Agent-Native Architectures", 逆瀬川 "Coding Agent Workflow 2026"

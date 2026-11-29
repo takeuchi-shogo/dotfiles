@@ -135,11 +135,11 @@ on:
 | `permissions` ブロックなし | job ごとに最小権限を設定 |
 | govulncheck 未実行 | CI 必須 |
 
-## Repository Security Checklist
+## リポジトリのセキュリティチェックリスト
 
 - [ ] Branch protection: main に直接 push 禁止
 - [ ] Required status checks: test, lint, security
-- [ ] Required approvals: 1+ reviewer
-- [ ] Workflow permissions: Read-only by default
+- [ ] Required approvals: 1 人以上の reviewer
+- [ ] Workflow permissions: デフォルトは Read-only
 - [ ] Secrets: DOCKERHUB_TOKEN 等は Repository secrets に
 - [ ] Dependabot or Renovate 有効化

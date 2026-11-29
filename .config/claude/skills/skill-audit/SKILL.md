@@ -1,10 +1,9 @@
 ---
 name: skill-audit
 description: >
-  Batch A/B benchmarking and health audit for skills. Runs A/B tests across multiple skills,
-  detects description conflicts, and generates audit reports.
+  スキルの A/B ベンチマークと健全性監査をまとめて実行する。複数スキルの A/B テスト、description の衝突検出、監査レポートの生成を行う。
   Triggers: 'audit skills', 'benchmark skills', 'skill health check', 'retire unused skills', 'check skill quality', 'スキル監査'.
-  Do NOT use for: creating or editing individual skills (use skill-creator:skill-creator instead), コードベース監査（use /audit）。
+  Do NOT use for: 個別スキルの作成・編集（use skill-creator:skill-creator）、コードベース監査（use /audit）。
 origin: self
 metadata:
   pattern: reviewer
@@ -12,34 +11,34 @@ metadata:
 
 # Skill Audit
 
-Batch A/B benchmarking and health audit for installed skills. This skill orchestrates the eval infrastructure scripts (`run_eval.sh`, `compare.sh`, `aggregate.py`) across multiple skills to measure their value, detect description conflicts between competing skills, and produce actionable audit reports.
+インストール済みスキルの A/B ベンチマークと健全性監査をまとめて実行する。評価基盤のスクリプト (`run_eval.sh`, `compare.sh`, `aggregate.py`) を複数スキルに対して動かし、各スキルの価値を測り、競合するスキル間の description の衝突を検出し、対応を決められる監査レポートを作る。
 
-Use this skill when you want to:
+次のときに使う。
 
-- Benchmark multiple skills in a single pass
-- Find skills that overlap or conflict in their trigger descriptions
-- Identify skills that should be retired, improved, or kept as-is
-- Get a data-driven overview of skill health
+- 複数スキルを 1 回でベンチマークしたい
+- trigger の description が重複・衝突しているスキルを見つけたい
+- retire、改善、現状維持のどれにするかをスキルごとに決めたい
+- スキルの健全性をデータで把握したい
 
 ## Default Target Batches
 
-### Batch 1 — High Risk (model knowledge overlap)
+### Batch 1: 高リスク (モデルの知識との重複)
 
-Skills whose domains overlap heavily with the base model's knowledge. These are most likely to show marginal or negative delta vs baseline:
+対象領域がベースモデルの知識と大きく重なるスキル。baseline との差 (delta) がわずかか、負になりやすい。
 
 - `ui-ux-pro-max`
 
-### Batch 2 — Competing Pairs (trigger conflicts)
+### Batch 2: 競合するペア (trigger の衝突)
 
-Skill pairs whose descriptions may cause incorrect or ambiguous triggering:
+description のせいで、誤った trigger や曖昧な trigger が起きうるスキルの組。
 
 - `frontend-design:frontend-design` (plugin) vs `ui-ux-pro-max`
 
-The user can override these defaults with a custom skill list.
+ユーザーはカスタムのスキル一覧でこの既定値を上書きできる。
 
 ## Workflow
 
-Execute the following steps in order:
+次の手順を順に実行する。
 
 ### Step 0: 5D Quality Scan
 
@@ -161,17 +160,17 @@ ADR-0008 の compound / molecule / atom レイヤリングに対応した静的�
 
 ### Step 1: Select target skills
 
-Ask the user which batch to audit, or accept a custom skill list. Default to both batches if unspecified.
+どの batch を監査するかをユーザーに尋ねるか、カスタムのスキル一覧を受け付ける。指定がなければ両方の batch を対象にする。
 
 ### Step 2: Generate test prompts
 
-For each skill, generate 3 test prompts in `evals.json` format:
+スキルごとに、`evals.json` 形式でテストプロンプトを 3 つ作る。
 
-1. **Clear-trigger** — a prompt that unambiguously belongs to this skill's domain
-2. **Borderline** — a prompt on the edge between this skill and general model capability
-3. **Domain-depth** — a prompt requiring deep specialized knowledge the skill should provide
+1. **Clear-trigger** — このスキルの領域に間違いなく属するプロンプト
+2. **Borderline** — このスキルとモデルの汎用能力との境目にあるプロンプト
+3. **Domain-depth** — スキルが提供するはずの深い専門知識を要するプロンプト
 
-Save each skill's prompts to `.skill-eval/{skill-name}/evals/evals.json`:
+各スキルのプロンプトを `.skill-eval/{skill-name}/evals/evals.json` に保存する。
 
 `run_eval.sh` はトップレベルの配列として読む (`jq '.[$i]'`)。`{"evals": [...]}` のようなオブジェクトで包むと `Cannot index object with number` で落ちる。
 
@@ -200,15 +199,15 @@ Save each skill's prompts to `.skill-eval/{skill-name}/evals/evals.json`:
 
 ### Step 3: Run A/B benchmark
 
-For each skill, run the eval harness. This launches `claude -p` with and without the skill for each prompt:
+スキルごとに eval harness を実行する。各プロンプトについて、スキルありとなしで `claude -p` を起動する。
 
 ```bash
 bash ~/.claude/skills/skill-audit/scripts/run_eval.sh "{skill-name}" ".skill-eval/{skill-name}/evals/evals.json"
 ```
 
-#### Optional: 3-arm evaluation（terse-control）
+#### 任意: 3-arm 評価（terse-control）
 
-スキルの真の付加価値を「Just tell the model to be terse」の効果と分離して測定したい場合、3-arm モードを使う。JuliusBrussee/caveman リポジトリの評価手法より。
+スキルの真の付加価値を「Just tell the model to be terse」(簡潔にと指示するだけ) の効果と分離して測定したい場合、3-arm モードを使う。JuliusBrussee/caveman リポジトリの評価手法による。
 
 **3 つの条件**:
 
@@ -266,63 +265,63 @@ python3 "${SC}/aggregate.py" --three-arm "${WORK}/arm_a.json" "${WORK}/arm_b.jso
 
 ### Step 4: Compare and grade
 
-For each eval directory produced by step 3, run blind A/B comparison:
+Step 3 が作った eval ディレクトリごとに、blind A/B 比較を実行する。
 
 ```bash
 bash ~/.claude/skills/skill-audit/scripts/compare.sh ".skill-eval/{skill-name}/iteration-N/eval-{name}"
 ```
 
-Run this for every `eval-*` subdirectory within the iteration.
+iteration 内のすべての `eval-*` サブディレクトリに対して実行する。
 
 ### Step 5: Aggregate results
 
-Aggregate all grading data into a benchmark summary:
+採点データをすべて集計し、ベンチマークのサマリにまとめる。
 
 ```bash
 python3 ~/.claude/skills/skill-audit/scripts/aggregate.py ".skill-eval/{skill-name}/iteration-N" --skill-name "{skill-name}"
 ```
 
-This produces `benchmark.json` and `benchmark.md` in the iteration directory.
+iteration ディレクトリに `benchmark.json` と `benchmark.md` ができる。
 
-### Step 6: Emit results to AutoEvolve
+### Step 6: 結果を AutoEvolve に出力する
 
-Record the benchmark data in the AutoEvolve learning system:
+ベンチマークデータを AutoEvolve の学習システムに記録する。
 
 ```bash
 python3 ~/.claude/skills/skill-audit/scripts/emit_benchmark.py ".skill-eval/{skill-name}/iteration-N/benchmark.json"
 ```
 
-This appends results to `~/.claude/agent-memory/learnings/skill-benchmarks.jsonl`.
+結果は `~/.claude/agent-memory/learnings/skill-benchmarks.jsonl` に追記される。
 
 ### Step 7: Generate audit report
 
-After all skills have been benchmarked, compile results into a single audit report at `docs/benchmarks/YYYY-MM-DD-audit.md` (see Audit Report Format below).
+全スキルのベンチマークが終わったら、結果を 1 つの監査レポートにまとめ、`docs/benchmarks/YYYY-MM-DD-audit.md` に出力する (下の Audit Report Format を参照)。
 
 ## Scale-Aware Execution
 
-Adapt parallelism to the number of skills being audited:
+監査するスキルの数に合わせて並列度を調整する。
 
-| Skills | Strategy                                                               |
-| ------ | ---------------------------------------------------------------------- |
-| 1-2    | Execute `run_eval.sh` sequentially in the main session                 |
-| 3-6    | Run `run_eval.sh` instances in parallel via subagents (one per skill)  |
-| 7+     | Split into 2 batches, run each batch's skills in parallel sequentially |
+| Skills | 方針                                                                  |
+| ------ | --------------------------------------------------------------------- |
+| 1-2    | メインセッションで `run_eval.sh` を順に実行する                       |
+| 3-6    | subagent で `run_eval.sh` を並列実行する (スキルごとに 1 つ)          |
+| 7+     | 2 つの batch に分け、各 batch 内のスキルを並列に、batch 同士は順に実行する |
 
-Steps 4-6 (compare, aggregate, emit) always run sequentially per skill after its eval completes.
+Step 4-6 (compare, aggregate, emit) は、そのスキルの eval が終わったあとにスキルごとに必ず順次実行する。
 
 ## Competing Pair Analysis
 
-For Batch 2 skills, perform additional conflict detection after the standard benchmark:
+Batch 2 のスキルには、標準のベンチマークのあとに衝突検出を追加で行う。
 
-1. **Extract descriptions** — Read both skills' SKILL.md frontmatter descriptions
-2. **Generate test queries** — Create 10 test queries:
-   - 5 that should trigger Skill A but not Skill B
-   - 5 that should trigger Skill B but not Skill A
-3. **Test triggering** — For each query, run `claude -p` and check which skill actually triggers
-4. **Measure overlap** — Calculate the percentage of queries that triggered the wrong skill or both skills
-5. **Recommend action** — If overlap exceeds 40%, recommend description rewrite via `skill-creator:skill-creator` description optimization flow
+1. **Extract descriptions** — 両スキルの SKILL.md frontmatter から description を読む
+2. **Generate test queries** — テストクエリを 10 個作る。
+   - スキル A は trigger するがスキル B は trigger しないはずのもの 5 個
+   - スキル B は trigger するがスキル A は trigger しないはずのもの 5 個
+3. **Test triggering** — クエリごとに `claude -p` を実行し、実際にどのスキルが trigger するかを確認する
+4. **Measure overlap** — 誤ったスキルが trigger した、または両方が trigger したクエリの割合を計算する
+5. **Recommend action** — 重複が 40% を超えたら、`skill-creator:skill-creator` の description 最適化フローによる description の書き直しを勧める
 
-Include conflict analysis results in the audit report under "Description Conflicts Detected".
+衝突の分析結果は、監査レポートの "Description Conflicts Detected" に含める。
 
 ## Full Trigger Conflict Scan
 
@@ -462,7 +461,7 @@ skill 候補化の手順は別に必要。audit の Promotion Backlog と並行�
 
 ## Audit Report Format
 
-Generate the report at `docs/benchmarks/YYYY-MM-DD-audit.md` using this template:
+次のテンプレートで、`docs/benchmarks/YYYY-MM-DD-audit.md` にレポートを生成する。
 
 ```markdown
 # Skill Audit Report — YYYY-MM-DD
@@ -527,4 +526,4 @@ RLOO/GRPO advantage で最適 variant を特定する。
 
 ## Skill Assets
 
-- `templates/audit-report.md` — Audit report template (date, summary table, description conflicts, recommendations)
+- `templates/audit-report.md` — 監査レポートのテンプレート (日付、サマリ表、description の衝突、推奨事項)

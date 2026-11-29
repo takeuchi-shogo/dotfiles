@@ -5,7 +5,7 @@ type: reference
 last_reviewed: 2026-05-22
 ---
 
-# Topic Family Saturation Detection
+# トピック family の飽和判定
 
 `/absorb` Phase 1.5 (Saturation Gate) で使用する判定基準。
 同分野の absorb を繰り返して採用 0 を量産する **永続ループパターン** を mechanism で早期検出する。

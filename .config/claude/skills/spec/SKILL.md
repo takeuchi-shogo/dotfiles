@@ -10,7 +10,7 @@ metadata:
   category: generation
 ---
 
-# Spec: Prompt-as-PRD Generator
+# Spec: Prompt-as-PRD 生成
 
 アイデアを構造化プロンプト（Prompt-as-PRD）に変換し、バージョン管理する。
 生成されたファイルは agent にそのまま渡せる実行可能な仕様書として機能する。

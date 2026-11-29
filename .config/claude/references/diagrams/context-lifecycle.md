@@ -3,7 +3,7 @@ status: reference
 last_reviewed: 2026-04-23
 ---
 
-# Context Lifecycle: Token Budget Management
+# コンテキストのライフサイクル: トークン予算の管理
 
 セッション開始からコンテキスト圧縮・委譲・完了までのライフサイクルを示す。
 

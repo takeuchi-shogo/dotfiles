@@ -1,30 +1,30 @@
 ---
 allowed-tools: Bash(gh pr *), Bash(git log *), Bash(git diff *), Bash(git branch *), Bash(git push *)
 argument-hint: [base-branch]
-description: Create a Pull Request with auto-generated title and body
+description: タイトルと本文を自動生成して Pull Request を作成する
 ---
 
 # Smart Pull Request
 
-Create a Pull Request: $ARGUMENTS
+Pull Request を作成する: $ARGUMENTS
 
-## Current Repository State
+## 現在のリポジトリの状態
 
-- Current branch: !`git branch --show-current`
-- Remote tracking: !`git status -sb | head -1`
-- Recent commits: !`git log --oneline -10`
-- Changed files vs main: !`git diff main...HEAD --stat 2>/dev/null || git diff master...HEAD --stat`
+- 現在のブランチ: !`git branch --show-current`
+- リモート追跡: !`git status -sb | head -1`
+- 直近のコミット: !`git log --oneline -10`
+- main との変更ファイル: !`git diff main...HEAD --stat 2>/dev/null || git diff master...HEAD --stat`
 
-## What This Command Does
+## このコマンドがすること
 
-1. **Pre-PR Chain Check** — 既存 PR / template / draft 判定（下記 Step 0）
+1. **PR 作成前のチェーン確認**: 既存 PR / template / draft 判定（下記 Step 0）
 2. 現在のブランチのコミット履歴と差分を分析
 3. コミット内容に基づいて PR タイトルと本文を自動生成
 4. base branch はデフォルトで `main`、引数で変更可（例: `/pr develop`）
 5. リモートにプッシュされていなければ `git push -u` を実行
 6. `gh pr create` で PR を作成
 
-## Step 0: Pre-PR Chain Check
+## Step 0: PR 作成前のチェーン確認
 
 > 出典: Warp `oz-skills/create-pull-request` (2026-05-06 absorb)。`gh pr create` 直前に実行する 4 点チェック。
 
@@ -74,7 +74,7 @@ PR 作成前に以下のいずれかが未実行と判断したら **実行を�
 
 判断後 `gh pr create [--draft]` を実行する。
 
-## PR Format（正本は pr-issue-style — コピーしない）
+## PR の書式（正本は pr-issue-style。コピーしない）
 
 タイトル・本文・分け方は `.agents/skills/pr-issue-style/`（`$pr-issue-style`）に従う。
 旧 Summary / Test plan / Risk / How to revert は使わない。

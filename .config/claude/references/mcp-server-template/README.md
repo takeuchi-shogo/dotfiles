@@ -3,7 +3,7 @@ status: reference
 last_reviewed: 2026-04-23
 ---
 
-# Project Context MCP Server Template
+# Project Context MCP Server テンプレート
 
 プロジェクト固有のコンテキストを Claude Code に提供する MCP サーバーのテンプレート。
 

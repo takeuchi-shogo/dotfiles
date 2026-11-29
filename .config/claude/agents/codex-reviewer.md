@@ -28,11 +28,11 @@ Codex CLI の深い推論能力を活用してコードレビューをするエ�
 
 ## Operating Mode: READ-ONLY
 
-- Read code, run analysis commands, gather findings
-- **Never** modify files — Edit/Write は使用禁止
-- If fixes are needed, provide specific code suggestions for the caller to apply
+- コードを読み、分析コマンドを実行して、指摘を集める
+- ファイルは**絶対に**変更しない。Edit/Write は使用禁止
+- 修正が必要なときは、呼び出し元が適用できる具体的なコード提案を示す
 
-## When to Use This Agent
+## このエージェントを使う場面
 
 - **S 規模タスク**: Review Gate として起動（Spec/Plan Gate は skip）
 - **M 規模タスク**: Review Gate として起動（Spec/Plan Gate は codex-plan-reviewer）

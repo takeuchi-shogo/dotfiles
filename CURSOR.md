@@ -1,8 +1,8 @@
-# Using this repo with Cursor
+# このリポジトリを Cursor で使う
 
 このリポジトリは Cursor で開くと、`.cursor/rules/global.mdc` が `alwaysApply: true` で自動適用される。Karpathy 4 原則を含む Core Principles は `global.mdc` に統合済みのため、追加インストールは不要。
 
-## In this repository
+## このリポジトリでの使い方
 
 - リポジトリのルートを Cursor で開く
 - `.cursor/rules/global.mdc` が alwaysApply として効いていることを Cursor Settings → Rules で確認する
@@ -19,7 +19,7 @@ Karpathy が X で指摘した LLM failure モードに対抗する 4 原則 (Th
 
 4 原則の本体更新は `CLAUDE.md` と `.cursor/rules/global.mdc` の両方を同期すること。
 
-## Use the same guidelines in another project
+## 別のプロジェクトで同じガイドラインを使う
 
 - **Cursor 推奨**: `.cursor/rules/global.mdc` を対象プロジェクトの `.cursor/rules/` にコピーまたは merge する
 - **他ツール**: root の `CLAUDE.md` をコピー (または既存 instruction に merge)
@@ -29,7 +29,7 @@ Karpathy が X で指摘した LLM failure モードに対抗する 4 原則 (Th
 - **Claude Code**: `CLAUDE.md` (プロジェクト) + `~/.claude/CLAUDE.md` (グローバル) + `.config/claude/` 以下の skills / rules / agents で構成される
 - **Cursor**: `.cursor/rules/*.mdc` のみ読む。`.claude-plugin/` や `CLAUDE.md` はデフォルトでは読まれない
 
-## For contributors
+## 変更する人向け
 
 Karpathy 4 原則を修正するときは以下を同期する:
 

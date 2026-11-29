@@ -525,7 +525,7 @@ Policy Gradient の手法を離散最適化に適応した指標群。
 K variant（K>=3）のスキル設定を並行評価し、
 各 variant の相対的な優劣を定量化する。
 
-- **RLOO**: Leave-One-Out baseline。
+- **RLOO**: Leave-One-Out のベースライン。
   自身を除く平均との差分。ノイズに強い
 - **GRPO**: グループ z-score 正規化。
   variant 間の相対位置を標準化

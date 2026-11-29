@@ -134,7 +134,7 @@ dotfiles 環境特有の制約 (要 prompt 内明示):
 - **commit gate**: lefthook pre-commit / commit-msg は Routine の commit でも発火。`--no-verify` 禁止
 - **冪等性**: 同一 Routine が連続 2 回 run しても被害が出ない設計 (例: 同じ PR に同じコメントを 2 回投稿しない仕組みを Constraints に書く)
 
-### "Dreaming" Feature (Inconclusive, 2026-05-14)
+### 「Dreaming」機能 (結論保留, 2026-05-14)
 
 Khairallah 記事は "Code with Claude on May 6th" (2026-05-06) で "Dreaming" feature が発表されたと主張する (Routine が過去 run を review し自己改善)。
 
@@ -150,7 +150,7 @@ Khairallah 記事は "Code with Claude on May 6th" (2026-05-06) で "Dreaming" f
 - ユーザーが claude.ai/code/routines にアクセスする機会があれば実在性確認
 - 確定したら本セクションを Real / Misnamed / Fabricated 判定で更新
 
-## Routines Pilot: Daily Health Check
+## Routines Pilot: 日次ヘルスチェック
 
 > 出典: yamadashy "Claude Code Routines" absorb (2026-04-29) — Task D。
 > 本セクションは仕様のみ。実機 pilot は別セッションで実施する。

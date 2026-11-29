@@ -21,7 +21,7 @@ Claude API で構造化出力を確実に得るための Architect-level パタ�
 
 ## 2. JSON Schema 設計パターン
 
-### required vs optional
+### required と optional
 
 - **required**: 必ず値が存在すべきフィールド。欠損時はモデルが推測してしまうリスクあり
 - **optional**: ソースに存在しない可能性があるフィールド
@@ -56,14 +56,14 @@ Claude API で構造化出力を確実に得るための Architect-level パタ�
 }
 ```
 
-### Format normalisation rules
+### フォーマット正規化のルール
 
 スキーマの `description` に正規化ルールを明記する:
 - 日付: `"ISO 8601 (YYYY-MM-DD)"`
 - 通貨: `"小数点以下2桁の数値。通貨記号は currency フィールドに分離"`
 - 電話番号: `"E.164 形式 (+819012345678)"`
 
-## 3. Validation-Retry Loop
+## 3. 検証と再試行のループ
 
 ```
 抽出 → 検証 → (不合格) → エラーフィードバック付き再抽出 → 検証 → ...
@@ -105,7 +105,7 @@ Claude API で構造化出力を確実に得るための Architect-level パタ�
 
 `conflict_detected: true` の場合、下流で人間レビューにルーティングする。モデルに「正しい方を選べ」と指示しない。
 
-## 4. Access Failure vs Valid Empty Result
+## 4. アクセス失敗と有効な空結果
 
 | 状態 | 意味 | 対応 |
 |------|------|------|
@@ -129,7 +129,7 @@ Claude API で構造化出力を確実に得るための Architect-level パタ�
 
 **混同すると**: 空結果を failure と誤判定 → 無限 retry。failure を空結果と誤判定 → データ欠損を見逃す。
 
-## 5. Batch Processing (Message Batches API)
+## 5. バッチ処理 (Message Batches API)
 
 | 観点 | 同期 API | Batch API |
 |------|----------|-----------|
