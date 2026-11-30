@@ -7,22 +7,25 @@ paths:
 # Go Rules
 
 Go Code Review Comments・Effective Go・Learn Go with Tests に基づく。
+ここには Google と Uber のどちらのスタイルを採るリポジトリでも成り立つ核だけを置く。詳しい判断は skill を使う。
+
+| 知りたいこと | skill |
+|---|---|
+| 読みやすさの原則、Google スタイル 3 文書の入口 | `go-google-style-guide` |
+| 命名・コメント・import・エラー文字列などの個別の決定 | `go-google-style-decisions` |
+| エラーのラップ、テストヘルパー、グローバル状態などの実践パターン | `go-google-best-practices` |
+| Uber Go Style Guide を採るリポジトリの規約 | `go-uber-style-guide` |
+| 構成・並行処理・graceful shutdown・観測性などの設計と本番運用 | `go-senior-developer` |
+
+リポジトリの既存の規約と linter 設定が最優先。Google と Uber のスタイルを 1 つのコードベースで混ぜない。
 
 ## エラーハンドリング
 
 - `if err != nil` を全てのエラー戻り値に対してチェックする — `_` への代入禁止
-- コンテキスト付きでラップする: `fmt.Errorf("failed to create user: %w", err)`
-- 比較には `errors.Is()` / `errors.As()` を使う — `==` 禁止
+- コンテキスト付きでラップする: `fmt.Errorf("create user %q: %w", name, err)`。"failed to" のような、どの層でも付く語は積み重なるので書かない
+- ラップされうるエラーの判定は `errors.Is()` / `errors.As()` を使う。ラップされない sentinel との比較なら `==` でもよい
 - センチネルエラーはパッケージレベルの `var ErrNotFound = errors.New(...)` で定義する
 - エラーメッセージは小文字で始め、句読点を付けない（ログ中で他のメッセージと結合されるため）
-
-```go
-// OK: 小文字、句読点なし
-fmt.Errorf("something bad")
-
-// NG: 大文字、句読点あり
-fmt.Errorf("Something bad.")
-```
 
 ## Nil とゼロ値
 
@@ -30,102 +33,26 @@ fmt.Errorf("Something bad.")
 - 空の JSON 配列 `[]` が必要な場合のみ `make([]T, 0)` を使う
 - map への書き込み前に nil チェックする: `if m == nil { m = make(...) }`
 
-## 命名規約
+## 命名
 
-### 基本ルール
-
-- MixedCaps のみ — exported 名にアンダースコアを使わない
-- パッケージ名: 短い小文字の単語（例: `user`, `http`）。`util`, `common`, `misc` は避ける
-- パッケージ名から識別子の冗長性を排除する（`chubby.File` であって `chubby.ChubbyFile` ではない）
-- アクロニム: `ID`, `URL`, `API`, `HTTP` は全大文字（`userId` → `userID`）
-- interface: 単一メソッドなら `-er` サフィックス（`Reader`, `Writer`, `Formatter`）
-
-### レシーバ名
-
-- 型名の1-2文字の略語を使う（`s` for `Server`, `cl` for `Client`）
-- `me`, `this`, `self` は使わない — Go ではレシーバはただのパラメータ
-- 同じ型の全メソッドで一貫させる（あるメソッドで `c`、別で `cl` としない）
+- MixedCaps のみ。パッケージ名は短い小文字の単語にし、`util`, `common`, `misc` は避ける
+- レシーバ名は型名の 1-2 文字の略語にし、同じ型の全メソッドで揃える。`me`, `this`, `self` は使わない
+- getter に `Get` を付けない（`Owner()`）
+- 単一メソッドの interface は `-er` サフィックスにする（`Reader`, `Writer`, `Formatter`）
+- 単位は名前でなく型で表す（`timeout time.Duration`）。型で区別できない ID は Newtype にする（`type UserID int64`）
+- 関数名は呼び出し側で読んだとき何が起きるか分かる名前にする（`handleError` より `logAndReturnError`）。二重否定を生む名前（`isNotDisabled`）は避ける
+- 詳細（initialism、変数名の長さ、繰り返しの削り方）は `go-google-style-decisions` を見る
 
 ### レシーバ型（Value vs Pointer）の選択
 
-**pointer レシーバ**を使う場合:
-- メソッドがレシーバを変更する
-- `sync.Mutex` などの同期フィールドを含む（コピー防止）
-- 大きな struct や array（効率のため）
-
-**value レシーバ**を使う場合:
-- map, func, chan 型（pointer を使わない）
-- スライスでメソッドがリスライス・再割り当てしない
-- `time.Time` のような小さな値型
-- ミュータブルなフィールドやポインタを含まない
-
-**迷ったら pointer レシーバを使う。同じ型で pointer と value を混ぜない。**
-
-### Getter の命名
-
-- `GetOwner()` ではなく `Owner()` — Go では Get プレフィックスを付けない
-- setter は `SetOwner()` で OK
-
-### 変数名のスコープルール
-
-宣言からの距離に応じて名前の長さを決める（Go Code Review Comments 公式ルール）:
-- レシーバ: 1-2文字（`s`, `cl`）
-- ループインデックス: 1文字 OK（`i`, `j`）
-- 短いスコープの変数: 短い名前 OK（`r` for reader, `c` for count）
-- パッケージレベル・広いスコープ: 説明的な名前が必要
-
-```go
-// OK: 短いスコープなら短い名前
-for i, v := range items { ... }
-
-// OK: 広いスコープなら説明的に
-var defaultUserTimeout time.Duration
-```
-
-### 型で意味を表現する
-
-Go の型システムを活かし、名前に単位を埋め込まない:
-
-```go
-// Go 慣用: 型で単位を表現（標準ライブラリ全体で使用）
-func Dial(addr string, timeout time.Duration) (Conn, error)
-
-// 非慣用: 名前に単位を埋め込む（C スタイル）
-func Dial(addr string, timeoutMs int64) (Conn, error)
-```
-
-型で区別できない場合は Newtype パターンを使う:
-- `type UserID int64`, `type ArticleID int64` で取り違えを防ぐ
-- iota で enum を定義し、string フラグの暗黙的な値域を排除する
-
-### 「何をするか」を表現する
-
-- `onMessageReceived` ✗ → `storeReceivedMessage` ✓
-- `handleError` ✗ → `logAndReturnError` ✓
-- 関数名は「呼び出し側で読んだとき何が起きるか分かる」名前にする
-
-### 否定を避ける
-
-- `isEnabled` ✓, `isDisabled` △, `isNotDisabled` ✗
-- 条件分岐で二重否定を生まないようにする
+- pointer レシーバ: レシーバを変更する、`sync.Mutex` などコピーできないフィールドを含む、大きな struct
+- value レシーバ: map・func・chan、reslice しない slice、`time.Time` のような小さな値型
+- 迷ったら pointer レシーバを使う。同じ型で pointer と value を混ぜない
 
 ## Import
 
-- 標準ライブラリを第1グループ、外部パッケージを第2グループに分け、空行で区切る
-- `goimports` を使って自動整理する
-- リネームは名前衝突時のみ — パッケージ名が良ければリネーム不要
-- `import _`（副作用のみ）は `package main` またはテストでのみ使う
-- `import .` はほぼ使わない（循環依存のテストなど限定的なケースのみ）
-
-```go
-import (
-    "fmt"
-    "os"
-
-    "github.com/foo/bar"
-    "rsc.io/goversion/version"
-)
-```
+- 標準ライブラリを第 1 グループ、外部パッケージを第 2 グループに分け、空行で区切る。`goimports` で整える
+- リネームは `go-google-style-decisions` か `go-uber-style-guide`、`import _`（副作用のみ）と `import .` の扱いは `go-google-style-decisions` を見る
 
 ## context.Context
 
@@ -147,66 +74,13 @@ import (
 
 ## 関数設計
 
-### Early Return の徹底
-
-アンハッピーパスを先にガード節で追い出し、ハッピーパスをフラットに保つ:
-
-```go
-// OK: エラーを先に処理、正常パスはフラット
-x, err := f()
-if err != nil {
-    return err
-}
-// x を使う処理（インデントなし）
-
-// NG: else に正常パスを書く
-if err != nil {
-    // エラー処理
-} else {
-    // 正常パス（不要なインデント）
-}
-```
-
-### Named Result と Naked Return
-
-- named result は同じ型のパラメータ2-3個の意味を区別する場合、または defer で変更する場合に使う
-- naked return は数行の小さな関数でのみ許容。中規模以上の関数では明示的に return する
-
-### 値渡し vs ポインタ渡し
-
-- バイト数節約のためだけにポインタを渡さない
-- `*string`, `*io.Reader` は固定サイズなので直接渡す
-- 関数内で `*x` としてしか参照しないなら、引数をポインタにすべきではない
-
-### Command-Query Separation
-
-- Query（値を返す）: 副作用なし。呼び出し回数で結果が変わらない
-- Command（状態を変える）: 戻り値は error のみ（Go 慣用の `(value, error)` は例外）
+- アンハッピーパスを先にガード節で追い出し、ハッピーパスをフラットに保つ。正常パスを `else` に書かない
+- Command-Query Separation: Query（値を返す）は副作用を持たない。Command（状態を変える）の戻り値は error のみ（Go 慣用の `(value, error)` は例外）
+- named result、naked return、値渡しとポインタ渡しの判断は `go-google-style-decisions` を見る
 
 ## セキュリティ
 
-### 暗号論的乱数
-
-鍵やトークンの生成には `math/rand` を使わない。`crypto/rand` を使う:
-
-```go
-import "crypto/rand"
-
-// Go 1.24+
-func Key() string {
-    return rand.Text()
-}
-
-// Go 1.23 以前
-func Key() string {
-    buf := make([]byte, 32)
-    _, err := rand.Read(buf)
-    if err != nil {
-        panic(err) // システムエントロピー枯渇は回復不能
-    }
-    return hex.EncodeToString(buf)
-}
-```
+鍵やトークンの生成には `math/rand` を使わず `crypto/rand` を使う（Go 1.24+ なら `rand.Text()`）。
 
 ## テスト
 
@@ -214,14 +88,7 @@ func Key() string {
 - テストケース名は説明的に: `{name: "ユーザーが見つからない場合にエラーを返す"}`
 - テストヘルパーには `t.Helper()` を呼ぶ
 - 安全な場合は `t.Parallel()` で並列実行する
-- テスト失敗メッセージには入力・実際の値・期待値を全て含める:
-
-```go
-if got != tt.want {
-    t.Errorf("Foo(%q) = %d; want %d", tt.in, got, tt.want)
-}
-```
-
+- テスト失敗メッセージには入力・実際の値・期待値を全て含める: `t.Errorf("Foo(%q) = %d; want %d", tt.in, got, tt.want)`
 - `func ExampleFoo()` でドキュメントと実行可能テストを兼ねる
 - パフォーマンスが重要な箇所には `func BenchmarkFoo(b *testing.B)` を書く
 
