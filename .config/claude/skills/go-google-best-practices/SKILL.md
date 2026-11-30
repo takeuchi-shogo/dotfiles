@@ -19,7 +19,7 @@ Google の Go Style 文書群のうち、Best Practices の実践パターンを
 - この文書は normative でも canonical でもなく、Guide を補助する文書である (本文冒頭 `About` の Note)。
   Guide と Decisions に反する使い方をしない。
 - 「よくある状況での指針」であり、あらゆる場面に当てはまるとは限らない。選択肢とその判断材料が併記されている。
-- 優先順位は、リポジトリ既存の規約と linter、次に Guide / Decisions、その次にこの文書とする。
+- 優先順位はリポジトリ既存の規約と linter、次に Guide / Decisions、その次にこの文書とする。
   Uber スタイルとは混ぜない (どちらかに揃える)。
 - レビューで指摘するときは、節名 (例: `Placement of %w in errors`) を引用して根拠にする。
 
@@ -28,15 +28,15 @@ Google の Go Style 文書群のうち、Best Practices の実践パターンを
 - `Function and method names` / `Avoid repetition`: 関数名にパッケージ名・レシーバ型・引数名・戻り値の型名を繰り返さない。
   `yamlconfig.Parse` であって `ParseYAMLConfig` ではない。区別が必要なときだけ `WriteTextTo` / `WriteBinaryTo` のように足す。
 - `Naming conventions`: 値を返す関数は名詞的に (`Get` を付けない)、動作する関数は動詞的に。
-  型違いの同一機能は末尾に型名 (`ParseInt64`)。主となる版は型名を省ける。
+  型違いの同一機能は末尾に型名 (`ParseInt64`)。主に使う関数は型名を省ける。
 - `Test double and helper packages`: テストダブルを別パッケージに置くなら、元パッケージ名に `test` を足した名前 (`creditcardtest`) が安全な選択肢。
   - ダブルが 1 種類なら `Stub` のように短く。`StubService` や `StubCreditCardService` よりよい。
   - 振る舞いが複数なら振る舞いで命名 (`AlwaysCharges` / `AlwaysDeclines`)。
   - 対象型が複数なら型を含める (`StubService` / `StubStoredValue`)。
   - Bazel を使うなら `go_library` を `testonly` にする。
-- `Local variables in tests`: テスト内のダブル変数は、本番型と区別できる名前にする (`spyCC`。`cc` だけにしない)。
+- `Local variables in tests`: テスト内でテストダブルを入れる変数は本番型と区別できる名前にする (`spyCC`。`cc` だけにしない)。
 - `Shadowing`: `:=` が新しい変数を作る場面 (新しいスコープ) と、既存変数を上書きする場面 (stomping) を区別する。
-  `if` ブロック内の `ctx, cancel := ...` はブロック外に効かないバグになる。代入したいなら `var cancel func()` を宣言して `=` を使う。
+  `if` ブロック内の `ctx, cancel := ...` は新しい変数を作るので、ブロックの外の `ctx` が更新されないバグになる。代入したいなら `var cancel func()` を宣言して `=` を使う。
   標準パッケージと同名の変数は、ごく小さなスコープを除いて避ける (`url` で `net/url` が使えなくなる)。
 - `Util packages`: `util` / `helper` / `common` のような中身を表さない名前は避ける。呼び出し側の見え方 (`spannertest.NewDatabaseFromFile`) で名前を決める。
 
@@ -60,7 +60,7 @@ Google の Go Style 文書群のうち、Best Practices の実践パターンを
   呼び出し側に `errors.Is` / `errors.As` させたいなら `%w`。アプリ内部の private helper では検査可能性を保つ用途が主で、公開 API では文書化・テストして契約にする場合に使う。
   境界では、内部エラーを利用者が判定する契約 (文書化・テスト済み) でなければ、生のエラーを `%w` で流さず、多くの場合は標準化されたエラー空間 (gRPC の status code など) へ変換するほうがよい。境界・利用者・公開契約に応じて判断する。
 - `Placement of %w in errors`: 原則は末尾 (`"...: %w"`)。エラー文字列の並びがチェーンの新旧順と一致する。
-  例外が `Sentinel error placement`: 失敗の大分類を表す sentinel は先頭 (`"%w: invalid header"`) に置き、種別を最初に見せる。
+  例外は `Sentinel error placement` で、失敗の大分類を表す sentinel は先頭 (`"%w: invalid header"`) に置き、種別を最初に見せる。
 - `Logging errors`: エラーを返すなら、通常は自分ではログに出さず呼び出し側に任せる (ログの重複を避ける)。
   PII に注意する。`log.Error` は flush を伴い高コストなので、対処可能なものに絞る。
   `Custom verbosity levels`: 高コストな引数は `if log.V(2) { ... }` で囲む。`log.V(2).Infof("%v", sql.Explain())` は無効でも `Explain` を評価する。
@@ -73,7 +73,7 @@ Google の Go Style 文書群のうち、Best Practices の実践パターンを
 
 - `Conventions`: 全パラメータを列挙しない。間違えやすい・自明でないものだけ、理由とともに書く。
 - `Contexts`: キャンセルで中断し `ctx.Err()` を返すのは自明なので書かない。違う挙動のときだけ書く。
-- `Concurrency`: 読み取りは安全、変更は安全でないと想定される。想定と違う場合 (LRU の `Lookup` が内部を更新する等)、
+- `Concurrency`: 利用者は、読み取りは安全で、変更は安全でないと想定する。想定と違う場合 (LRU の `Lookup` が内部を更新する等)、
   API が同期を提供する場合、利用者実装の interface に並行性の要件がある場合に書く。
 - `Cleanup`: 呼び出し側が行う後始末 (`Stop`、`resp.Body.Close`) を書く。
 - `Errors`: 重要な sentinel やエラー型を書く。ポインタかどうかも明記する (`*PathError`)。
@@ -96,7 +96,7 @@ Google の Go Style 文書群のうち、Best Practices の実践パターンを
 - `Function argument lists`: 引数を増やしすぎない。設定が多いなら関数を分割するか、option struct か variadic options を使う。
   主に exported API の話で、非公開には過剰なことがある。
 - `Option structure`: 最後の引数に struct を渡す。呼び出しが自己説明的でフィールドを省ける。`context.Context` は含めない。
-  全員が何か指定する、多くの呼び出し元が多数指定する、複数関数で共有する場合に向く。
+  すべての呼び出し元が何かを指定する、多くの呼び出し元が多数指定する、複数関数で共有する場合に向く。
 - `Variadic options`: `func(*options)` を返す関数群。ほとんどの呼び出し元が指定しない、数が多い、失敗しうる、独自拡張させたい場合に向く。
   追加コードが多いので、利点が上回るときだけ使う。
   ブール設定は `FailFast(enable bool)` のように引数を取る (`EnableFailFast()` にしない)。競合する非累積 option は最後に渡したものが勝つ。累積 option は順序どおり加算・結合する。
@@ -110,11 +110,11 @@ Google の Go Style 文書群のうち、Best Practices の実践パターンを
 ## Tests
 
 - `Leave testing to the Test function`: セットアップ・後始末の test helper と、正しさを検査して失敗させる assertion helper を区別する。
-  assertion helper は Go では慣用的でない。共通の検査は、Test 内にインライン化する、table-driven にする、
+  assertion helper は Go では慣用的でない。共通の検査は Test 内にインライン化する、table-driven にする、
   または `testing.T` を取らず `error` を返す関数にして、失敗の判断と文面は Test 側に置く。`cmp.Option` の提供も有効。
-- `Designing extensible validation APIs`: 利用者が自分の実装を検証できる受け入れテスト用 API (`fstest.TestFS` のような受け入れテスト用関数) の作り方。
+- `Designing extensible validation APIs`: 利用者が自分の実装を検証できる受け入れテスト用 API (例: `fstest.TestFS`) の作り方。
   パッケージは慣例どおり `test` を足した名前にする。
-- `Use real transports`: HTTP/RPC の結合テストでは、本物のクライアントをテスト用サーバに繋ぐ。クライアントを手で模倣しない。
+- `Use real transports`: HTTP/RPC の結合テストでは本物のクライアントをテスト用サーバに繋ぐ。クライアントを手で模倣しない。
 - `t.Error vs. t.Fatal`: 原則は続行する。続行できないセットアップ失敗には `t.Fatal`。
   table の 1 件だけ失敗する場合、`t.Run` を使わないなら `t.Error` + `continue`、サブテスト内なら `t.Fatal`。
 - `Error handling in test helpers`: セットアップ・後始末 helper は、前提条件が失敗して続行不能なとき `t.Fatalf` を優先し、何が起きたかを文面に含める。`t.Error` / `t.Fatal` 系で失敗を報告する helper は `t.Helper()` を呼ぶ (失敗しうる処理がなければ不要)。後始末は必要に応じて `t.Cleanup` を使える。
@@ -122,7 +122,7 @@ Google の Go Style 文書群のうち、Best Practices の実践パターンを
   別 goroutine では `t.Error` して return する。`t.Parallel` を付けても安全にならない。
 - `Use field names in struct literals`: table-driven のケースはフィールド名を付ける (長い、同型が隣接、ゼロ値を省く場合)。
 - `Keep setup code scoped to specific tests`: 重いセットアップは `init` や package 変数に置かず、必要なテストから明示的に呼ぶ。
-  `When to use a custom TestMain entrypoint`: 全テストが共通の、後始末を要するセットアップを必要とする場合だけ。最初の選択肢にしない。
+  `When to use a custom TestMain entrypoint`: 全テストが後始末を要する共通のセットアップを必要とする場合だけ使う。最初の選択肢にしない。
   `Amortizing common test setup`: 高コスト、一部のテストのみ、後始末不要なら `sync.Once`。
 
 ## String concatenation
@@ -148,7 +148,7 @@ Google の Go Style 文書群のうち、Best Practices の実践パターンを
 - `Interface ownership and visibility`: 不要な interface を export しない。interface は原則、使う側 (consumer) が必要なメソッドだけで定義する。
   プロトコル自体が成果物 (`io.Writer`)、重複の抑制、循環の解消では提供側が持ってよい。
 - `Designing effective interfaces`: 小さく保つ。複雑さに見合う文書を付ける。引数は interface、戻り値は具体型 (accept interfaces, return concrete types)。
-  戻り値を interface にするのは、API の面を絞る (`error`)、実行時に実装が変わる、循環依存を避ける場合。理由なく隠さない。
+  戻り値を interface にするのは、公開する API を絞る (`error`)、実行時に実装が変わる、循環依存を避ける場合。理由なく隠さない。
 
 ## 使い方の目安
 
