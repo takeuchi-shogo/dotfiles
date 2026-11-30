@@ -1,6 +1,6 @@
 ---
 status: reference
-last_reviewed: 2026-04-23
+last_reviewed: 2026-11-30
 ---
 
 # Go Project Layout Guide
@@ -12,7 +12,7 @@ last_reviewed: 2026-04-23
 | Type | 用途 | 主要ディレクトリ |
 |------|------|----------------|
 | CLI Tool | コマンドラインアプリ | `cmd/{name}/`, `internal/`, optional `pkg/` |
-| Library | 再利用可能なコード | `pkg/{name}/`, `internal/` |
+| Library | 再利用可能なコード | リポジトリ直下 (またはサブパッケージ), `internal/` |
 | Service | HTTP API, マイクロサービス | `cmd/{service}/`, `internal/`, `api/`, `web/` |
 | Monorepo | 複数関連パッケージ | `go.work`, separate modules |
 | Workspace | ローカル複数モジュール開発 | `go.work`, replace directives |
@@ -38,7 +38,7 @@ module github.com/jdoe/MyProject
 |-------------|------|--------|
 | `cmd/` | エントリポイント | main パッケージ。フラグ解析→依存注入→`Run()` のみ |
 | `internal/` | 非公開コード | 外部パッケージからインポート不可 |
-| `pkg/` | 公開ライブラリ | 外部消費者にも有用な場合のみ |
+| `pkg/` | 公開ライブラリ | 外部消費者にも有用な場合のみ。公式の構成例 (https://go.dev/doc/modules/layout) には出てこない慣習 |
 | `api/` | API 定義 | OpenAPI spec, proto files |
 | `web/` | Web アセット | テンプレート、静的ファイル |
 | `testdata/` | テストフィクスチャ | Go build に含まれない |

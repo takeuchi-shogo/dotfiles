@@ -1,6 +1,6 @@
 ---
 status: reference
-last_reviewed: 2026-04-23
+last_reviewed: 2026-11-30
 ---
 
 # Go Idioms Checklist
@@ -101,7 +101,7 @@ last_reviewed: 2026-04-23
 ## 9. 標準ライブラリ
 
 - [ ] `time.Duration` で期間を表現（`int` + ナノ秒単位にしない）
-- [ ] ループ内で `time.After` を使わない（Timer リーク。`time.NewTimer` + `Stop`）
+- [ ] Timer を再利用する、`Reset` する、明示的に止めるなら `time.NewTimer` + `Stop`（Go 1.23 未満ではループ内の `time.After` が Timer リークになる。1.23 以降は参照されない未停止の Timer を GC が回収する）
 - [ ] JSON: 埋め込み型のフィールド昇格、`time.Time` の monotonic clock、`map[string]any` の型情報喪失に注意
 - [ ] SQL: `Open` 後に `Ping`、コネクションプール設定、`rows.Close()` の defer、null 対応
 - [ ] `io.Closer` 実装型は defer で確実に close
@@ -133,86 +133,6 @@ last_reviewed: 2026-04-23
 - [ ] GC 負荷: ポインタを多く持つ大きなヒープは GC を圧迫
 - [ ] Docker/K8s: `GOMAXPROCS` は CFS quota を反映しない（`automaxprocs` 等で対応）
 
-## 12. 境界でのデータ保護（Uber Style Guide）
+## 12. Uber Style Guide 由来のパターン
 
-```go
-// Bad: 内部状態への参照を共有
-func (d *Driver) SetTrips(trips []Trip) {
-    d.trips = trips
-}
-
-// Good: コピーして内部状態を保護
-func (d *Driver) SetTrips(trips []Trip) {
-    d.trips = make([]Trip, len(trips))
-    copy(d.trips, trips)
-}
-
-// Bad: 内部マップへの参照を返す
-func (s *Stats) Snapshot() map[string]int {
-    return s.counters
-}
-
-// Good: コピーを返す
-func (s *Stats) Snapshot() map[string]int {
-    result := make(map[string]int, len(s.counters))
-    for k, v := range s.counters {
-        result[k] = v
-    }
-    return result
-}
-```
-
-## 13. Struct 初期化パターン（Uber Style Guide）
-
-```go
-// Bad: 位置引数
-cfg := Config{true, "localhost", 8080}
-
-// Good: フィールド名指定
-cfg := Config{
-    Enabled: true,
-    Host:    "localhost",
-    Port:    8080,
-}
-
-// ゼロ値 struct は var で宣言
-var cfg Config
-
-// enum は iota + 1 から開始（ゼロ値を無効値にする）
-type Operation int
-const (
-    Add Operation = iota + 1
-    Subtract
-    Multiply
-)
-```
-
-## 14. Functional Options パターン
-
-```go
-type Option func(*Server)
-
-func WithPort(port int) Option {
-    return func(s *Server) { s.port = port }
-}
-
-func WithTimeout(t time.Duration) Option {
-    return func(s *Server) { s.timeout = t }
-}
-
-func NewServer(opts ...Option) *Server {
-    s := &Server{port: 8080, timeout: 30 * time.Second}
-    for _, opt := range opts {
-        opt(s)
-    }
-    return s
-}
-```
-
-## 15. Interface コンパイル時検証
-
-```go
-// 型が interface を実装していることをコンパイル時に保証
-var _ http.Handler = (*Handler)(nil)
-var _ io.ReadWriter = (*MyType)(nil)
-```
+境界での slice/map のコピー、struct のフィールド名つき初期化、enum を 1 から始める、Functional Options、interface のコンパイル時検証は、`go-uber-style-guide` skill の SKILL.md と、同梱の `references/style.md` の同名の節を見る。
