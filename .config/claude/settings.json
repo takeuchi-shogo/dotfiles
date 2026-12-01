@@ -863,7 +863,8 @@
     "show-me@skills": true,
     "document-skills@anthropic-agent-skills": true,
     "yomiyasu@yomiyasu": true,
-    "visual-explainer@visual-explainer-marketplace": true
+    "visual-explainer@visual-explainer-marketplace": true,
+    "typescript@typescript-skills": true
   },
   "extraKnownMarketplaces": {
     "openai-codex": {
@@ -918,6 +919,12 @@
       "source": {
         "source": "github",
         "repo": "nicobailon/visual-explainer"
+      }
+    },
+    "typescript-skills": {
+      "source": {
+        "source": "github",
+        "repo": "microsoft/typescript-skills"
       }
     }
   },
