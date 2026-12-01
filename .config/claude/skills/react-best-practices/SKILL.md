@@ -24,7 +24,7 @@ Vercel Engineering の React / Next.js 性能ガイドを、コードの作成�
 5. 上流は前提のバージョンを書いていないが、新しい React / Next.js にしかない API を使うルールがある。`<Activity>`、`useEffectEvent` (React 19.2 以降。`rules/react.md` による)、`after()`、React DOM の resource hints はバージョンによって使えない。`package.json` のバージョンを確かめてから勧める。
 6. `rerender-` と `js-` のルールは計測で効果を確かめられる箇所にだけ使う。`rules/react.md` は React Compiler を既定にしている。Compiler が有効なら、`memo` / `useMemo` / `useCallback` を手で足すルール (`rerender-memo`、`rerender-memo-with-default-value` など) は、Compiler が外せなかった箇所にだけ使う。
 
-7. ルールのコード例は性能の説明が目的で、セキュリティまでは考えていない。次の 3 つはそのまま写さない。
+7. 次の 3 つのルールのコード例は、性能の説明のために、セキュリティ上まずい書き方を含んでいる。そのまま写さない。
    - `server-after-nonblocking` の例は session cookie の生の値をログに渡している。ログには cookie やトークンの値を入れず、検証済みのユーザー ID などにする。
    - `server-cache-lru` の例はユーザーのデータをリクエストをまたぐキャッシュに 5 分置く。権限の判定に使うデータやユーザーごとの機微なデータは置かない。置くなら、呼び出し側で毎回認可する。
    - `rendering-hydration-no-flicker` は認証状態にも使えると書いているが、`dangerouslySetInnerHTML` の `__html` は静的な文字列に限り、値を埋め込まない。認証状態はこの方法で扱わない。
@@ -73,7 +73,7 @@ Vercel Engineering の React / Next.js 性能ガイドを、コードの作成�
 
 - `client-swr-dedup`: SWR でリクエストの重複排除・キャッシュ・再検証を行う。
 - `client-event-listeners`: グローバルなイベントリスナーはコンポーネントのインスタンスごとに登録せず、`useSWRSubscription()` で共有する。
-- `client-passive-event-listeners`: touch / wheel のリスナーに `{ passive: true }` を付け、スクロールの遅れをなくす。
+- `client-passive-event-listeners`: `preventDefault()` を呼ばない touch / wheel のリスナーに `{ passive: true }` を付け、スクロールの遅れをなくす。独自のスワイプやズームなど `preventDefault()` が要るリスナーには付けない。
 - `client-localstorage-schema`: localStorage のデータにはバージョンを付け、最小限にする。トークンや個人情報は保存しない。
 
 ## 5. 再レンダーの削減 (MEDIUM, `rerender-`)
