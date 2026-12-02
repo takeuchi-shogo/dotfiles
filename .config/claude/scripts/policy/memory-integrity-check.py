@@ -38,16 +38,24 @@ def _glob_memory_files() -> list[Path]:
     return sorted(files)
 
 
+def _checksum(f: Path) -> str | None:
+    try:
+        return hashlib.sha256(f.read_bytes()).hexdigest()[:16]
+    except OSError:
+        return None
+
+
 def _compute_checksums(files: list[Path]) -> dict[str, str]:
-    """Compute SHA-256 checksums for given files."""
-    checksums: dict[str, str] = {}
-    for f in files:
-        try:
-            content = f.read_bytes()
-            checksums[str(f)] = hashlib.sha256(content).hexdigest()[:16]
-        except OSError:
-            continue
-    return checksums
+    """Compute SHA-256 checksums for given files.
+
+    open ごとに Defender の検査待ちが入り、逐次だと cold で 5s 超かかるため並列に読む。
+    改ざん検知の強度を保つため mtime 等での読み飛ばしはしない。
+    """
+    from concurrent.futures import ThreadPoolExecutor
+
+    with ThreadPoolExecutor(max_workers=16) as ex:
+        sums = ex.map(_checksum, files)
+    return {str(f): s for f, s in zip(files, sums) if s is not None}
 
 
 def _load_stored_checksums() -> dict[str, str] | None:
