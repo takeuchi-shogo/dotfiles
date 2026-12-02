@@ -16,6 +16,8 @@ Output: JSON with additionalContext on stdout (if tests fail)
 
 from __future__ import annotations
 
+import contextlib
+import hashlib
 import importlib.util
 import json
 import os
@@ -23,6 +25,7 @@ import pathlib
 import re
 import shlex
 import shutil
+import stat
 import subprocess
 import sys
 import tempfile
@@ -247,6 +250,115 @@ def _run_tests(cmd: str) -> tuple[bool, str]:
             file=sys.stderr,
         )
         return False, f"test runner exception: {exc}"
+
+
+FINGERPRINT_MAX_UNTRACKED_BYTES = 64 * 1024 * 1024
+PASS_MARKER_TTL_SEC = 3600
+
+
+def _hash_untracked(top: str, names: list[bytes], h: "hashlib._Hash") -> bool:
+    """未追跡ファイルを h に混ぜる。内容を確定できない物が 1 つでもあれば False。"""
+    total = 0
+    for name in names:
+        path = os.path.join(top, os.fsdecode(name))
+        h.update(name + b"\0")
+        st = os.lstat(path)
+        if stat.S_ISLNK(st.st_mode):
+            h.update(b"L" + os.fsencode(os.readlink(path)))
+            continue
+        if not stat.S_ISREG(st.st_mode):
+            return False
+        total += st.st_size
+        if total > FINGERPRINT_MAX_UNTRACKED_BYTES:
+            return False
+        h.update(f"{stat.S_IMODE(st.st_mode):o}".encode())
+        with open(path, "rb") as f:
+            h.update(hashlib.file_digest(f, "sha256").digest())
+    return True
+
+
+def _worktree_fingerprint() -> str | None:
+    """HEAD・未コミット差分・未追跡ファイル内容のハッシュ。確定できなければ None。
+
+    Stop のたびに全テスト (dotfiles では ~45s) を回していたため、前回通過時と
+    作業ツリーが同一なら結果も同一とみなして省略する判定に使う。None は
+    「省略しない (テストを実行する)」側に倒すための値。
+    指紋に入らない入力 (gitignore 済みファイル・環境変数・repo 外の状態・flaky)
+    は PASS_MARKER_TTL_SEC で再実行させて上限を切る。
+    """
+
+    def git(*args: str, cwd: str | None = None) -> bytes:
+        return subprocess.run(
+            ["git", *args],
+            capture_output=True,
+            check=True,
+            timeout=10,
+            cwd=cwd or os.getcwd(),
+        ).stdout
+
+    try:
+        top = os.fsdecode(git("rev-parse", "--show-toplevel").strip())
+        h = hashlib.sha256()
+        h.update(git("rev-parse", "HEAD", cwd=top))
+        h.update(
+            git(
+                "diff",
+                "HEAD",
+                "--binary",
+                "--no-ext-diff",
+                "--no-textconv",
+                "--no-color",
+                "--ignore-submodules=none",
+                cwd=top,
+            )
+        )
+        untracked = git("ls-files", "-o", "--exclude-standard", "-z", cwd=top)
+        names = sorted(filter(None, untracked.split(b"\0")))
+        if not _hash_untracked(top, names, h):
+            return None
+    except (subprocess.SubprocessError, OSError):
+        return None
+    return h.hexdigest()
+
+
+def _pass_marker_path(test_cmd: str) -> str:
+    raw = f"{os.getcwd()}\0{test_cmd}".encode(errors="surrogateescape")
+    key = hashlib.sha256(raw).hexdigest()[:16]
+    return os.path.join(COUNTER_DIR, f"tests-passed-{key}")
+
+
+def _tests_already_passed(test_cmd: str, fingerprint: str | None) -> bool:
+    if fingerprint is None:
+        return False
+    path = _pass_marker_path(test_cmd)
+    try:
+        age = time.time() - os.stat(path).st_mtime
+        if not 0 <= age < PASS_MARKER_TTL_SEC:
+            return False
+        with open(path, encoding="utf-8") as f:
+            return f.read().strip() == fingerprint
+    except FileNotFoundError:
+        return False
+    except (OSError, ValueError) as exc:
+        print(f"[completion-gate] pass marker unreadable: {exc}", file=sys.stderr)
+        return False
+
+
+def _record_tests_passed(test_cmd: str, fingerprint: str | None) -> None:
+    if fingerprint is None:
+        return
+    path = _pass_marker_path(test_cmd)
+    tmp = f"{path}.{os.getpid()}.tmp"
+    try:
+        os.makedirs(COUNTER_DIR, exist_ok=True)
+        with open(tmp, "w", encoding="utf-8") as f:
+            f.write(fingerprint)
+        os.replace(tmp, path)
+    except OSError as exc:
+        print(f"[completion-gate] pass marker write failed: {exc}", file=sys.stderr)
+    finally:
+        with contextlib.suppress(FileNotFoundError):
+            os.unlink(tmp)
 
 
 def _classify_test_failure(output: str) -> tuple[str, str]:
@@ -1581,8 +1693,16 @@ def main() -> None:
             json.dump({"systemMessage": "\n".join(advisories_notests)}, sys.stdout)
         return
 
+    fingerprint = _worktree_fingerprint()
+    tests_skipped = _tests_already_passed(test_cmd, fingerprint)
+    if tests_skipped:
+        print(
+            "[Completion Gate] 前回テスト通過時から作業ツリーに変更なし — テストを省略",
+            file=sys.stderr,
+        )
+
     # Step 1: Try selective tests first (fast feedback)
-    selective = _try_selective_tests()
+    selective = None if tests_skipped else _try_selective_tests()
     if selective is not None:
         sel_success, sel_output, sel_cmd = selective
         if not sel_success:
@@ -1612,11 +1732,13 @@ def main() -> None:
         )
 
     # Step 2: Run full test suite
-    success, output = _run_tests(test_cmd)
+    success, output = (True, "") if tests_skipped else _run_tests(test_cmd)
 
     if success:
         _reset_retries()
-        print(f"[Completion Gate] テスト通過 ({test_cmd})", file=sys.stderr)
+        if not tests_skipped:
+            _record_tests_passed(test_cmd, fingerprint)
+            print(f"[Completion Gate] テスト通過 ({test_cmd})", file=sys.stderr)
         # Advisory messages (non-blocking)
         advisories: list[str] = []
         # Layer 0 チェックはスキップ — このブランチは直前にテスト実行・成功済み
