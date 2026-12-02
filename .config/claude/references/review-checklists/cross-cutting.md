@@ -91,9 +91,9 @@ LLM エージェントが反復的編集で蓄積する品質劣化パターン�
 テストスイートは structural decay を検出できないため、レビューで捕捉する必要がある。
 詳細: `references/iterative-degradation-awareness.md`
 
-- `must:` 新ロジックが既存の大関数（50行超 or CC>10）にパッチされていないか → focused callable に分割すべき
-- `must:` 同じ構造（引数パース、バリデーション等）が値だけ変えてコピーされていないか → 共通関数に抽出
-- `consider:` elif/case チェーンが成長していないか → dispatch table やポリモーフィズムを検討
+- `must:` 新ロジックが既存の大関数（50行超 or CC>10）にパッチされていないか → 足す分を focused callable に切り出すべき
+- `must:` 同じ構造（引数パース、バリデーション等）が値だけ変えて 3 か所以上にコピーされていないか → 共通関数に抽出（2 か所までは指摘しない）
+- `consider:` elif/case チェーンが伸び続けて読めなくなっていないか → dispatch table を検討（分岐が 2〜3 個なら if / switch のままでよい）
 - `consider:` 変更が「既存コードに追加」ではなく「設計を拡張」しているか
 
 ## CC-10. ドキュメントの同期
