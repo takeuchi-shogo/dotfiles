@@ -3,5 +3,5 @@
 # =============================================================================
 
 if (( $+commands[direnv] )); then
-  eval "$(direnv hook zsh)"
+  _cached_eval direnv -- direnv hook zsh && source $REPLY
 fi

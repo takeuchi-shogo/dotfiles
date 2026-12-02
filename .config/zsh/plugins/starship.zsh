@@ -1,2 +1,2 @@
 # Starship (Prompt)
-eval "$(starship init zsh)"
+_cached_eval starship -- starship init zsh --print-full-init && source $REPLY
