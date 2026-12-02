@@ -51,3 +51,8 @@
 [merge]
 	conflictstyle = zdiff3
 
+# Homebrew の osxkeychain は brew upgrade のたびに Keychain の許可が外れるので、github.com は gh に任せる
+[credential "https://github.com"]
+	helper =
+	helper = !gh auth git-credential
+
