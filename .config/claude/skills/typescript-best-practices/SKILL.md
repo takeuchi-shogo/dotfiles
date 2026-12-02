@@ -18,8 +18,8 @@ origin: external
 
 ## 既存ルールとの関係
 
-`~/.claude/rules/typescript.md` の規則がこの skill より優先する。`any` 禁止、inline の lint 抑制の禁止、tsconfig、Result 型と ACL のレイヤー構成、推奨スタックはそちらに従う。
-branded types、discriminated union、`satisfies`、`unknown`、Zod による検証は rules と重なる。大筋は同じで、食い違う点は rules に従う。たとえば `references/patterns.md` の parse の例は例外を投げるが、rules では throw は ACL 境界 (adapter / infra) に限り、domain と usecase は `Result` を返す。
+`~/.claude/rules/typescript.md` の規則がこの skill より優先する。`any` 禁止、inline の lint 抑制の禁止、tsconfig、エラーの返し方とレイヤー構成、新規プロジェクトの既定スタックはそちらに従う。
+食い違う点は rules に従う。rules は branded types を取り違えが実際に起こり得る値に限り、エラーの返し方 (`throw` か `Result`) とレイヤー構成をリポジトリの既存に合わせる。`references/patterns.md` の parse の例は例外を投げるが、レイヤー構成を採るリポジトリでは throw は ACL 境界 (adapter / infra) に限り、domain と usecase は `Result` を返す。
 リポジトリに既存の規約があればそれに合わせる。discriminant の名前 (`kind` / `type` / `tag` など) もリポジトリの既存に揃え、1 つに決める。
 
 ## 原則

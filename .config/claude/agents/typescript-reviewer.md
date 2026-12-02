@@ -58,15 +58,20 @@ diff を読み、独立した第2パスとして盲点を検出する。
 
 - `must:` `any` / `as any` を見つけたら指摘 — `unknown` で受けて型ガードで絞り込む
 - 代替: `unknown`, `object`, `Record<string, unknown>`, `unknown[]`
-- inline の `eslint-disable` / `@ts-ignore` / `@ts-expect-error` で黙らせている箇所は指摘する。例外は型テストで型エラーの発生自体を検証する `@ts-expect-error` のみで、実装コードのものは指摘対象。恒久的な例外は lint 設定ファイル側に置く（`rules/typescript.md` の「`any` 禁止」節）
+- inline の `eslint-disable` / `@ts-ignore` / `@ts-expect-error` で黙らせている箇所は指摘する。例外は型テストで型エラーの発生自体を検証する `@ts-expect-error` のみで、実装コードのものは指摘対象。恒久的な例外は lint 設定ファイル側に置く（`rules/typescript.md` の「`any` と lint 抑制」節）
 - **注意**: `any` の確実な検出は eslint `@typescript-eslint/no-explicit-any` の責務。LLM レビューは
   補助であり、lint が無効化されている / 設定されていないプロジェクトでは見逃しを前提に強めに指摘する
 
 ### 2. Result 型エラーハンドリング + レイヤー強制 (rules のみ・汎用 reviewer の盲点)
 
+どのリポジトリでも見る:
+
+- catch の握り潰し (空 catch / log only) を検出
+
+リポジトリが domain / usecase / adapter / infra のレイヤーと `Result` 型を既に採っているときだけ見る。採っていないリポジトリには、レイヤーや `Result` 型の導入を求めない（`rules/typescript.md` の「レイヤー構成」節）:
+
 - domain / usecase 層が `throw` していたら指摘 → `Result<T, E> = { ok: true; value: T } | { ok: false; error: E }` で値返却
 - `throw` が許されるのは **ACL (腐敗防止層) / adapter 境界のみ**
-- catch の握り潰し (空 catch / log only) を検出
 - 外部 SDK・I/O・動的 import が domain 層に直接漏れていないか (adapter に閉じ込める)
 
 ### 3. Discriminated Union + 網羅性 (TS-2, TS-12)
@@ -76,7 +81,7 @@ diff を読み、独立した第2パスとして盲点を検出する。
 
 ### 4. Branded Types (TS-5)
 
-- ID 系の値を素の `string`/`number` で扱っていたら指摘
+- 複数種類の ID を並べて受け渡すなど、取り違えが実際に起こり得る箇所で素の `string`/`number` を使っていたら指摘。プリミティブで足りる箇所には求めない
 - `type UserId = string & { readonly __brand: 'UserId' }`
 
 ### 5. Nullish 処理 (TS-6)
@@ -189,8 +194,8 @@ diff を読み、独立した第2パスとして盲点を検出する。
 | # | カテゴリ | チェック対象 |
 |---|---------|------------|
 | 1 | 型安全性 | `any`/`as any`、object wrapper types、unsafe キャスト、型注釈の欠落 |
-| 2 | エラーハンドリング | domain 層 throw、空 catch、握り潰し、Result 型未使用、floating promise |
-| 3 | レイヤー境界 | 外部 SDK の domain 漏れ、ACL 不在、eslint-plugin-boundaries 違反 |
+| 2 | エラーハンドリング | 空 catch、握り潰し、floating promise。レイヤーを採るリポジトリでは domain 層 throw と Result 型未使用も見る |
+| 3 | レイヤー境界 (採っているリポジトリのみ) | 外部 SDK の domain 漏れ、ACL 不在、eslint-plugin-boundaries 違反 |
 | 4 | React/hooks | useEffect 濫用、key=index、条件付き hooks、props 過多 |
 | 5 | 境界バリデーション | API/フォーム/env の Zod 欠如、process.env 直接参照 |
 
