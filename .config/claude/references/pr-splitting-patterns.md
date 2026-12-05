@@ -16,8 +16,8 @@ Google eng-practices `small-cls.md` ([Web](https://google.github.io/eng-practice
 |---------|------|--------|
 | **stacking** | 依存 CL を直列に積み、先行 CL が merge されるまで次を作成 | 段階的な API 拡張、依存順がある refactoring |
 | **by-files** | 1 CL = 1 ファイルグループ | refactoring file A + feature file B が分離可能なとき |
-| **horizontal** | 全 layer (DB/API/UI) で 1 機能 X を実装する thin vertical slice | 機能フラグ付きの段階的リリース |
-| **vertical** | 1 CL = 1 layer (DB schema のみ、API のみ、UI のみ) | DB migration を先行させたい、layer ごとに reviewer が異なる |
+| **horizontal** | 1 CL = 1 layer (DB schema のみ、API のみ、UI のみ)。共有 stub / interface で layer 間を切り離す | DB migration を先行させたい、layer ごとに reviewer が異なる |
+| **vertical** | 全 layer (DB/API/UI) を貫いて 1 機能を実装する full-stack な slice | 機能フラグ付きの段階的リリース、独立した機能の並列実装 |
 | **grid** | 機能 × layer の格子を 1 セルずつ CL 化 | 大規模機能 (例: 認証システム全面刷新) |
 
 ### 具体例
@@ -32,12 +32,12 @@ Google eng-practices `small-cls.md` ([Web](https://google.github.io/eng-practice
 - CL-B: `pkg/billing/discount.go` に新規割引ロジック追加 (CL-A と独立)
 
 **horizontal**:
-- 1 CL で `db/migrations/001_add_tags.sql` + `pkg/tags/service.go` + `web/components/TagInput.tsx` を一括追加 (機能フラグ off で merge)
-
-**vertical**:
 - CL-1: DB schema のみ (`db/migrations/001_add_tags.sql`)
 - CL-2: API layer のみ (`pkg/tags/service.go` + handler)
 - CL-3: UI layer のみ (`web/components/TagInput.tsx`)
+
+**vertical**:
+- 1 CL で `db/migrations/001_add_tags.sql` + `pkg/tags/service.go` + `web/components/TagInput.tsx` を一括追加 (機能フラグ off で merge)
 
 **grid**:
 - 認証システム刷新の場合: (Login × DB) → (Login × API) → (Login × UI) → (Signup × DB) → … と 1 セルずつ
@@ -50,7 +50,7 @@ Google eng-practices `small-cls.md` ([Web](https://google.github.io/eng-practice
 | refactoring + feature 混在 | **by-files** または separate CL 強制 (`agents/code-reviewer.md` Section E refactor-mixing-block) |
 | 複数の独立 subsystem 変更 | **vertical** または **grid** |
 | 依存関係が直列 | **stacking** |
-| 機能フラグで段階的有効化したい | **horizontal** |
+| 機能フラグで段階的有効化したい | **vertical** |
 
 ### horizontal vs vertical の選択基準
 
