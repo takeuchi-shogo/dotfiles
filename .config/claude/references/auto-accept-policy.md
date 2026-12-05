@@ -51,5 +51,4 @@ Claude Code 公式の **Auto Mode** (AI classifier が各 tool call を allow/de
 ## 注意事項
 
 - このポリシーはガイドラインであり、hook による自動化は Phase 2 で検討
-- `/careful` モード中は全変更が Confirm に昇格
 - ユーザーが明示的に「全部やって」と指示した場合は Confirm 対象も実行可能

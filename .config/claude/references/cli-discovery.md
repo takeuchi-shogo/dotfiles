@@ -36,8 +36,7 @@ API・CLI が存在しない messy system への最終手段であり、happy pa
 
 ### 軸 2: 操作の信頼ティア（どれだけ承認を要するか）
 
-破壊的操作は `settings.json` deny rules で hard block、`/careful` モードで全操作 Confirm 昇格、
-という両端は既存だが、**その間の段階**を明示する。**外部に副作用が出る操作（送信ティア）を
+破壊的操作を `settings.json` deny rules で hard block する端は既存だが、**その手前の段階**を明示する。**外部に副作用が出る操作（送信ティア）を
 独立ティアとして扱う**のが要点。
 
 | ティア | 操作例 | 既定の扱い |
