@@ -29,10 +29,11 @@ skill / ドキュメント / コードを横断点検し、整理候補をユー
 
 ### Phase A. 並列点検
 
-以下 4 つを **並列で** 起動 (subagents または slash command 委譲):
+以下 5 つを **並列で** 起動 (subagents または slash command 委譲。`skill_usage.py` は直接実行):
 
 | 委譲先 | 検出対象 |
 |---|---|
+| `python3 ~/.claude/scripts/runtime/skill_usage.py` | 使われていない skill / command / plugin。tier `delete` は high (本体と、指示・README からの参照を消し、`docs/decommission-log.md` に記録)、`review` は medium (人が残すか決める) |
 | `skill-audit` | skill description 衝突、health degradation |
 | `check-health` | ドキュメント鮮度、参照整合性、コード乖離 |
 | `code-simplifier:code-simplifier` agent | 直近変更の重複・冗長・非効率 |
@@ -118,7 +119,7 @@ skill / ドキュメント / コードを横断点検し、整理候補をユー
 ## 重要事項
 
 - **ユーザー承認なしの自動変更を絶対に行わない** (Phase C を skip しない)
-- **読み取り専用のシグナル** (autoevolve の learnings/) は参照しない (consumer 責務分離)
+- **読み取り専用のシグナル** (autoevolve の learnings/) は直接参照しない (consumer 責務分離)。例外は利用実績で、`skill_usage.py` と `skill-audit` を通してだけ読む
 - **委譲先で完結する** — 本コマンドは検出と承認フローだけを担い、修正ロジックは専門 skill に任せる
 - **収束しない場合の暴走防止** — max-cycles と人間 in-the-loop が二重ガード
 

@@ -58,7 +58,7 @@ dotfiles には **2 つの異なる Agent 観測ファイル** が併存して�
 タスクのライフサイクルを追跡したい (pending/running/completed の状態遷移)
   → task-registry.jsonl
   → scripts/lib/task_registry.py の register() / update_status() を呼ぶ
-  → 例: /autonomous の各セッション、CronCreate で予約した scheduled タスク
+  → 例: CronCreate で予約した scheduled タスク
 
 Agent 呼び出し自体の観測（誰がどの subagent を呼んだか・モデル・所要時間）
   → agent-invocations.jsonl
@@ -76,7 +76,6 @@ Agent 呼び出し自体の観測（誰がどの subagent を呼んだか・モ�
 
 | 経路 | 書き先 | トリガー |
 |---|---|---|
-| `skills/autonomous/scripts/run-session.sh` | task-registry.jsonl | autonomous セッションの開始/完了 |
 | `skills/loop/SKILL.md` workflow | task-registry.jsonl | `/loop` 起動時に `register()`、各 iteration 完了時に `update_status()` の metadata 更新 |
 | `scripts/runtime/agent-invocation-logger.py` | agent-invocations.jsonl | PostToolUse:Agent hook（全 Agent 呼び出し） |
 

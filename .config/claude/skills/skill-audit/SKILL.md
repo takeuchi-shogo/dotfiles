@@ -83,7 +83,7 @@ description が「ユーザー利益（outcome）」ではなく「機能リス�
 
 #### 手順
 
-1. `~/.claude/agent-memory/learnings/skill-executions.jsonl` を読み、過去 30 日間の各スキルの実行回数を集計する (path は `learnings/` サブディレクトリ込み — 親ディレクトリ直下に同名ファイルは無いので注意)
+1. `python3 ~/.claude/scripts/runtime/skill_usage.py --json` を実行し、各スキルの利用回数・最終利用日・退役 tier を得る。下の表の判定には過去 30 日の回数 (`uses_30d`) を使う。回数は `skill-executions.jsonl` と `history.jsonl` の両方から数える (`skill-executions.jsonl` 単独では手打ちの `/name` が 0 回に見え、使っている skill を Unused と誤判定する)。tier が `delete` のものは Retire Candidates の確定候補、`review` は人の判断待ちとして扱う
 2. **全スキルの合計実行回数に対する占有率**を算出し、以下の 4 段階に分類する:
 
 | Tier | 基準（過去30日） | アクション |
@@ -93,7 +93,7 @@ description が「ユーザー利益（outcome）」ではなく「機能リス�
 | **Monthly** | 1〜3回 | 現状維持。改善は低優先 |
 | **Unused** | 0回 | retire 候補としてレポートに出力 |
 
-3. `~/.claude/agent-memory/learnings/skill-executions.jsonl` が存在しない、またはデータ不足の場合はこのステップをスキップし、5D スキャンのみで判定する
+3. スクリプトが失敗した、または両ログとも存在しない場合は、Usage 列を「未計測」と明記して 5D スキャンのみで判定する (0 回扱いにしない)
 4. 結果を audit report Summary テーブルの Usage 列に記録する
 5. Unused スキルは audit report の「Retire Candidates」セクションにリストする
 6. Dominant スキルは audit report の「Over-Use (Expert Collapse)」セクションにリストし、以下を確認する:

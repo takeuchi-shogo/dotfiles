@@ -66,11 +66,11 @@ LLM レビューアーは人間と同様の認知バイアスを持つ。特に�
 
 | 限界 | 説明 | 現状の緩和策 | 改善候補 |
 |---|---|---|---|
-| **コマンドネスト検出** | regex ベースの deny rules は `$(cmd)` や `` `cmd` `` 内のサブコマンドを検出しない | `/careful` モードでの全コマンド確認 + settings.json deny rules の組み合わせ | Python AST (shlex + 再帰展開) による Bash コマンド解析 hook |
+| **コマンドネスト検出** | regex ベースの deny rules は `$(cmd)` や `` `cmd` `` 内のサブコマンドを検出しない | settings.json deny rules | Python AST (shlex + 再帰展開) による Bash コマンド解析 hook |
 
 > **Qoder のアプローチ**: OS別ASTパーサーで全サブコマンドを抽出し、3層リスクチェックを適用。
 > **優先度**: Low — エージェントが意図的にネストで deny rules を回避する確率は極めて低い。
-> 実際のリスクは限定的であり、現状の deny rules + /careful モードで十分に緩和されている。
+> 実際のリスクは限定的であり、現状の deny rules で十分に緩和されている。
 
 ### Goal-directedness 制限（暴走を防ぐ）
 

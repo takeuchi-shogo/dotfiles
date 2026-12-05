@@ -299,7 +299,6 @@ Skills は**知識ベース + ワークフロー定義**。コマンド(`/skill�
 
 | スキル | 説明 |
 |--------|------|
-| `autonomous` | マルチセッション自律実行 |
 | `github-pr` | PR セルフレビュー・マージ判断 |
 | `absorb` | 外部記事・論文の知見統合（セットアップへの取り込み。原文掘りは `/imozuru`） |
 
@@ -331,8 +330,6 @@ Skills は**知識ベース + ワークフロー定義**。コマンド(`/skill�
 
 | スキル | 説明 |
 |--------|------|
-| `careful` | 本番環境操作ガード |
-| `freeze` | 編集禁止モード (デバッグ用) |
 | `webapp-testing` | agent-browser による Web アプリテスト |
 | `upload-image-to-pr` | 画像を PR に埋め込み |
 | `nano-banana` | AI 画像生成 (Gemini 3.1 Flash) |
@@ -350,7 +347,6 @@ flowchart TB
     rpi["/rpi"]
     review["/review"]
     commit["/commit"]
-    autonomous["/autonomous"]
 
     epd -->|"Phase 1"| spec
     epd -->|"Phase 2"| spike
@@ -362,7 +358,6 @@ flowchart TB
     epd -->|"Phase 5"| review
     review -->|"完了後"| commit
 
-    autonomous -->|"並列実行"| claudeP2["claude -p (worktree隔離)"]
 
     style epd fill:#e94560,stroke:#16213e,color:#ffffff
     style review fill:#533483,stroke:#16213e,color:#e0e0e0
@@ -641,14 +636,11 @@ flowchart TB
 | `/epd` | Full EPD: Spec → Spike → Validate → Decide → Build | L |
 | `/spec` | Prompt-as-PRD 仕様書生成 | M |
 | `/spike` | Worktree 隔離プロトタイプ検証 | M |
-| `/autonomous` | マルチセッション自律実行 | L |
 | `/security-review` | OWASP Top 10 セキュリティレビュー | M |
 | `/checkpoint` | セッション状態の手動チェックポイント | S |
 | `/memory-status` | メモリシステム状態サマリー | S |
 | `/absorb` | 外部記事・論文の知見統合 | M-L |
-| `/interview` | spec のための深いインタビュー | M |
 | `/profile-drip` | プロファイル 1日1問漸進構築 | S |
-| `/persona` | 口調切り替え (ギャル/妹/メスガキ/お姉さん) | S |
 
 ---
 

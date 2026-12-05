@@ -54,7 +54,7 @@ Standard Mode 開始時に「Phase 0 interview を実行しますか？ (Yes / N
 
 > **使い分け**: S 規模は Phase 0 skip、M 規模は Phase 0 推奨、L 規模は Deep Interview Mode 推奨
 
-### Deep Interview Mode（`/interview` または引数に `--interview`）
+### Deep Interview Mode（引数に `--interview`）
 
 1. 既存の spec/ドラフト/アイデアを読み込む
 2. **AskUserQuestionTool** で体系的にインタビューする（10-40+ 問）
@@ -180,7 +180,6 @@ AskUserQuestionTool を使った深いインタビューモード。
 ### 起動条件
 
 以下のいずれかで Deep Interview Mode に入る:
-- `/interview` コマンドから呼ばれた場合
 - `/spec --interview` で引数指定された場合
 - `/epd` の Phase 1 で L 規模と判定された場合
 
