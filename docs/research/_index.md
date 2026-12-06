@@ -132,6 +132,7 @@ last_reviewed: 2026-10-25
 
 ### プロンプト・ワークフロー
 
+- **@poteto 非構造テキスト監査プロンプト (2026-12-04)** — 採用 2（dead-weight-scan-protocol の主張ごとの行き先 3 分類／測定軸に『実際に開いたか』）、不採用 2（中央値 2 点の事前登録規則と 3 反復＝手順 3 の検出力の注意と衝突／A・B・C の 3 条件＝セルを混ぜない に反する）、Already 1（別 judge）。出典 https://x.com/poteto/status/2128595523787431957
 - 30 Claude Prompts — Self-Correction + Voice Guide + DELIBERATELY SKIPPING + 80/20 → 9タスク統合完了
 - 12 Claude Patterns — rewrite skill + think decision/roleplay + digest summarize + challenge persona + checkpoint brief + 参照2件
 - CC Automation Guide — spike Feasibilityラベル + cron拡充

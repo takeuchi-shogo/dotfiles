@@ -1,6 +1,6 @@
 ---
 status: reference
-last_reviewed: 2026-04-23
+last_reviewed: 2026-12-06
 ---
 
 # Dead Weight Scan Protocol
@@ -17,6 +17,17 @@ last_reviewed: 2026-04-23
 - **lessons-learned.md が 50 エントリを超えた場合**（improve-policy.md の容量管理に準拠、検知は `/improve` Garden フェーズで手動確認）
 
 ## スキャン対象と問い
+
+### 0. 主張ごとの行き先（コードの言い直し／機械で強制できる／判断）
+
+下の「## 判定基準」は Dead weight / Possibly stale / Still needed で「消すか残すか」を決める。
+その手前で、各主張を次の 3 つに分ける（出典: [@poteto の監査プロンプト](https://x.com/poteto/status/2128595523787431957) Inventory）:
+
+1. **コードや型の言い直し** → 削除
+2. **機械的に強制できる** → linter・コンパイラ検査・型付き API・テストに変えてから文章を削除
+3. **還元できない判断** → 簡潔なら残す候補
+
+繰り返す失敗パターンは新しい文章ではなくテストか lint にする。
 
 ### 1. CLAUDE.md の `<important if>` ブロック
 
@@ -107,6 +118,7 @@ last_reviewed: 2026-04-23
 - 誤った安全判断の有無
 - 消費トークンと所要時間
 - skill の誤発火
+- transcript を漏れの観点で監査する（実際に開いたファイルか、system prompt にあっただけか）。一度も開かれなかった doc・skill を報告する
 
 ### 撤退条件
 
