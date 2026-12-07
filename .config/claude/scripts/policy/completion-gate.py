@@ -71,6 +71,24 @@ COMPLETION_PROMISE = os.environ.get("COMPLETION_PROMISE", "")
 MAX_RALPH_ITERATIONS = int(os.environ.get("MAX_RALPH_ITERATIONS", "7"))
 
 # Harness Review Gate — path markers and flag dir live in lib/harness_review_flag.py
+# 同じ内容のハーネス変更に対して停止を止める回数の上限。超えたら未レビューのまま停止を
+# 許す (フラグは書かれないので、内容が変わるか次のセッションになれば再び止める)。
+# レビューが外部要因で PASS にできないとき、同じ block を際限なく繰り返さないため。
+DEFAULT_HARNESS_GATE_BLOCKS = 3
+
+
+def _harness_gate_block_limit(raw: str | None) -> int:
+    """Parse MAX_HARNESS_GATE_BLOCKS. 0 以下や数字でない値でゲートを無効にさせない。"""
+    try:
+        return max(1, int(raw)) if raw is not None else DEFAULT_HARNESS_GATE_BLOCKS
+    except ValueError:
+        return DEFAULT_HARNESS_GATE_BLOCKS
+
+
+MAX_HARNESS_GATE_BLOCKS = _harness_gate_block_limit(
+    os.environ.get("MAX_HARNESS_GATE_BLOCKS")
+)
+HARNESS_GATE_COUNTER_FILE = os.path.join(COUNTER_DIR, "harness-gate-blocks.json")
 
 # Review Gate — edit count threshold for review reminder
 REVIEW_EDIT_THRESHOLD = 10
@@ -132,6 +150,25 @@ def _set_ralph_count(n: int) -> None:
 
 def _reset_ralph() -> None:
     pathlib.Path(RALPH_COUNTER_FILE).unlink(missing_ok=True)
+
+
+def _harness_gate_block_count(counter_file: str, key: str) -> int:
+    """How many times the gate already blocked this exact harness state."""
+    try:
+        with open(counter_file) as f:
+            state = json.load(f)
+    except (OSError, ValueError):
+        return 0
+    if not isinstance(state, dict) or state.get("key") != key:
+        return 0
+    count = state.get("count")
+    return count if type(count) is int and count >= 0 else 0
+
+
+def _set_harness_gate_block_count(counter_file: str, key: str, count: int) -> None:
+    os.makedirs(COUNTER_DIR, exist_ok=True)
+    with open(counter_file, "w") as f:
+        json.dump({"key": key, "count": count}, f)
 
 
 def _has_taskfile_test_target(cwd: str) -> bool:
@@ -752,7 +789,11 @@ def _get_changed_harness_files(session_id: str = "") -> list[str]:
 def _check_harness_review_gate(session_id: str = "") -> dict | None:
     """Mandatory review gate for harness file changes.
 
-    Blocks stop if harness files changed without /review PASS.
+    Blocks stop if harness files changed without /review PASS. The same harness
+    state is blocked at most MAX_HARNESS_GATE_BLOCKS times; after that the stop is
+    allowed with the flag still unwritten, so a new edit or session blocks again.
+    The ceiling needs the fingerprint as its key: while the fingerprint cannot be
+    computed, every stop is blocked.
     The flag is keyed by a content fingerprint (harness_review_flag.fingerprint),
     so any edit after review invalidates it. A fingerprint failure blocks (fail
     closed). The fingerprint covers the unfiltered changed set, as /review writes.
@@ -771,12 +812,43 @@ def _check_harness_review_gate(session_id: str = "") -> dict | None:
     if not harness_files:
         return None
 
+    counter_file = _session_scoped(HARNESS_GATE_COUNTER_FILE, session_id)
+    state_key = None
     try:
         flag = _flag_lib.flag_path(_flag_lib.get_changed_harness_files())
         if os.path.exists(flag):
+            pathlib.Path(counter_file).unlink(missing_ok=True)
             return None
+        state_key = os.path.basename(flag)
     except (RuntimeError, OSError) as exc:
         print(f"[Harness Review Gate] {exc}", file=sys.stderr)
+
+    progress = ""
+    last_block_note = ""
+    if state_key is not None:
+        blocks = _harness_gate_block_count(counter_file, state_key)
+        if blocks >= MAX_HARNESS_GATE_BLOCKS:
+            print(
+                "[Harness Review Gate] 同じ内容のハーネス変更に対して "
+                f"{blocks} 回 block しました。未レビューのまま停止を許可します "
+                "(PASS のフラグは書いていません)。",
+                file=sys.stderr,
+            )
+            return None
+        try:
+            _set_harness_gate_block_count(counter_file, state_key, blocks + 1)
+        except OSError as exc:
+            print(
+                f"[Harness Review Gate] block の回数を記録できません: {exc}",
+                file=sys.stderr,
+            )
+        progress = f" ({blocks + 1}/{MAX_HARNESS_GATE_BLOCKS})"
+        if blocks + 1 >= MAX_HARNESS_GATE_BLOCKS:
+            last_block_note = (
+                "\nこの内容での block はこれが最後です。次の停止は未レビューのまま"
+                "通ります。PASS を取れていないなら、未レビューであることと理由を"
+                "この返答でユーザーに報告してください。"
+            )
 
     flist = "\n".join(f"  - {f}" for f in harness_files[:10])
     extra = ""
@@ -786,10 +858,13 @@ def _check_harness_review_gate(session_id: str = "") -> dict | None:
         "decision": "block",
         "reason": (
             "[Harness Review Gate] "
-            "ハーネスファイルが変更されています:\n"
+            f"ハーネスファイルが変更されています{progress}:\n"
             f"{flist}{extra}\n\n"
             "`/review` を実行して PASS を取得してください。\n"
-            "ハーネス変更は mandatory review の対象です。"
+            "ハーネス変更は mandatory review の対象です。\n"
+            "レビューアーを実行できないなど、自分では PASS にできない理由があるときは、"
+            "同じ返答を繰り返さず、その理由を 1 回だけユーザーに報告してください。"
+            f"{last_block_note}"
         ),
     }
 
