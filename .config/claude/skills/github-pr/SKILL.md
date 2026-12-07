@@ -101,8 +101,8 @@ insertions + deletions で判定する。生成コード (`.pb.go` / lockfile / 
 |------|------------|
 | 依存関係が直列 | stacking |
 | refactoring + feature 混在 | by-files |
-| 全 layer で 1 機能 | horizontal |
-| 1 CL = 1 layer | vertical |
+| 1 CL = 1 layer | horizontal |
+| 全 layer で 1 機能 | vertical |
 | 大規模機能 (機能 × layer) | grid |
 
 ### Large CL Exception
