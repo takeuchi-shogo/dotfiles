@@ -272,18 +272,29 @@ M/L 規模の変更では、レビュー開始前に Design Rationale の存在�
 
 ### プロジェクト特化レビューアー（ペルソナレビュー）
 
-プロジェクトのレビューデータが存在する場合、汎用レビューアーに加えてペルソナレビューアーを起動する。
-チームメンバーの指摘パターンを事前検出し、PR 提出前に修正する目的。
+レビュー対象リポジトリの観点カタログがあれば、汎用レビューアーに加えてペルソナレビューアーを起動する。
+チームのレビュアーが過去に指摘した観点を PR 提出前に当て、本人のレビューで同じ指摘を受けないようにする。
 
-| 条件 | レビューアー | 役割 |
+カタログは、origin の `owner/repo` で引くホーム側のディレクトリ（`~/.claude/skill-data/review/reviewers/`）に置く。クローンや worktree が増えても同じカタログを読む。
+
+```bash
+key=$(git remote get-url origin 2>/dev/null | sed -E 's#^(https?://[^/]+/|[^@]+@[^:]+:|ssh://[^/]+/)##; s#/+$##; s#\.git$##')
+case "$key" in ''|/*|*..*|*[!A-Za-z0-9._/-]*) key= ;; esac
+[ -n "$key" ] && ls -d "$HOME/.claude/skill-data/review/reviewers/$key"/{ma,mu} 2>/dev/null
+```
+
+origin はレビュー対象のリポジトリが決める値なので、`owner/repo` の形に収まらない鍵（空、絶対パス、`..` を含む、想定外の文字を含む）は捨てる。捨てた場合はカタログ無しとして扱う。
+
+| 条件 | レビューアー | 担当する観点 |
 |------|-------------|------|
-| `.claude/data/reviewers/ma-reviews.json` 存在 + Go/Proto 変更あり | `reviewer-ma` | 命名規約・アーキテクチャ・Entity 設計・責務分離 |
-| `.claude/data/reviewers/mu-reviews.json` 存在 + Go/Proto/Dart 変更あり | `reviewer-mu` | GORM 安全性・フィルタ設計・テスト網羅性・ドキュメント配置 |
+| `<カタログ>/ma/` が存在 + Go/Proto/SQL 変更あり | `reviewer-ma` | 設計と契約: 層の責務、命名、Proto、エラーの契約、DB、監査イベント |
+| `<カタログ>/mu/` が存在 + Go/Proto 変更あり | `reviewer-mu` | 実装と読みやすさ: 構造、社内の慣用、テスト、コメント |
 
+- **起動時に渡すもの**: 解決したカタログの絶対パス（`$HOME/.claude/skill-data/review/reviewers/$key`）をプロンプトに書く。レビューアーは自分でパスを探さない
 - **行数閾値なし**: レビュー対象（10行超）であれば ma/mu は常に起動する。小さな変更にこそ命名・設計の問題が潜む
-- **省略不可**: データファイルが存在するプロジェクトでは、レビューアー構成の上限 (最大N) にカウントしない追加枠として扱う
-- `golang-reviewer` との併用。golang-reviewer は汎用 Go ベストプラクティス、ma/mu はリポジトリ固有パターン
-- データファイルの存在チェック: `ls .claude/data/reviewers/{ma,mu}-reviews.json 2>/dev/null`
+- **省略不可**: カタログが存在するプロジェクトでは、レビューアー構成の上限 (最大N) にカウントしない追加枠として扱う
+- **カタログが無いとき**: 起動せず、レビュー結果の冒頭に `persona: skipped (no catalog at ~/.claude/skill-data/review/reviewers/<key>)` と 1 行出す。origin が無い、または鍵を捨てたときは `persona: skipped (no usable origin)` と出す。黙って省略しない
+- `golang-reviewer` との併用。golang-reviewer は Go の一般的な根拠（Google Go Style Guide ほか）で指摘し、ma/mu はリポジトリ固有の観点で指摘する
 - ma/mu はプロジェクト特化のため、capability score テーブルには含めず、Synthesis では `[PERSONA]` タグで区別する
 - Synthesis で ma/mu の指摘が golang-reviewer/code-reviewer と重複する場合、ペルソナ側の具体的な修正案を優先する
 

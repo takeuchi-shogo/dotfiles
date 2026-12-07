@@ -89,7 +89,7 @@ insertions + deletions で判定する。生成コード (`.pb.go` / lockfile / 
 | **300 行超** | 分割検討必須 |
 | **1000 行超 / 50 ファイル超** | 上限。内容を読まずサイズだけで差し戻してよい (emergency 認定時のみ例外) |
 
-- 300 行の分割検討必須ラインは `skills/github-pr/self-review.md` および `agents/golang-reviewer.md` (#16) と統一
+- 300 行の分割検討必須ラインは `skills/github-pr/self-review.md` および `agents/golang-reviewer.md` の「PR の分割提案」と統一
 - 推奨 100 行は目標であってゲートではない。100 行を超えただけでは何も止めない
 - 上限の根拠: Google eng-practices `small-cls.md` の "1000 lines is too large" / "50 files is spread too many"
 

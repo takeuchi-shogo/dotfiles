@@ -47,7 +47,7 @@ follow-up CL は emergency 解消後 **3 営業日以内** に作成すること
 
 ## 4. AI Review Context での判断基準
 
-300 行超の CL を受け取った AI reviewer (`agents/code-reviewer.md` Section E refactor-mixing-block + `agents/golang-reviewer.md` #16) は本 §4 を rubric として適用する (single source of truth、reviewer 側に同等ロジックを書かず本 §4 を参照する形に統一)。
+300 行超の CL を受け取った AI reviewer (`agents/code-reviewer.md` Section E refactor-mixing-block + `agents/golang-reviewer.md` の「PR の分割提案」) は本 §4 を rubric として適用する (single source of truth、reviewer 側に同等ロジックを書かず本 §4 を参照する形に統一)。
 
 1. CL description に `EMERGENCY:` 行があるか
 2. 種別が §1 のいずれかに該当するか

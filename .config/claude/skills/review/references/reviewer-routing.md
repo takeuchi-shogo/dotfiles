@@ -35,9 +35,9 @@
 ### golang-reviewer
 
 - **subagent_type**: `golang-reviewer`
-- **観点**: Go 固有の命名規約、nil/Option 安全性、アーキテクチャ、テスト網羅性
+- **観点**: 並行処理とライフサイクル、context とタイムアウト、エラーの契約、公開 API と interface、nil とゼロ値、テスト
 - **起動条件**: Go ファイル（`.go`）の変更が含まれる場合
-- **スタイル**: デフォルト MA（簡潔・直接的）。プロンプトで MU（建設的・教育的）に切り替え可能
+- **根拠**: Go 系 skill 4 つ（Google Go Style Guide / Decisions / Best Practices、go-senior-developer）を起動時に読み込み、指摘に文書名と節名を添える。リポジトリの規約と linter を優先する
 
 ### edge-case-hunter
 
