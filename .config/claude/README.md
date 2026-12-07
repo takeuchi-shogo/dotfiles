@@ -374,7 +374,7 @@ Agents は**専門実行コンテキスト**。Skills が知識を提供し、Ag
 | エージェント | 役割 |
 |-------------|------|
 | `code-reviewer` | 汎用レビュー + 言語チェックリスト注入 |
-| `golang-reviewer` | Go 専門 (MA/MU スタイル) |
+| `golang-reviewer` | Go 専門 (Google Go Style Guide と本番運用の観点) |
 | `typescript-reviewer` | TS/JS 専門 (rules+checklist 両読み・Result/層強制・React) |
 | `codex-reviewer` | Codex 深い推論 (~100行以上) |
 | `cross-file-reviewer` | 変更の他ファイルへの影響検出 |
