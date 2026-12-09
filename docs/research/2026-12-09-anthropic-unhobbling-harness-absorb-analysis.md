@@ -54,5 +54,5 @@ family 判定: harness / scaffold / harness-audit が記事本文に複数回。
 
 ## Follow-up（今回は実装しない）
 
-- ready ブランチへの反映とマージは開発リードのみ
+- ready への変更とマージは開発リードだけが行う
 - 監査結果・採否が決まったら本レポートの `status` を更新し、必要なら `_index.md` の要約行を書き換える
