@@ -1,0 +1,31 @@
+// Zed のキー割り当て。検索系は Neovim (LazyVim) の Space リーダーに揃える。
+// 一覧は同じディレクトリの README.md。Raycast の「Zed Keys」でも表示できる。
+[
+  {
+    "context": "vim_mode == normal && !menu",
+    "bindings": {
+      "space space": "file_finder::Toggle",
+      "space f f": "file_finder::Toggle",
+      "space f r": "projects::OpenRecent",
+      "space /": "pane::DeploySearch",
+      "space s g": "project_search::OpenTextFinder",
+      "space s s": "outline::Toggle",
+      "space s S": "project_symbols::Toggle",
+      "space s d": "diagnostics::Deploy",
+      "space ,": "tab_switcher::Toggle",
+      "space e": "project_panel::ToggleFocus",
+      "space a": "agent::ToggleFocus",
+      "g r": "editor::FindAllReferences"
+    }
+  },
+  {
+    // エディタが 1 枚も開いていないときにも探せるようにする
+    "context": "EmptyPane || SharedScreen",
+    "bindings": {
+      "space space": "file_finder::Toggle",
+      "space f r": "projects::OpenRecent",
+      "space /": "pane::DeploySearch",
+      "space a": "agent::ToggleFocus"
+    }
+  }
+]
