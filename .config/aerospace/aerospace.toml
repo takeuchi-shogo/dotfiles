@@ -197,6 +197,12 @@ cmd-alt-ctrl-shift-h = 'join-with left'
 cmd-alt-ctrl-shift-j = 'join-with down'
 cmd-alt-ctrl-shift-k = 'join-with up'
 cmd-alt-ctrl-shift-l = 'join-with right'
+# モニター間の移動。cmd-ctrl-h 系は Karabiner の Ctrl+H→Backspace に化けるので Hyper+矢印 にする
+cmd-alt-ctrl-shift-left = 'move-node-to-monitor --focus-follows-window left'
+cmd-alt-ctrl-shift-right = 'move-node-to-monitor --focus-follows-window right'
+cmd-alt-ctrl-shift-up = 'move-node-to-monitor --focus-follows-window up'
+cmd-alt-ctrl-shift-down = 'move-node-to-monitor --focus-follows-window down'
+cmd-alt-ctrl-shift-tab = 'focus-monitor --wrap-around next'
 
 # 'service' binding mode declaration.
 # See: https://nikitabobko.github.io/AeroSpace/guide#binding-modes
@@ -213,6 +219,13 @@ alt-shift-h = ['join-with left', 'mode main']
 alt-shift-j = ['join-with down', 'mode main']
 alt-shift-k = ['join-with up', 'mode main']
 alt-shift-l = ['join-with right', 'mode main']
+
+# チャットとメモは内蔵ディスプレイに固定し、外部モニターを作業用に空ける。
+# 'built-in' はモニター名への部分一致。固定したワークスペースには Alt+Shift+Tab が効かない
+[workspace-to-monitor-force-assignment]
+S = 'built-in'
+D = 'built-in'
+O = 'built-in'
 
 # 'resize' binding mode: Hyper+R で入り、Esc / Enter で抜ける
 [mode.resize.binding]
