@@ -2,6 +2,7 @@
 
 options=(
   style=round
+  order=above # 既定の below だと線がウィンドウの裏に隠れて見えない
   width=1.5
   hidpi=on
   active_color=0xFF2AA198
