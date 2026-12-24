@@ -255,12 +255,20 @@ if.app-id = 'com.brave.Browser'
 run = 'move-node-to-workspace B'
 
 [[on-window-detected]]
+if.app-id = 'com.google.Chrome'
+run = 'move-node-to-workspace C'
+
+[[on-window-detected]]
 if.app-id = 'com.github.wez.wezterm'
 run = 'move-node-to-workspace 2'
 
 [[on-window-detected]]
-if.app-id = 'com.todesktop.230313mzl4w4u92'
-run = ['move-node-to-workspace C', 'layout accordion']
+if.app-id = 'dev.warp.Warp-Stable'
+run = 'move-node-to-workspace W'
+
+[[on-window-detected]]
+if.app-id = 'com.todesktop.230313mzl4w4u92' # Grok Build
+run = ['move-node-to-workspace X', 'layout accordion']
 
 [[on-window-detected]]
 if.app-id = 'com.hnc.Discord'
@@ -273,6 +281,10 @@ run = 'move-node-to-workspace O'
 [[on-window-detected]]
 if.app-id = 'com.tinyspeck.slackmacgap'
 run = 'move-node-to-workspace S'
+
+[[on-window-detected]]
+if.app-id = 'com.apple.Music'
+run = 'move-node-to-workspace M'
 
 [[on-window-detected]]
 if.app-id = 'dev.zed.Zed'
