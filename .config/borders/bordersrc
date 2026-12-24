@@ -6,6 +6,7 @@ options=(
   width=1.5
   hidpi=on
   active_color=0xFF2AA198
+  order=below # above だと Cmd+Shift+4 → Space で枠線側が選ばれ、空の画像になる
 )
 
 borders "${options[@]}"
