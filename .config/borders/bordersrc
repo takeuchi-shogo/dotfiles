@@ -2,8 +2,7 @@
 
 options=(
   style=round
-  order=above # 既定の below だと線がウィンドウの裏に隠れて見えない
-  width=1.5
+  width=5.0 # below では外側にはみ出した分しか見えない。1.5 だと隠れる
   hidpi=on
   active_color=0xFF2AA198
   order=below # above だと Cmd+Shift+4 → Space で枠線側が選ばれ、空の画像になる
