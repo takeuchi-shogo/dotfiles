@@ -57,6 +57,9 @@ rg -l '\{\{FE_OWNER_GH\}\}'  | xargs sd '\{\{FE_OWNER_GH\}\}'  'alice'
 | `{{DB_MIGRATIONS_DIR}}` | `backend/migrations/` |
 | `{{AUTH_PATHS}}` | `/backend/auth/**`, `/frontend/auth/**` |
 | `{{PAYMENT_PATHS}}` | `/backend/billing/**` |
+| `{{PRODUCT_PRINCIPLES}}` | プロダクトの原則（箇条書きなど） |
+| `{{DESIGN_PRINCIPLES}}` | 設計の原則（箇条書きなど） |
+| `{{THREAT_MODEL}}` | 守る対象・想定脅威・前提 |
 
 全 placeholder を grep する方法:
 

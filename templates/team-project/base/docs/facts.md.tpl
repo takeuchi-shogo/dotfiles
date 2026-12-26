@@ -72,7 +72,7 @@ LOG_LEVEL=info
 ├── {{BACKEND_DIR}}/       (Backend — {{BE_OWNER}})
 ├── {{INFRA_DIR}}/         (Infra / IaC — {{INFRA_OWNER}})
 ├── {{DB_MIGRATIONS_DIR}}/ (DB migrations — {{DB_OWNER}})
-├── docs/                  (facts.md, decisions/, zones/, security/)
+├── docs/                  (facts.md, PRODUCT.md, DESIGN.md, SECURITY.md, decisions/, zones/, security/)
 └── .github/               (CODEOWNERS, workflows)
 ```
 
