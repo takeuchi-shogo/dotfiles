@@ -81,6 +81,9 @@
 | ファイル | 用途 | 更新頻度 |
 |---------|------|---------|
 | `docs/facts.md` | 変わらない事実 (API endpoints / DB schema / 環境 config) | 仕様変更時 |
+| `docs/PRODUCT.md` | プロダクトの原則 | 方針変更時 |
+| `docs/DESIGN.md` | 設計の原則 | 方針変更時 |
+| `docs/SECURITY.md` | 脅威モデル（何を守るか） | 脅威の前提が変わったとき |
 | `docs/decisions/` | ADR (architectural decision records) | 技術選定時 |
 | `docs/zones/OWNERSHIP.md` | Zone 所有権マトリクス | 人事変更時 |
 | `docs/security/auth-payment-policy.md` | 認証・決済に関わる追加統制 | policy 変更時 |
