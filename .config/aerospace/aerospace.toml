@@ -9,7 +9,11 @@ after-login-command = []
 # You can use it to add commands that run after AeroSpace startup.
 # 'after-startup-command' is run after 'after-login-command'
 # Available commands : https://nikitabobko.github.io/AeroSpace/commands
-after-startup-command = ['exec-and-forget borders']
+# watch-monitors.sh はモニターの抜き差しを見張る。lockf で二重起動を防ぐ
+after-startup-command = [
+  'exec-and-forget borders',
+  'exec-and-forget /usr/bin/lockf -ks -t 0 $HOME/Library/Caches/aerospace-watch-monitors.lock $HOME/dotfiles/.config/aerospace/watch-monitors.sh',
+]
 
 # Start AeroSpace at login
 start-at-login = true
@@ -36,7 +40,7 @@ default-root-container-orientation = 'auto'
 # See https://nikitabobko.github.io/AeroSpace/guide#on-focus-changed-callbacks
 # See https://nikitabobko.github.io/AeroSpace/commands#move-mouse
 # Fallback value (if you omit the key): on-focused-monitor-changed = []
-on-focused-monitor-changed = ['move-mouse monitor-lazy-center', 'exec-and-forget $HOME/dotfiles/.config/aerospace/flatten-on-single-monitor.sh']
+on-focused-monitor-changed = ['move-mouse monitor-lazy-center']
 
 # You can effectively turn off macOS "Hide application" (cmd-h) feature by toggling this flag
 # Useful if you don't use this macOS feature, but accidentally hit cmd-h or cmd-alt-h key
@@ -136,7 +140,8 @@ alt-n = 'workspace N'
 alt-o = 'workspace O'
 alt-p = 'workspace P'
 alt-q = 'workspace Q'
-alt-r = 'workspace R'
+# Orca と Zed はモニターの台数で置き場所が変わるので、ワークスペースではなくウィンドウを指定する
+alt-r = '''exec-and-forget aerospace focus --window-id "$(aerospace list-windows --monitor all --app-bundle-id com.stablyai.orca --format '%{window-id}' | head -1)"'''
 alt-s = 'workspace S'
 alt-t = 'workspace T'
 alt-u = 'workspace U'
@@ -144,7 +149,7 @@ alt-v = 'workspace V'
 alt-w = 'workspace W'
 alt-x = 'workspace X'
 alt-y = 'workspace Y'
-alt-z = 'workspace Z'
+alt-z = '''exec-and-forget aerospace focus --window-id "$(aerospace list-windows --monitor all --app-bundle-id dev.zed.Zed --format '%{window-id}' | head -1)"'''
 
 # See: https://nikitabobko.github.io/AeroSpace/commands#move-node-to-workspace
 alt-shift-1 = 'move-node-to-workspace 1'
@@ -169,7 +174,7 @@ alt-shift-n = 'move-node-to-workspace N'
 alt-shift-o = 'move-node-to-workspace O'
 alt-shift-p = 'move-node-to-workspace P'
 alt-shift-q = 'move-node-to-workspace Q'
-alt-shift-r = 'move-node-to-workspace R'
+alt-shift-r = 'move-node-to-workspace A'
 alt-shift-s = 'move-node-to-workspace S'
 alt-shift-t = 'move-node-to-workspace T'
 alt-shift-u = 'move-node-to-workspace U'
@@ -177,7 +182,7 @@ alt-shift-v = 'move-node-to-workspace V'
 alt-shift-w = 'move-node-to-workspace W'
 alt-shift-x = 'move-node-to-workspace X'
 alt-shift-y = 'move-node-to-workspace Y'
-alt-shift-z = 'move-node-to-workspace Z'
+alt-shift-z = 'move-node-to-workspace B'
 
 # See: https://nikitabobko.github.io/AeroSpace/commands#workspace-back-and-forth
 alt-tab = 'workspace-back-and-forth'
@@ -221,8 +226,10 @@ alt-shift-k = ['join-with up', 'mode main']
 alt-shift-l = ['join-with right', 'mode main']
 
 # チャットとメモは内蔵ディスプレイに固定し、外部モニターを作業用に空ける。
-# 'built-in' はモニター名への部分一致。固定したワークスペースには Alt+Shift+Tab が効かない
+# 'built-in' などはモニター名への部分一致。つながっていないモニターの指定は無視される。固定したワークスペースには Alt+Shift+Tab が効かない
 [workspace-to-monitor-force-assignment]
+A = 'BenQ' # 横置き: Orca と Dia を左右に並べる
+B = 'DELL' # 縦置き: Brave と Zed を上下に並べる
 S = 'built-in'
 D = 'built-in'
 O = 'built-in'
@@ -248,11 +255,11 @@ run = 'layout floating'
 
 [[on-window-detected]]
 if.app-id = 'company.thebrowser.dia'
-run = 'move-node-to-workspace A'
+run = ['move-node-to-workspace A', 'layout h_tiles']
 
 [[on-window-detected]]
 if.app-id = 'com.brave.Browser'
-run = 'move-node-to-workspace B'
+run = ['move-node-to-workspace B', 'layout v_tiles']
 
 [[on-window-detected]]
 if.app-id = 'com.google.Chrome'
@@ -288,7 +295,7 @@ run = 'move-node-to-workspace M'
 
 [[on-window-detected]]
 if.app-id = 'dev.zed.Zed'
-run = ['move-node-to-workspace Z', 'layout accordion']
+run = ['move-node-to-workspace B', 'layout v_tiles']
 
 [[on-window-detected]]
 if.app-id = 'com.anthropic.claudefordesktop'
@@ -302,7 +309,7 @@ run = ['move-node-to-workspace 4', 'layout accordion']
 
 [[on-window-detected]]
 if.app-id = 'com.stablyai.orca'
-run = 'move-node-to-workspace R'
+run = ['move-node-to-workspace A', 'layout h_tiles']
 
 [[on-window-detected]]
 if.app-id = 'com.mitchellh.ghostty'
