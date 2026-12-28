@@ -9,11 +9,12 @@
 
 log="$HOME/Library/Logs/aerospace-monitor-change.log"
 exec >>"$log" 2>&1
-echo "$(date '+%F %T') focused monitor changed"
+echo "$(date '+%F %T') monitors changed"
 
 sleep 0.5
 monitor_count=$(aerospace list-monitors | wc -l | tr -d ' ')
 echo "monitors: $monitor_count"
+"$HOME/dotfiles/.config/raycast/scripts/aerospace-reassign-windows.sh"
 [ "$monitor_count" -le 1 ] || exit 0
 
 original=$(aerospace list-workspaces --focused)
