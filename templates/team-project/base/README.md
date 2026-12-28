@@ -10,6 +10,9 @@ base/
 ├── CLAUDE.md.tpl                          — team 向け Claude Code 契約
 ├── docs/
 │   ├── facts.md.tpl                       — API / DB / 環境の事実 index
+│   ├── PRODUCT.md.tpl                     — プロダクトの原則
+│   ├── DESIGN.md.tpl                      — 設計の原則
+│   ├── SECURITY.md.tpl                    — 脅威モデル（何を守るか）
 │   ├── zones/OWNERSHIP.md.tpl             — Zone 所有権マトリクス
 │   ├── decisions/0000-template.md         — ADR テンプレート
 │   └── security/auth-payment-policy.md.tpl — 認証・決済の 2-sign-off policy
@@ -54,6 +57,9 @@ rg -l '\{\{FE_OWNER_GH\}\}'  | xargs sd '\{\{FE_OWNER_GH\}\}'  'alice'
 | `{{DB_MIGRATIONS_DIR}}` | `backend/migrations/` |
 | `{{AUTH_PATHS}}` | `/backend/auth/**`, `/frontend/auth/**` |
 | `{{PAYMENT_PATHS}}` | `/backend/billing/**` |
+| `{{PRODUCT_PRINCIPLES}}` | プロダクトの原則（箇条書きなど） |
+| `{{DESIGN_PRINCIPLES}}` | 設計の原則（箇条書きなど） |
+| `{{THREAT_MODEL}}` | 守る対象・想定脅威・前提 |
 
 全 placeholder を grep する方法:
 
@@ -65,7 +71,7 @@ rg -o '\{\{[A-Z_]+\}\}' -h . | sort -u
 
 - **必須**: CLAUDE.md / OWNERSHIP.md / CODEOWNERS
 - **強く推奨**: facts.md / ADR template
-- **必要なら**: auth-payment-policy (認証・決済を扱う project のみ)
+- **必要なら**: auth-payment-policy (認証・決済を扱う project のみ) / PRODUCT.md / DESIGN.md / SECURITY.md
 
 不要なファイルは削除して構わない。Zone も 4 個すべて使う必要はない (例: infra が別 team なら Infra zone 削除)。
 

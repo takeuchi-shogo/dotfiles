@@ -37,11 +37,11 @@ git commit -m "docs: initialize Claude Code harness template"
 cd /path/to/existing-project
 
 # 1. 競合チェック
-ls CLAUDE.md docs/facts.md docs/zones/OWNERSHIP.md .github/CODEOWNERS 2>/dev/null
+ls CLAUDE.md docs/facts.md docs/PRODUCT.md docs/DESIGN.md docs/SECURITY.md docs/zones/OWNERSHIP.md .github/CODEOWNERS 2>/dev/null
 # → 既存があれば、template の内容を merge する必要あり
 
 # 2. 足りないファイルだけコピー (存在する場合は上書きしない)
-for f in CLAUDE.md docs/facts.md docs/zones/OWNERSHIP.md docs/security/auth-payment-policy.md .github/CODEOWNERS; do
+for f in CLAUDE.md docs/facts.md docs/PRODUCT.md docs/DESIGN.md docs/SECURITY.md docs/zones/OWNERSHIP.md docs/security/auth-payment-policy.md .github/CODEOWNERS; do
   src="/path/to/dotfiles/templates/team-project/base/${f}.tpl"
   dst="${f}"
   [ -f "$dst" ] && echo "SKIP (exists): $dst" && continue
