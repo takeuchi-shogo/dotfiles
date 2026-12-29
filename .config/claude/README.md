@@ -68,7 +68,7 @@ graph TB
 
     subgraph external["External CLI Tools"]
         direction LR
-        CODEX["Codex CLI<br><small>gpt-5.6-terra / 深い推論</small>"]
+        CODEX["Codex CLI<br><small>gpt-6.3-astra / 深い推論</small>"]
         GEMINI["agy (Antigravity)<br><small>大規模分析</small>"]
     end
 
@@ -103,7 +103,7 @@ graph TB
 | 層 | モデル | コンテキスト | 役割 | 委譲ルール |
 |----|--------|-------------|------|-----------|
 | **Orchestrator** | Claude Opus 4.8 | 1M | 全体制御、コード生成、レビュー統合 | - |
-| **Deep Reasoning** | Codex CLI (gpt-5.6-terra) | 400K | 設計・推論・複雑なデバッグ | `rules/codex-delegation.md` |
+| **Deep Reasoning** | Codex CLI (gpt-6.3-astra) | 400K | 設計・推論・複雑なデバッグ | `rules/codex-delegation.md` |
 | **Large Context** | Antigravity CLI (`agy`) | 巨大 | 大規模分析・外部リサーチ・マルチモーダル | `rules/gemini-delegation.md` |
 
 ---
@@ -291,7 +291,7 @@ Skills は**知識ベース + ワークフロー定義**。コマンド(`/skill�
 
 | スキル | 説明 |
 |--------|------|
-| `codex` | Codex CLI (gpt-5.6-terra) 実行 |
+| `codex` | Codex CLI (gpt-6.3-astra) 実行 |
 | `codex-review` | Codex AI コードレビュー・CHANGELOG 生成 |
 | `gemini` | Antigravity CLI (`agy`) 大規模分析 |
 
