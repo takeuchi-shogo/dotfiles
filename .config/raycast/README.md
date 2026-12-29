@@ -11,6 +11,8 @@ Settings > Advanced > Export で作る `.rayconfig` は、拡張機能の API �
 | `Open Repo in Zed` | repo を名前の一部で探して Zed で開く。探す場所は `~/dev-app`、`~/Developer`、`~/dotfiles` |
 | `Open PR of Repo` | repo の今のブランチの PR をブラウザで開く。PR が無ければ PR 一覧を開く |
 | `AeroSpace Keys` | AeroSpace のキー一覧を表示する |
+| `Zed Keys` | Zed のキー一覧を表示する |
+| `Neovim Keys` | Neovim のキー一覧を表示する |
 | `AeroSpace ...` | 設定の再読み込み、再起動、レイアウトのリセットなど |
 
 repo 名は basename の完全一致を優先する。完全一致が無く、部分一致が複数あるときは候補を表示して何も開かない。
