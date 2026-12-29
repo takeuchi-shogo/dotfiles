@@ -29,8 +29,23 @@ Hyper は Caps Lock（Karabiner で変換）。AeroSpace が `Hyper+F/T/R/H/J/K/
 | `Hyper+Q` | Search Quicklinks | よく開く URL・検索 |
 | `Hyper+O` | Open Repo in Zed | repo を開く |
 | `Hyper+P` | Open PR of Repo | PR を開く |
+| `Hyper+A` | Quick AI | AI にすぐ質問する |
+| `Hyper+G` | Switch Windows | 開いているウィンドウを名前で探して移る |
 
 割り当て方: Raycast の Settings > Extensions で該当コマンドを選び、Hotkey 欄をクリックして `Caps Lock+キー` を押す。
+
+## アイコンキー（NuPhy Air75 V3 Raycast Edition）
+
+アイコンキーには、NuPhyIO で上の表と同じ Hyper ショートカットを割り当てる。内蔵キーボードでも同じ操作を使える。
+
+| キーキャップ | 送るキー |
+|------|------|
+| Clipboard History | `Hyper+V` |
+| Quick AI | `Hyper+A` |
+| 空いているアイコン 1 つ | `Hyper+G` |
+
+- Caps Lock の位置にある Hyper キーは、`Caps Lock` を送る設定のままにする。Raycast の Hyper Key 設定もオフにする。Hyper への変換は Karabiner が担当する。
+- アイコンキーに `Hyper+H/F/B/D/U` は割り当てない。左 Ctrl を含めて送られると、Karabiner の Ctrl ルールが別のキーに変えることがある。
 
 ## Hyper+M で会議に入る
 
