@@ -15,7 +15,7 @@ last_reviewed: 2026-04-23
 
 各スコアは 0.0-1.0。タスクドメインと各モデルの得意分野の近さを表す。
 
-| ドメイン | Claude (Opus) | Codex (gpt-5.6-terra) | Gemini (2.5) |
+| ドメイン | Claude (Opus) | Codex (gpt-6.3-astra) | Gemini (2.5) |
 |---|---|---|---|
 | System Design | 0.85 | 0.90 | 0.80 |
 | Frontend/React | 0.90 | 0.75 | 0.70 |
@@ -29,7 +29,7 @@ last_reviewed: 2026-04-23
 ### スコアの根拠
 
 - **Claude (Opus)**: Frontend/React と Documentation が最も高い。幅広いバランス
-- **Codex (gpt-5.6-terra)**: System Design, Go/Backend, Code Review で最高。深い推論が強み
+- **Codex (gpt-6.3-astra)**: System Design, Go/Backend, Code Review で最高。深い推論が強み
 - **Gemini (2.5)**: Research/Analysis が突出。1M コンテキストによる大規模分析・Google grounding
 
 ---

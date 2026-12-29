@@ -369,12 +369,11 @@ release_claude_lock() {
 # --ignore-user-config: 無人バッチを ~/.codex/config.toml の drift から隔離する (remote MCP
 # サーバ等が壊れると codex 起動ごと失敗するため)。auth は CODEX_HOME から読むので維持される。
 #
-# モデル/推論強度は env で上書き可:
-#   NIGHTLY_CODEX_MODEL  (既定 gpt-5.6-terra)
+# モデルは codex の既定に任せる (名前を固定すると、廃止時に Codex を使うジョブが失敗する)。
+# 推論強度などは env で上書き可:
 #   NIGHTLY_CODEX_EFFORT (既定 high — golden パイロットで検証済)
 #   NIGHTLY_CODEX_BIN    (既定 codex — install 時に絶対パスへ解決)
 # ============================================================
-NIGHTLY_CODEX_MODEL="${NIGHTLY_CODEX_MODEL:-gpt-5.6-terra}"
 NIGHTLY_CODEX_EFFORT="${NIGHTLY_CODEX_EFFORT:-high}"
 NIGHTLY_CODEX_BIN="${NIGHTLY_CODEX_BIN:-codex}"
 
@@ -395,7 +394,7 @@ run_codex_report() {
     local trace
     trace=$(mktemp -t "nightly-codex-trace.XXXXXX")
     if ! printf '%s' "$prompt" | "$tbin" "${timeout_sec}s" "$NIGHTLY_CODEX_BIN" exec \
-            --skip-git-repo-check -m "$NIGHTLY_CODEX_MODEL" --sandbox read-only \
+            --skip-git-repo-check --sandbox read-only \
             --ignore-user-config --config model_reasoning_effort="$NIGHTLY_CODEX_EFFORT" \
             --output-last-message "$out_file" > "$trace" 2>&1; then
         CODEX_ERR_HEAD=$(head -c 200 "$trace" 2>/dev/null || echo "")

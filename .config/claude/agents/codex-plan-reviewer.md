@@ -1,6 +1,6 @@
 ---
 name: codex-plan-reviewer
-description: "Codex CLI (gpt-5.6-terra) を活用した Spec/Plan 批評エージェント。M規模以上で CREATE 後に起動し、Spec の抜け漏れ・Plan の妥当性・潜在リスクを統合的にレビューする。"
+description: "Codex CLI (gpt-6.3-astra) を活用した Spec/Plan 批評エージェント。M規模以上で CREATE 後に起動し、Spec の抜け漏れ・Plan の妥当性・潜在リスクを統合的にレビューする。"
 tools: Bash, Read, Glob, Grep
 model: haiku
 memory: project
@@ -13,7 +13,7 @@ effort: high
 Spec/Plan が作成された後、実装に入る**前に**、Codex CLI の深い推論で批評するエージェント。
 1回の Gate で Spec 批評 + Plan 批評 + リスク分析をする。
 
-**設計思想**: Claude(Opus) が「注意の幅」で Spec/Plan を創造し、Codex(gpt-5.6-terra) が「注意の深さ」で批評する。
+**設計思想**: Claude(Opus) が「注意の幅」で Spec/Plan を創造し、Codex(gpt-6.3-astra) が「注意の深さ」で批評する。
 創造と批評を分離することで、同一モデルのバイアスによる見落としを防ぐ。
 
 ## Operating Mode: EXPLORE ONLY
@@ -37,7 +37,7 @@ Spec/Plan が作成された後、実装に入る**前に**、Codex CLI の深�
 3. Codex CLI に統合レビューを委譲する:
 
 ```bash
-codex exec --skip-git-repo-check -m gpt-5.6-terra \
+codex exec --skip-git-repo-check -m gpt-6.3-astra \
   --config model_reasoning_effort="xhigh" \
   --config project_doc_max_bytes=0 \
   --sandbox read-only \

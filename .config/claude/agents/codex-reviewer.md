@@ -1,6 +1,6 @@
 ---
 name: codex-reviewer
-description: "Codex CLI (gpt-5.6-terra) を活用した Review Gate エージェント。S規模以上の全変更で起動。7項目検査（6項目 + Plan整合性）で深い推論によるレビューを提供。"
+description: "Codex CLI (gpt-6.3-astra) を活用した Review Gate エージェント。S規模以上の全変更で起動。7項目検査（6項目 + Plan整合性）で深い推論によるレビューを提供。"
 tools: Bash, Read, Glob, Grep
 model: haiku
 memory: project
@@ -54,7 +54,7 @@ Codex CLI の深い推論能力を活用してコードレビューをするエ�
 4. 以下の手順で Codex CLI でレビューを実行する:
 
 ```bash
-codex exec --skip-git-repo-check -m gpt-5.6-terra \
+codex exec --skip-git-repo-check -m gpt-6.3-astra \
   --config model_reasoning_effort="xhigh" \
   --config project_doc_max_bytes=0 \
   --sandbox read-only \
@@ -117,10 +117,10 @@ PROMPT
 
 以下を必ず守る:
 
-1. **Codex CLI は異モデル必須**: Claude (Opus/Sonnet/Haiku) ファミリーでコードを書いた場合、Codex (gpt-5.6-terra) でレビューする。逆に Codex で書いた場合は Claude でレビューする
+1. **Codex CLI は異モデル必須**: Claude (Opus/Sonnet/Haiku) ファミリーでコードを書いた場合、Codex (gpt-6.3-astra) でレビューする。逆に Codex で書いた場合は Claude でレビューする
 2. **Local memory 遮断**: `CODEX_MEMORY_DISABLED=1` / `CLAUDE_PROJECT_MEMORY_DISABLED=1` 環境変数を設定してから Codex を起動する。Proposer が memory に残したヒントを Reviewer が読まないようにする
 3. **Input purification**: Codex に渡すのは diff と spec のみ。中間 plan ドキュメントや内部思考ログは渡さない
-4. **Evaluator version 記録**: Verdict に `gate_model_version: "gpt-5.6-terra"` を含める。同一 version が 5 レビュー連続した場合は Evaluator Drift の可能性を明記する
+4. **Evaluator version 記録**: Verdict に `gate_model_version: "gpt-6.3-astra"` を含める。同一 version が 5 レビュー連続した場合は Evaluator Drift の可能性を明記する
 
 違反した場合はレビュー結果を破棄して再実行する。
 
@@ -151,7 +151,7 @@ Skill description `Do NOT use for:` (入口判定) とは直交し、本セク�
 | Codex CLI 実行失敗 | command exit/log | exit code 非 0 / network timeout (`curl: (28)`) / API rate limit (`429`) / sandbox violation | CRITICAL | エラー内容を Verdict セクションに記載 + retry 不可なら code-reviewer 単独 fallback を caller に提案 | caller agent → user |
 | Capability score 1/5 以下 | verdict | `## Review Scores` の weakest dimension が 1/5、または 2 次元以上が 2/5 以下 | HIGH | finding を全件 human review に回す + capability gap を Findings 末尾に明記 | user (設計判断) |
 | 矛盾 finding 連発 | semantic-with-required-evidence | 同一 file:line への MUST/CONSIDER が 3 件以上で互いに排他的な修正案 (例: 「null check 追加」と「null 不可な型に変更」) | HIGH | 該当 findings を全て `ASK` 降格 + 矛盾内容を明示 + 設計判断を要求 | user (設計判断) |
-| Evaluator Drift 疑い | command exit/log | `gate_model_version: "gpt-5.6-terra"` の連続 5 review で全て PASS、または connectivity issue で skip 履歴あり | MEDIUM | Verdict に `evaluator_drift_warning: true` を付与 + 異モデル (Gemini grounding / Claude Opus) で 1 回再評価を caller に推奨 | user (calibration) |
+| Evaluator Drift 疑い | command exit/log | `gate_model_version: "gpt-6.3-astra"` の連続 5 review で全て PASS、または connectivity issue で skip 履歴あり | MEDIUM | Verdict に `evaluator_drift_warning: true` を付与 + 異モデル (Gemini grounding / Claude Opus) で 1 回再評価を caller に推奨 | user (calibration) |
 | Self-preference Bias 違反 | command exit/log | `CODEX_MEMORY_DISABLED` / `CLAUDE_PROJECT_MEMORY_DISABLED` env 設定なしで実行 (env dump で確認)、または Proposer と Reviewer が同モデルファミリー | HIGH | レビュー破棄 + env 整備後に再実行 + Self-preference 検出を Findings 末尾に明記 | self (再実行) |
 
 **Hand-off prerequisites**:
