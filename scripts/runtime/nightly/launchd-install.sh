@@ -13,11 +13,10 @@ mkdir -p "$AGENTS_DIR"
 VAULT_PATH="${OBSIDIAN_VAULT_PATH:-$HOME/Documents/Obsidian Vault}"
 
 # 夜間バッチの LLM 呼び出しは 2026-06-14 に claude -p → codex へ移行。codex は CODEX_HOME 認証で
-# headless 安定 (claude -p の default model / Keychain 依存の不安定を回避)。モデルと推論強度を
-# 明示固定する (env で上書き可。run-*.sh / lib も同じ既定にフォールバックする)。
+# headless 安定 (claude -p の default model / Keychain 依存の不安定を回避)。推論強度を
+# 明示固定する (env で上書き可。run-*.sh / lib も同じ既定にフォールバックする)。モデルは codex の既定に任せる。
 # CODEX_HOME を明示注入し headless で認証経路を確定させる (未注入だと OPENAI_API_KEY 等への
 # 暗黙フォールバックで挙動がぶれる)。
-NIGHTLY_CODEX_MODEL="${NIGHTLY_CODEX_MODEL:-gpt-5.6-terra}"
 NIGHTLY_CODEX_EFFORT="${NIGHTLY_CODEX_EFFORT:-high}"
 CODEX_HOME="${CODEX_HOME:-$HOME/.codex}"
 
@@ -96,8 +95,6 @@ generate_plist() {
         <string>${CODEX_HOME}</string>
         <key>OBSIDIAN_VAULT_PATH</key>
         <string>${VAULT_PATH}</string>
-        <key>NIGHTLY_CODEX_MODEL</key>
-        <string>${NIGHTLY_CODEX_MODEL}</string>
         <key>NIGHTLY_CODEX_EFFORT</key>
         <string>${NIGHTLY_CODEX_EFFORT}</string>
         <key>NIGHTLY_CODEX_BIN</key>
@@ -152,7 +149,6 @@ generate_orchestrator_plist() {
         <key>TZ</key><string>Asia/Tokyo</string>
         <key>CODEX_HOME</key><string>${CODEX_HOME}</string>
         <key>OBSIDIAN_VAULT_PATH</key><string>${VAULT_PATH}</string>
-        <key>NIGHTLY_CODEX_MODEL</key><string>${NIGHTLY_CODEX_MODEL}</string>
         <key>NIGHTLY_CODEX_EFFORT</key><string>${NIGHTLY_CODEX_EFFORT}</string>
         <key>NIGHTLY_CODEX_BIN</key><string>${NIGHTLY_CODEX_BIN}</string>
     </dict>
