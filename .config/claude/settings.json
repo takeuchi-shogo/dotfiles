@@ -89,29 +89,6 @@
       "Grep",
       "Agent(Explore)"
     ],
-    "ask": [
-      "Bash(pnpm add *)",
-      "Bash(pnpm dlx *)",
-      "Bash(pnpm remove *)",
-      "Bash(pnpm update *)",
-      "Bash(bun add *)",
-      "Bash(bun x *)",
-      "Bash(bun remove *)",
-      "Bash(bun update *)",
-      "Bash(agent-browser *--cdp*)",
-      "Bash(agent-browser *--auto-connect*)",
-      "Bash(agent-browser *connect *)",
-      "Bash(agent-browser *--session arc*)",
-      "Bash(agent-browser *--profile*)",
-      "Bash(agent-browser *--state*)",
-      "Bash(agent-browser *--restore*)",
-      "Bash(agent-browser *state load*)",
-      "Bash(agent-browser *auth *)",
-      "Bash(arc-debug*)",
-      "Edit(.claude/settings*.json)",
-      "Edit(**/.claude/settings*.json)",
-      "Edit(~/.codex/config.toml)"
-    ],
     "deny": [
       "Bash(rm -rf *)",
       "Bash(rm -r *)",
@@ -202,9 +179,31 @@
       "Edit(~/.zprofile)",
       "Edit(~/.bash_profile)"
     ],
+    "ask": [
+      "Bash(pnpm add *)",
+      "Bash(pnpm dlx *)",
+      "Bash(pnpm remove *)",
+      "Bash(pnpm update *)",
+      "Bash(bun add *)",
+      "Bash(bun x *)",
+      "Bash(bun remove *)",
+      "Bash(bun update *)",
+      "Bash(agent-browser *--cdp*)",
+      "Bash(agent-browser *--auto-connect*)",
+      "Bash(agent-browser *connect *)",
+      "Bash(agent-browser *--session arc*)",
+      "Bash(agent-browser *--profile*)",
+      "Bash(agent-browser *--state*)",
+      "Bash(agent-browser *--restore*)",
+      "Bash(agent-browser *state load*)",
+      "Bash(agent-browser *auth *)",
+      "Bash(arc-debug*)",
+      "Edit(.claude/settings*.json)",
+      "Edit(**/.claude/settings*.json)",
+      "Edit(~/.codex/config.toml)"
+    ],
     "disableBypassPermissionsMode": "disable"
   },
-  "model": "opus[1m]",
   "enableAllProjectMcpServers": false,
   "enabledMcpjsonServers": [
     "context7",
@@ -944,5 +943,10 @@
   "skipWorkflowUsageWarning": true,
   "theme": "light-daltonized",
   "remoteControlAtStartup": true,
-  "agentPushNotifEnabled": true
+  "agentPushNotifEnabled": true,
+  "modelSettings": {
+    "claude-opus-5-6": {
+      "effortLevel": "high"
+    }
+  }
 }
