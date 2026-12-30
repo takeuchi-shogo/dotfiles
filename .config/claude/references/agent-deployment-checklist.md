@@ -23,7 +23,7 @@ enterprise の stakeholder/legal/compliance 儀式を削ぎ、単一ユーザー
 
 | # | eBook phase | harness での問い | 参照する既存メカ |
 |---|-------------|------------------|------------------|
-| 1 | Identify requirements | この skill/agent/hook は **何の capability gap** を埋めるか。何が改善されれば不要になるか (Build to Delete) | `core_principles` (CLAUDE.md) / `harness-stability.md` |
+| 1 | Identify requirements | この skill/agent/hook は **何の capability gap** を埋めるか。何が改善されれば不要になるか (Build to Delete) | `AGENTS.md`「ハーネスの変更」 / `harness-stability.md` |
 | 2 | Supply chain | 出所は信頼できるか。MCP/skill の中身を監査したか | `skill-security-scan.py` / `mcp-audit.py` / `claude-code-threats.md §8` (ToxicSkills) |
 | 3 | Define boundaries | allowed-tools を宣言したか。blast radius (影響範囲) は把握したか | `tool-scoping-guide.md` / `settings.json permissions` |
 | 4 | Defend prompt injection | 外部入力 (web/MCP応答/ファイル) を **untrusted** 扱いしているか | `injection-rule-taxonomy.md` / `prompt-injection-detector.py` / `mcp-response-inspector.py` |

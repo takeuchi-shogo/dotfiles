@@ -216,7 +216,7 @@ last_reviewed: 2026-04-23
 
 ### Scaffolding > Model 原則との整合
 
-> CLAUDE.md `<core_principles>`: Scaffolding > Model — 協調プロトコル選択が品質差異の 44%、モデル選択は ~14%
+> `AGENTS.md`「ハーネスの変更」: Scaffolding > Model — 協調プロトコル選択が品質差異の 44%、モデル選択は ~14%
 
 パターン選択（scaffolding）がモデル選択よりも品質に与える影響が大きい。適切なパターンを選ぶことは Opus vs Sonnet を選ぶより重要。
 

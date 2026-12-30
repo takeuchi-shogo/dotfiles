@@ -408,7 +408,7 @@ Agent ツールの `mode` パラメータは省略するか `"default"` を使�
 
 - レビュー対象の git diff
 - 変更ファイルのパス一覧
-- プロジェクトの CLAUDE.md（存在する場合）
+- プロジェクトの CLAUDE.md と AGENTS.md（存在する場合。`@AGENTS.md` は貼り付けても展開されないので、両方の本文を渡す）
 - **出力末尾に `Coverage: complete | partial | unknown` を必ず置くこと**（完走の終端マーカー。
   `partial` なら未確認の範囲を 1 行で書く）。Step 4 の Roster 照合がこの行の有無で
   完走を判定するため、指摘が 0 件でも省略しない

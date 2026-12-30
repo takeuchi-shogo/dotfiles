@@ -365,7 +365,7 @@ hooks (`session_events.py`) と review agents が共通で参照する。
 - **レビューアー**: `cross-file-reviewer`
 - **recoveryType**: user-fixable
 - **autoFixable**: true
-- **suggestedFix**: "`task nix:switch` で再生成"
+- **suggestedFix**: "`task nix:switch PROFILE=<private|work>` で再生成"
 
 ### HFM 別デフォルト severity
 

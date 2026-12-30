@@ -32,7 +32,7 @@
 
 ## CLAUDE.md / 生成物
 
-- CLAUDE.md を直接編集していないか。CLAUDE.md は `templates/claude-md/*.md` からの生成物で、直接編集は lefthook `build-claude-check` が reject する。ソースを編集して再生成する。 <!-- source: feedback_worktree_review_symlink_stale.md -->
+- `.config/claude/CLAUDE.md` と `.codex/AGENTS.md` を直接編集していないか。この 2 つは `.config/claude/templates/claude-md/*.md` からの生成物で、直接編集は lefthook `build-claude-check` が reject する。ソースを編集して再生成する。ルートの `CLAUDE.md` と `AGENTS.md` は手書きなので対象外。 <!-- source: feedback_worktree_review_symlink_stale.md -->
 
 ## worktree レビュー時の注意 (false positive 防止)
 

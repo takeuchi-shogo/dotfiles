@@ -16,9 +16,9 @@ last_reviewed: 2026-12-30
 | `.config/claude/templates/claude-md/` | 生成先の `.config/claude/CLAUDE.md` と `.codex/AGENTS.md`、`CURSOR.md` の同期手順 | `task build-claude`, `task build-claude-check` |
 | `.codex/`, `.agents/skills/` | `PLANS.md`, `docs/agent-harness-contract.md`, `docs/guides/codex-long-horizon-workflow.md`。`platforms` に `codex` を含む skill は `~/.codex/skills/` と `~/.agents/skills/` の両方へ公開される | `task validate-configs`, `task validate-symlinks` |
 | `cccc.toml`, `.config/claude/scripts/policy/cccc-complexity-gate.py` | `docs/agent-harness-contract.md`, `.config/claude/references/hook-failure-policy.md` | `task validate-cccc`（`cccc` が未導入なら skip される） |
-| `.cursor/cli-permissions.json`（Cursor CLI の global deny の SSOT） | `scripts/lib/merge_cursor_cli_deny.py`, `nix/home/default.nix`, `.cursorignore` | `task validate-configs`。反映は `python3 scripts/lib/merge_cursor_cli_deny.py` か `task nix:switch` |
-| `.config/orca/settings.json`（Orca の設定の SSOT） | `scripts/lib/merge_orca_settings.py`, `nix/home/default.nix` | `task validate-configs`。反映は `python3 scripts/lib/merge_orca_settings.py` か `task nix:switch` |
-| `nix/home/default.nix`, `.bin/validate_symlinks.sh` | 2 つをセットで更新する。`docs/playbooks/symlink-management.md` | `task nix:switch`, `task validate-symlinks` |
+| `.cursor/cli-permissions.json`（Cursor CLI の global deny の SSOT） | `scripts/lib/merge_cursor_cli_deny.py`, `nix/home/default.nix`, `.cursorignore` | `task validate-configs`。反映は `python3 scripts/lib/merge_cursor_cli_deny.py` か `task nix:switch PROFILE=<private\|work>` |
+| `.config/orca/settings.json`（Orca の設定の SSOT） | `scripts/lib/merge_orca_settings.py`, `nix/home/default.nix` | `task validate-configs`。反映は `python3 scripts/lib/merge_orca_settings.py` か `task nix:switch PROFILE=<private\|work>` |
+| `nix/home/default.nix`, `.bin/validate_symlinks.sh` | 2 つをセットで更新する。`docs/playbooks/symlink-management.md` | `task nix:switch PROFILE=<private\|work>`, `task validate-symlinks` |
 | `Taskfile.yml`, `.bin/validate_*.sh` | `AGENTS.md`, tool 別 README | 変更した task / validator を直接実行 |
 | `README.md`, `docs/`, tool 別 `README.md` | 対応する実ファイルと task | `task validate-readmes` |
 

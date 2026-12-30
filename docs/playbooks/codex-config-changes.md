@@ -37,7 +37,7 @@
 ## Minimum Validation
 
 - `task validate-configs`
-- `task nix:switch`（symlink を変えたとき。sudo が要る）
+- `task nix:switch PROFILE=<private|work>`（symlink を変えたとき。sudo が要る）
 - `task validate-symlinks`
 - docs を変えた場合は `task validate-readmes`
 

@@ -159,7 +159,7 @@ dotfiles → home への個別 symlink で接続:
 - `task validate-configs`
 - `task validate-symlinks`
 
-symlink 管理まで変えた場合は `task nix:switch` も実行する。
+symlink 管理まで変えた場合は `task nix:switch PROFILE=<private|work>` も実行する。
 
 ### MCP デフォルト
 

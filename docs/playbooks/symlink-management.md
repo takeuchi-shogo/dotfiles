@@ -28,7 +28,7 @@ home 側へ公開する managed symlink を変更するときの playbook。syml
 
 ## Minimum Validation
 
-- `task nix:switch`（sudo が要る）
+- `task nix:switch PROFILE=<private|work>`（sudo が要る）
 - `task validate-symlinks`
 
 ## Watchouts

@@ -151,8 +151,15 @@ def test_flag_lib_itself_is_a_harness_file():
 
 def test_agents_md_is_a_harness_file_like_claude_md():
     """前提: リポジトリの指示の正本は AGENTS.md で、CLAUDE.md は @AGENTS.md で読み込む。
-    検証: どちらを変えても gate の対象になる (正本だけの変更を素通りさせない)。
+    グローバル版は templates/claude-md/ から build-claude.sh で生成する。
+    検証: 正本と生成元のどれを変えても gate の対象になる (素通りさせない)。
     """
     flag = _load("hrf_marker_agents", "lib/harness_review_flag.py")
-    for path in ("AGENTS.md", ".codex/AGENTS.md", "CLAUDE.md"):
+    for path in (
+        "AGENTS.md",
+        ".codex/AGENTS.md",
+        "CLAUDE.md",
+        ".config/claude/templates/claude-md/shared.md",
+        ".config/claude/scripts/lifecycle/build-claude.sh",
+    ):
         assert flag._has_marker(path), path

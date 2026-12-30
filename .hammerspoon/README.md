@@ -20,7 +20,7 @@
 
 ## セットアップ
 
-1. `task nix:switch`
+1. `task nix:switch PROFILE=<private|work>`
 2. Hammerspoon を起動
 3. Hammerspoon で `~/.hammerspoon/init.lua` を reload（必須。起動中プロセスは古い Lua をメモリに載せたまま動く）
 4. 必要なら macOS の通知権限を許可

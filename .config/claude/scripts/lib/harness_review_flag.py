@@ -33,6 +33,8 @@ HARNESS_PATH_MARKERS = [
     "claude/settings",
     "CLAUDE.md",
     "AGENTS.md",
+    "templates/claude-md/",
+    "scripts/lifecycle/build-claude.sh",
     "/agents/",
     "scripts/lib/harness_review_flag.py",
 ]
