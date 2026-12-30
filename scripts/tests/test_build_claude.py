@@ -36,7 +36,8 @@ def test_check_fails_when_either_output_drifts(repo: Path, drifted: str):
     assert _run(repo, "--check") == 1
 
 
-def test_unknown_argument_does_not_write(repo: Path):
-    """検証: --check の打ち間違いで書き込みモードに入らない。"""
-    assert _run(repo, "--chekc") == 2
+@pytest.mark.parametrize("arg", ["--chekc", ""])
+def test_unknown_argument_does_not_write(repo: Path, arg: str):
+    """検証: --check の打ち間違いや空の変数展開で書き込みモードに入らない。"""
+    assert _run(repo, arg) == 2
     assert not any((repo / o).exists() for o in OUTPUTS)

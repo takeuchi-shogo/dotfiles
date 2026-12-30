@@ -146,13 +146,17 @@ dotfiles → home への個別 symlink で接続:
 ~/.claude/agents              → dotfiles/.config/claude/agents
 ~/.claude/commands            → dotfiles/.config/claude/commands
 ~/.claude/scripts             → dotfiles/.config/claude/scripts
-~/.claude/settings.json       → dotfiles/.config/claude/settings.json
 ~/.claude/settings.local.json → dotfiles/.config/claude/settings.local.json
 ~/.claude/statusline.sh       → dotfiles/.config/claude/statusline.sh
 ~/.claude/CLAUDE.md           → dotfiles/.config/claude/CLAUDE.md
+~/.claude/references          → dotfiles/.config/claude/references
+~/.claude/rules               → dotfiles/.config/claude/rules
+~/.claude/skills              → dotfiles/.config/claude/skills
+~/.claude/workflows           → dotfiles/.config/claude/workflows
+~/.claude/output-styles       → dotfiles/.config/claude/output-styles
 ```
 
-> **注意**: `references/` は個別 symlink されていない。スクリプトからは `Path(__file__).resolve().parent.parent / "references"` で参照する。
+> **注意**: `~/.claude/settings.json` はアプリが書き換えるので symlink ではなく、リポジトリ側の変更は自動では反映されない。新しい PC では `.config/claude/settings.json` をコピーして置く。
 
 ### 変更時の最小検証
 

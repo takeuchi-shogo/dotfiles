@@ -48,7 +48,7 @@
 
 ## フロントエンド / UI の作業
 
-- visually strong な landing page、app、dashboard、prototype、game UI を実装するときは `$frontend-skill` を使う。UI brief や frontend 用の prompt を作るときは、先に `$openai-frontend-prompt-workflow` を使う。
+- visually strong な landing page、app、dashboard、prototype、game UI を実装するときは、先に `$openai-frontend-prompt-workflow` で surface、product context、visual direction、実際に使う copy、CTA を揃え、`$frontend-skill` で実装する。UI brief や frontend 用の prompt を作るときも `$openai-frontend-prompt-workflow` を使う。
 - frontend 生成では low / medium reasoning を優先する。
 - subtitle、helper text、説明文を既定で足さず、heading / label だけで伝える。足すのは、user が求めたときと、誤解やエラーを防ぐのに必要なときだけにする。
 - 完了前に、可能な限り Playwright で desktop / mobile viewport、主要 flow、overlap、視覚的 hierarchy を確認する。

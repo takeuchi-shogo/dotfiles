@@ -32,7 +32,6 @@ HARNESS_PATH_MARKERS = [
     "scripts/runtime/",
     "claude/settings",
     "CLAUDE.md",
-    "AGENTS.md",
     "templates/claude-md/",
     "scripts/lifecycle/build-claude.sh",
     "/agents/",
@@ -58,7 +57,9 @@ NUL = chr(0)
 
 
 def _has_marker(path: str) -> bool:
-    return any(m in path for m in HARNESS_PATH_MARKERS)
+    return Path(path).name == "AGENTS.md" or any(
+        m in path for m in HARNESS_PATH_MARKERS
+    )
 
 
 def get_changed_harness_files() -> list[str]:

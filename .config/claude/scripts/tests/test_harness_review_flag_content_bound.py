@@ -163,3 +163,5 @@ def test_agents_md_is_a_harness_file_like_claude_md():
         ".config/claude/scripts/lifecycle/build-claude.sh",
     ):
         assert flag._has_marker(path), path
+    for path in ("docs/NOT_AGENTS.md", "AGENTS.md.example"):
+        assert not flag._has_marker(path), path

@@ -10,6 +10,7 @@ macOS 向け開発環境の設定ファイル群。
 ```bash
 # 初回 (nix-darwin が未インストール)
 task nix:bootstrap PROFILE=private
+cp -n ~/dotfiles/.config/claude/settings.json ~/.claude/settings.json  # symlink ではないので手で置く
 task setup              # hooks のビルド、プラグインの導入、動作チェックなど
 
 # 通常運用 (CLI / Homebrew / dotfiles symlink を一括反映)

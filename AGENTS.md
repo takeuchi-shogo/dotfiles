@@ -33,7 +33,7 @@ hooks、scripts、settings.json、skills、agents、`.codex/`、`.agents/skills/
 
 - `task validate`（主要 validation 一括）/ `task validate-configs` / `task validate-readmes` / `task validate-symlinks` / `task validate-cccc`
 - `task build-claude`（グローバル指示の生成）/ `task nix:switch PROFILE=<private|work>`（symlink とシステム設定の反映。sudo が要る）
-- `task install` / `task brew` / `task restart-wm` / `task update`
+- `task brew` / `task restart-wm` / `task update`
 
 ## 参照先
 

@@ -9,7 +9,7 @@ set -euo pipefail
 REPO_ROOT="$(git rev-parse --show-toplevel 2>/dev/null || echo "${HOME}/dotfiles")"
 TEMPLATE_DIR="${REPO_ROOT}/.config/claude/templates/claude-md"
 MODE="${1:-}"
-if [[ $# -gt 1 || ( -n "$MODE" && "$MODE" != "--check" ) ]]; then
+if [[ $# -gt 1 || ( $# -eq 1 && "$MODE" != "--check" ) ]]; then
   echo "Usage: bash build-claude.sh [--check]" >&2
   exit 2
 fi
