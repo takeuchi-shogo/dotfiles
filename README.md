@@ -7,27 +7,30 @@ macOS 向け開発環境の設定ファイル群。
 
 ## セットアップ
 
+nix-darwin が入っていない PC では、次の順に実行する。
+
 ```bash
-# 初回 (nix-darwin が未インストール)
 task nix:bootstrap PROFILE=private
-# settings.json は symlink ではないので手で置く
 cp -n ~/dotfiles/.config/claude/settings.json ~/.claude/settings.json
-# hooks のビルド、プラグインの導入、動作チェックなど
 task setup
-
-# 通常運用 (CLI / Homebrew / dotfiles symlink を一括反映)
-task nix:switch PROFILE=private
-
-# 個別操作
-# Brewfile に残したフォントのインストール
-task brew
-# AeroSpace の再起動
-task restart-wm
-# Homebrew パッケージの更新
-task update
-# 全 dotfiles の検証 (config, agent, README, symlink, 複雑度)
-task validate
 ```
+
+`~/.claude/settings.json` は symlink ではないので、手でコピーする。`task setup` は、hooks のビルド、プラグインの導入、動作チェックなどを行う。
+
+ふだんは次のコマンドで、CLI、Homebrew、dotfiles の symlink をまとめて反映する。
+
+```bash
+task nix:switch PROFILE=private
+```
+
+個別の操作には次のコマンドを使う。
+
+| コマンド | 内容 |
+|---|---|
+| `task brew` | Brewfile に残したフォントのインストール |
+| `task restart-wm` | AeroSpace の再起動 |
+| `task update` | Homebrew パッケージの更新 |
+| `task validate` | 全 dotfiles の検証 (config, agent, README, symlink, 複雑度) |
 
 > symlink は `home-manager` で管理している。Nix のインストールからの手順は [`nix/README.md`](nix/README.md) を参照。
 
