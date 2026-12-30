@@ -163,6 +163,7 @@ def build_categories() -> list[Category]:
     for path in [
         CLAUDE_CONFIG / "CLAUDE.md",
         DOTFILES / "CLAUDE.md",
+        DOTFILES / "AGENTS.md",  # CLAUDE.md が @AGENTS.md で読み込む
         DOTFILES / ".claude" / "CLAUDE.md",
     ]:
         resolved = path.resolve()

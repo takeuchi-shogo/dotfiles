@@ -60,6 +60,7 @@ SURFACES: list[SurfacePattern] = [
             r"scripts/runtime/",
             r"settings\.json",
             r"CLAUDE\.md",
+            r"AGENTS\.md",
         ],
         advice="harness contract 準拠確認 (docs/agent-harness-contract.md)",
     ),

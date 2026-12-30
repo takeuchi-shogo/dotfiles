@@ -147,3 +147,12 @@ def test_flag_lib_itself_is_a_harness_file():
     """
     flag = _load("hrf_marker", "lib/harness_review_flag.py")
     assert flag._has_marker(".config/claude/scripts/lib/harness_review_flag.py")
+
+
+def test_agents_md_is_a_harness_file_like_claude_md():
+    """前提: リポジトリの指示の正本は AGENTS.md で、CLAUDE.md は @AGENTS.md で読み込む。
+    検証: どちらを変えても gate の対象になる (正本だけの変更を素通りさせない)。
+    """
+    flag = _load("hrf_marker_agents", "lib/harness_review_flag.py")
+    for path in ("AGENTS.md", ".codex/AGENTS.md", "CLAUDE.md"):
+        assert flag._has_marker(path), path

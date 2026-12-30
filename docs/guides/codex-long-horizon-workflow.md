@@ -82,7 +82,7 @@
 - `task validate-configs`
 - `task validate-readmes`
 - `task validate-symlinks`
-- `task symlink`
+- `task nix:switch`
 - `task restart-wm`
 - その他、対象固有の確認コマンド
 

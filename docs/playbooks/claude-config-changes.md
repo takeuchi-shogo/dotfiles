@@ -12,7 +12,7 @@
 
 ## Typical Scope
 
-- `.config/claude/CLAUDE.md`
+- `.config/claude/CLAUDE.md`（生成物。`.config/claude/templates/claude-md/` を編集して `task build-claude`）
 - `.config/claude/settings.json`
 - `.config/claude/settings.local.json`
 - `.config/claude/scripts/`

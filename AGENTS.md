@@ -1,114 +1,44 @@
-# Dotfiles Codex Guide
+# Dotfiles エージェントガイド
 
-## 対象範囲
-- このリポジトリは macOS 用 dotfiles。`~/.config`、`~/.claude`、`~/.codex` に symlink される設定の実体を管理する。
-- `~/.claude/` の実体は `.config/claude/`、`~/.codex/` の実体は `.codex/`。
+このリポジトリで作業するすべての agent 向けの正本。Codex は直接読み、Claude Code は `CLAUDE.md` の `@AGENTS.md` で読む。Claude だけに関わることは `CLAUDE.md` に書く。どのリポジトリでも成り立つ原則は、下の「実体と生成物」にあるグローバル設定側に置き、ここでは繰り返さない。
 
-## ワークフロー
-- スコープが曖昧、または複数ステップの変更は、実装前に plan を作る。
-- 依存追加・新規 script・新規 utility・新規抽象化の前に、まず既存の設定・script・skill・MCP を探す。
-- 変更後は、変更範囲に最も近い validation を実行してから完了を宣言する。
-- ソース変更の完了前に `cccc` 複雑度ゲートを通過させる
-  （`task validate-cccc` / Stop hook `cccc-complexity-gate.py`）。
-  閾値は `cccc.toml`（max-cognitive / max-cyclomatic = 40）。
-  対象は **diff で触った関数のみ**。`cccc` 未導入時は skip。
-  導入: GitHub Release または `cargo install cccc-cli`
-  （https://github.com/moznion/cccc）。
-- diff が自明でない場合は `codex review --uncommitted` を使ってから報告する。
+## 実体と生成物
 
-## Plan の取り決め
-- 非自明な変更では root の `PLANS.md` に従う。
-- 永続化する plan は `docs/plans/YYYY-MM-DD-<topic>-plan.md` に置く。
-- Claude Code の一時 plan は `tmp/plans/` に置かれてもよいが、長時間タスクや handoff 対象は `docs/plans/` に昇格する。
-- harness 変更、複数ディレクトリ変更、30 分以上の作業見込みでは plan を必須とする。
-- 並列で別 task を進めるときは worktree を使って branch と filesystem を分離する。
+- macOS 用 dotfiles。`~/.config`、`~/.claude`、`~/.codex` などに symlink される設定の実体を管理する。リンクは home-manager (`nix/home/default.nix`) が張る。
+- `~/.claude/` の実体は `.config/claude/`、`~/.codex/AGENTS.md` の実体は `.codex/AGENTS.md`。`~/.claude/settings.json` と `~/.codex/config.toml` はアプリが書き換えるので symlink ではなく、リポジトリ側の変更は自動では反映されない。
+- `.config/claude/CLAUDE.md` と `.codex/AGENTS.md` は生成物。`.config/claude/templates/claude-md/` を編集し、`task build-claude` で作り直す。両方に効かせる原則は `shared.md` か `principles.md` に書き、詳細版の `.config/claude/rules/common/{overconfidence-prevention,code-quality}.md` と `.cursor/rules/global.mdc` も一緒に直す。
+- 知識ベース: `docs/wiki/` は、このリポジトリの harness と設定の運用知識に限る。一般の IT 技術知識は `$LLM_WIKI_DIR`（索引は `index.md`）に置く。パスはマシンごとに違うので `echo "$LLM_WIKI_DIR"` で確かめ、空なら無いものとして扱い、推測で探さない。取り込みは `/absorb` 経由で行う。流れは llm-wiki → dotfiles の一方向で、llm-wiki 側を dotfiles に依存させない。
 
-## 作業ルール
-- 日本語で応答する。コード・コマンド・技術用語は英語のままでよい。
-- 変更は最小限にとどめ、既存の命名規則とファイル構成に従う。
-- 不要なコメントやドキュメントは追加しない。
-- パッケージマネージャや実行コマンドは、各プロジェクトですでに使われているものに合わせる。
-- フォーマッタ・リンター・テストがある場合は、変更範囲に応じて実行して確認する。
-- テキスト検索は `rg`、ファイル一覧は `rg --files` を優先する。
-- 非自明なコード変更では root `CLAUDE.md` の Karpathy 4 原則 (Think Before Coding / Simplicity First / Surgical Changes / Goal-Driven Execution) に従う。Claude 固有 skill/hook は使わず、原則本文を読んで判断する。
+## 進め方
 
-## 参照先
-- 全体構成と基本コマンド: `README.md`, `Taskfile.yml`, `PLANS.md`
-- Claude Code 設定: `.config/claude/`、Codex 設定: `.codex/`、MCP 定義: `.mcp.json`
-- playbook: `docs/playbooks/`
-- 決定一覧 (どの表をどこで使うか): `.config/claude/references/decision-tables-index.md`
-- 進行中 plan の索引: `docs/plans/active/_index.md`
-- ツール別: WezTerm `.config/wezterm/README.md`、AeroSpace `.config/aerospace/README.md`、Karabiner `.config/karabiner/README.md`、zsh `.config/zsh/README.md`
+- 非自明な変更では `PLANS.md` に従う。harness の変更、複数ディレクトリの変更、30 分以上の作業では plan が必須。一時的な plan は `tmp/plans/`、長時間タスクや handoff 用は `docs/plans/` に置く。
+- 依存、script、utility、抽象化を足す前に、既存の設定・script・skill・MCP を探す。設定を変える前に、対応する README と script を読む。
+- 変更後は、変更範囲に最も近い validation を実行してから完了を宣言する。何を実行するかは `.config/claude/references/change-surface-matrix.md` で決める。
+- ソース変更では `task validate-cccc`（複雑度の検査。対象は diff で触った関数だけ）を通す。`cccc` が未導入なら skip される。
+- gate / loop / reviewer の PASS を「人間がコードを読まなくてよい」の根拠にしない。理由: `.config/claude/references/why-humans-read-code.md`
 
-## CLI ツール
-- 主要 CLI (`osa`, `validate_*.sh`) の使い方詳細: `.config/claude/references/agents-md-cli-tools.md`
-- `--json` フラグで agent 向け構造化出力に対応するツールあり
+## ハーネスの変更
 
-## Codex の Skills
-- project-local skills は `.agents/skills/`、selected skill は compatibility のため `~/.codex/skills/` と `~/.agents/skills/` の両方へ公開する
-- 主な候補: `$codex-search-first` (実装前調査) / `$codex-obsidian-knowledge` (Codex から Obsidian Vault 検索・参照) / `$openai-frontend-prompt-workflow` (GPT-5.4 frontend prompt) / `$frontend-skill` (visually strong UI) / `$github-review-workflow` (PR / CI) / `$pr-issue-style` (PR・Issue・コミット本文の型) / `$artifact-workflow` (doc/pdf/slides) / `$codex-verification-before-completion` / `$dotfiles-config-validation` / `$codex-checkpoint-resume` / `$codex-memory-capture` / `$codex-session-hygiene`
-- Claude 向け skill を参照する場合は、Claude 固有の `Agent`、`AskUserQuestion`、slash command、plugin 前提をそのまま実行せず、文書として必要部分だけ採用する
+hooks、scripts、settings.json、skills、agents、`.codex/`、`.agents/skills/` を変えるとき:
 
-## フロントエンド UI の作業
-- visually strong な landing page / app / dashboard を作るときは、実装前に `$openai-frontend-prompt-workflow` で surface、product context、visual direction、real copy、CTA を揃える
-- 実装時は `$frontend-skill` を前面に出し、最初に visual thesis、content plan、interaction thesis を書く
-- 新しい Codex セッションで UI 実装を始めるなら、可能なら low/medium reasoning の profile を使う。既存 session では prompt 内で low/medium reasoning を明示する
-- landing page は full-bleed hero、brand first、no hero cards、one job per section を基本にする
-- app / dashboard は workspace-first、utility copy、calm surface hierarchy を基本にし、hero-heavy な marketing structure を混ぜない
-- UI 実装の完了前には Playwright で desktop / mobile を確認し、overlap、first viewport の hierarchy、navigation、key flow を直す
-
-## 必須の Skill 利用
-- 実装前の調査: `$codex-search-first`
-- 完了前の検証コマンド選定: `$dotfiles-config-validation`
-- 30 分以上 / handoff / resume / compact が絡む作業: `$codex-checkpoint-resume`
-- 同じ長時間タスクで thread 継続や再開判断: `$codex-session-hygiene`
-- 繰り返し出た repo 固有ルールを残す: `$codex-memory-capture`
+- 併せて見るファイルと最低検証: `.config/claude/references/change-surface-matrix.md`
+- 共通 contract: `docs/agent-harness-contract.md`。Claude 固有の hook / gate は `.config/claude/`、Codex 固有の config / rule / skill は `.codex/` と `.agents/skills/` の harness として扱い、互いに持ち込まない。
+- hooks / skills / agents の削除は 30 日評価後: `.config/claude/references/harness-stability.md`
+- `git commit --no-verify` / `-n` と、lint config (`.eslintrc*`, `biome.json`, `.prettierrc*` 等) の変更は禁止。
+- 協調の仕方や設計は、モデル選択より品質への影響が大きい。協調プロトコル選択が品質差異の 44%、モデル選択は約 14%。
+- ハーネスは過渡的技術として作る。「何が改善されればこれは不要か」を設計時に問い、削除コストを小さくする。
+- 失敗したら頑張り方を変えるのではなく、足りない能力を特定し、読めて強制できる形（hook、test、docs）で残す。2 回説明したことは書き下ろす。review や gate は提案ではなく pass / block で判定する。診断に使えない信号は出さない。
 
 ## よく使うコマンド
-- `task symlink` / `task install` / `task brew` / `task restart-wm` / `task update`
-- `task validate` (主要 validation 一括) / `task validate-configs` / `task validate-readmes` / `task validate-symlinks` / `task validate-cccc`
 
-## 変更の検証
-- 変更した設定に対応する README やスクリプトを先に確認してから編集する。
-- 検証は変更対象に最も近いコマンドだけを実行し、無関係な全体変更は避ける。
-- `.codex/` や symlink 管理を変えたら `task validate-symlinks` を含める。
+- `task validate`（主要 validation 一括）/ `task validate-configs` / `task validate-readmes` / `task validate-symlinks` / `task validate-cccc`
+- `task build-claude`（グローバル指示の生成）/ `task nix:switch PROFILE=private`（symlink とシステム設定の反映。sudo が要る）
+- `task install` / `task brew` / `task restart-wm` / `task update`
 
-## 変更対象ごとの確認表 (Change Surface Matrix)
-- `.codex/config.toml`, `.codex/AGENTS.md`, `.agents/skills/`
-  - 併せて見る: `PLANS.md`, `docs/agent-harness-contract.md`, `docs/guides/codex-long-horizon-workflow.md`
-  - 最低検証: `task validate-configs`, `task validate-symlinks`
-- `.config/claude/CLAUDE.md`, `.config/claude/settings.json`, `.config/claude/scripts/`, `.config/claude/skills/`
-  - 併せて見る: `.config/claude/references/workflow-guide.md`, `PLANS.md`, `docs/agent-harness-contract.md`
-  - 最低検証: `task validate-configs`, `task validate-symlinks`（ソース変更があれば `task validate-cccc`）
-- `cccc.toml` / `.config/claude/scripts/policy/cccc-complexity-gate.py`
-  - 併せて見る: `docs/agent-harness-contract.md`, `.config/claude/references/hook-failure-policy.md`
-  - 最低検証: `task validate-cccc`（`cccc` 未導入時は skip）
-- `.cursor/cli-permissions.json` (Cursor CLI の global deny の SSOT。`mergeCursorCliDeny` で live の `~/.cursor/cli-config.json` に反映する)
-  - 併せて見る: `scripts/lib/merge_cursor_cli_deny.py`, `nix/home/default.nix`, `.cursorignore`
-  - 最低検証: `task validate-configs`（反映は `python3 scripts/lib/merge_cursor_cli_deny.py` または `nix:switch`）
-- `.config/orca/settings.json` (Orca の設定の SSOT。`mergeOrcaSettings` で live の `orca-data.json` に反映する)
-  - 併せて見る: `scripts/lib/merge_orca_settings.py`, `nix/home/default.nix`
-  - 最低検証: `task validate-configs`（反映は `python3 scripts/lib/merge_orca_settings.py` または `nix:switch`）
-- `.bin/symlink.sh`, `.bin/validate_symlinks.sh`
-  - 併せて見る: `Taskfile.yml`, `.codex/AGENTS.md`, `.config/claude/CLAUDE.md`
-  - 最低検証: `task symlink`, `task validate-symlinks`
-- `Taskfile.yml`, `.bin/validate_*.sh`
-  - 併せて見る: `AGENTS.md`, tool 別 README
-  - 最低検証: 変更した task/validator を直接実行
-- `README.md`, `docs/`, tool 別 `README.md`
-  - 併せて見る: 対応する実ファイルと task
-  - 最低検証: `task validate-readmes`
+## 参照先
 
-## Harness の取り決め
-- 共通 contract は `docs/agent-harness-contract.md` を参照する。
-- repo 共通で信頼してよいのは `Taskfile.yml`、`validate_*.sh`、`.mcp.json`、`.agents/skills/`、`AGENTS.md`。
-- Claude 固有の hook / middleware / completion gate は `.config/claude/` 配下の harness として扱う。
-- Codex 固有の config / profile / local skill / memory は `.codex/` と `.agents/skills/` の harness として扱う。
-
-## Playbook
-- `docs/playbooks/codex-config-changes.md`
-- `docs/playbooks/claude-config-changes.md`
-- `docs/playbooks/symlink-management.md`
-- `docs/playbooks/worktree-based-tasking.md`
-- `docs/playbooks/stale-doc-retirement.md` (新 pattern 導入時の旧 doc 降格手順)
-- `docs/playbooks/add-hook.md` / `create-skill.md` / `add-agent.md` (番号付きの 6 ステップ手順)
+- 全体構成: `README.md`、`Taskfile.yml`。MCP 定義: `.mcp.json`
+- どの判断をどの表で決めるか: `.config/claude/references/decision-tables-index.md`
+- 作業手順: `docs/playbooks/`（Claude / Codex の設定変更、symlink、worktree、hook / skill / agent の追加、古い doc の降格）
+- 主要 CLI の使い方: `.config/claude/references/agents-md-cli-tools.md`
+- ツール別: `.config/<tool>/README.md`（wezterm、aerospace、karabiner、zsh など）

@@ -31,6 +31,7 @@ jobs:
           sparse-checkout: |
             .github/agent-config
             CLAUDE.md
+            AGENTS.md
 
       - name: Setup Claude Code
         run: npm install -g @anthropic-ai/claude-code@2.1.308

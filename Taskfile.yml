@@ -308,14 +308,14 @@ tasks:
       - '~/.local/bin/claude --version'
 
   build-claude:
-    desc: Build CLAUDE.md from template components
+    desc: Build global CLAUDE.md and Codex AGENTS.md from template components
     cmds:
-      - bash ~/.claude/scripts/lifecycle/build-claude.sh
+      - bash .config/claude/scripts/lifecycle/build-claude.sh
 
   build-claude-check:
-    desc: Check if CLAUDE.md matches templates (no write)
+    desc: Check if the generated CLAUDE.md / AGENTS.md match templates (no write)
     cmds:
-      - bash ~/.claude/scripts/lifecycle/build-claude.sh --check
+      - bash .config/claude/scripts/lifecycle/build-claude.sh --check
 
   claude:plugins:
     desc: |

@@ -61,7 +61,6 @@ managed_links = [
     (home / ".zshrc", root / ".zshrc", ".zshrc"),
 
     # B2.3: root config files at ~
-    (home / "AGENTS.md", root / "AGENTS.md", "AGENTS.md"),
     (home / "Brewfile", root / "Brewfile", "Brewfile"),
     (home / "lefthook.yml", root / "lefthook.yml", "lefthook.yml"),
     (home / "llms.txt", root / "llms.txt", "llms.txt"),

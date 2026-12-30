@@ -333,7 +333,7 @@ debate skill の三角測量パターンを review フローに統合したも�
 
 **発動条件**（いずれか1つ）:
 - セキュリティ関連の変更（auth, crypto, input validation, permission）かつ 30行以上
-- CLAUDE.md, settings.json, hooks の変更（ハーネス変更）
+- CLAUDE.md, AGENTS.md, settings.json, hooks の変更（ハーネス変更）
 - API 境界の破壊的変更（export シグネチャの変更）
 
 **適用方法**:
@@ -673,7 +673,7 @@ Re-Review は「新たな問題があるか？」を問うが、Validate は「�
 
 ### Harness Review Flag
 
-PASS 後、ハーネスファイル（scripts/, settings.json, CLAUDE.md, agents/）が変更対象に含まれていた場合、completion-gate の mandatory review gate を解除するためにフラグを書き出す:
+PASS 後、ハーネスファイル（scripts/, settings.json, CLAUDE.md, AGENTS.md, agents/）が変更対象に含まれていた場合、completion-gate の mandatory review gate を解除するためにフラグを書き出す:
 
 ```bash
 python3 "$HOME/.claude/scripts/lib/harness_review_flag.py" write --run-id <run_id>

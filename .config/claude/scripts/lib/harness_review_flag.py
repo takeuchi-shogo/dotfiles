@@ -32,6 +32,7 @@ HARNESS_PATH_MARKERS = [
     "scripts/runtime/",
     "claude/settings",
     "CLAUDE.md",
+    "AGENTS.md",
     "/agents/",
     "scripts/lib/harness_review_flag.py",
 ]

@@ -15,12 +15,12 @@
 ## Typical Scope
 
 - `.codex/config.toml`
-- `.codex/AGENTS.md`
+- `.codex/AGENTS.md`（生成物。`.config/claude/templates/claude-md/` を編集して `task build-claude`）
 - `.codex/rules/*.rules`
 - `.agents/skills/`
 - Apps / connectors を使う場合の feature flag と app config
 - OpenAI shell pilot 用の playbook や local-shell profile
-- `.bin/symlink.sh`
+- `nix/home/default.nix`
 - `.bin/validate_symlinks.sh`
 
 ## Standard Steps
@@ -37,7 +37,7 @@
 ## Minimum Validation
 
 - `task validate-configs`
-- `task symlink`
+- `task nix:switch`（symlink を変えたとき。sudo が要る）
 - `task validate-symlinks`
 - docs を変えた場合は `task validate-readmes`
 

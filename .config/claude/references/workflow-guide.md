@@ -300,7 +300,7 @@ Plan 実行中に方針変更が必要になった場合、以下のパターン
 Plan 承認後の変更実行時は `references/auto-accept-policy.md` の判定マトリクスに従う:
 - **Auto-Accept**: docs/tests のみ、単一ファイル、追加のみ → 確認なしで実行
 - **Confirm**: 2ファイル超、scripts/hooks 変更 → ユーザー確認
-- **Never**: settings.json, CLAUDE.md, セキュリティ、破壊的操作 → 常に確認必須
+- **Never**: settings.json, CLAUDE.md, AGENTS.md, セキュリティ、破壊的操作 → 常に確認必須
 
 ### 1.3. プロジェクト俯瞰 — M/L 規模のみ
 
