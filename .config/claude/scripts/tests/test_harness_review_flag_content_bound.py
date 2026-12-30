@@ -165,3 +165,15 @@ def test_agents_md_is_a_harness_file_like_claude_md():
         assert flag._has_marker(path), path
     for path in ("docs/NOT_AGENTS.md", "AGENTS.md.example"):
         assert not flag._has_marker(path), path
+
+
+def test_renaming_agents_md_away_is_a_harness_change(env):
+    """前提: AGENTS.md は commit 済み。
+    検証: 対象外の名前に git mv しても、元の AGENTS.md の削除として gate の対象になる。
+    """
+    repo, lib = env
+    (repo / "AGENTS.md").write_text("rules\n" * 20)
+    _git(repo, "add", ".")
+    _git(repo, "commit", "-qm", "agents")
+    _git(repo, "mv", "AGENTS.md", "AGENTS.md.example")
+    assert lib.get_changed_harness_files() == ["AGENTS.md"]

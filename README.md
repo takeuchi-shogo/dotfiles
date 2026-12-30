@@ -10,17 +10,23 @@ macOS 向け開発環境の設定ファイル群。
 ```bash
 # 初回 (nix-darwin が未インストール)
 task nix:bootstrap PROFILE=private
-cp -n ~/dotfiles/.config/claude/settings.json ~/.claude/settings.json  # symlink ではないので手で置く
-task setup              # hooks のビルド、プラグインの導入、動作チェックなど
+# settings.json は symlink ではないので手で置く
+cp -n ~/dotfiles/.config/claude/settings.json ~/.claude/settings.json
+# hooks のビルド、プラグインの導入、動作チェックなど
+task setup
 
 # 通常運用 (CLI / Homebrew / dotfiles symlink を一括反映)
 task nix:switch PROFILE=private
 
 # 個別操作
-task brew               # Brewfile に残したフォントのインストール
-task restart-wm         # AeroSpace の再起動
-task update             # Homebrew パッケージの更新
-task validate           # 全 dotfiles の検証 (config, agent, README, symlink, 複雑度)
+# Brewfile に残したフォントのインストール
+task brew
+# AeroSpace の再起動
+task restart-wm
+# Homebrew パッケージの更新
+task update
+# 全 dotfiles の検証 (config, agent, README, symlink, 複雑度)
+task validate
 ```
 
 > symlink は `home-manager` で管理している。Nix のインストールからの手順は [`nix/README.md`](nix/README.md) を参照。

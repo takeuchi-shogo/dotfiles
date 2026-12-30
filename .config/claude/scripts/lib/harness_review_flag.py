@@ -66,7 +66,7 @@ def get_changed_harness_files() -> list[str]:
     """Get uncommitted (tracked) harness file changes. [] if git fails."""
     try:
         result = subprocess.run(
-            ["git", "diff", "--name-only", "-z", "HEAD"],
+            ["git", "diff", "--name-only", "--no-renames", "-z", "HEAD"],
             capture_output=True,
             timeout=5,
         )
