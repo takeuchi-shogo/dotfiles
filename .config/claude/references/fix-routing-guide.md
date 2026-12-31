@@ -53,7 +53,7 @@ Codex (read-only, high):
 
 ## 既存ルールとの関係
 
-- `rules/codex-delegation.md` のタスク性質別ルーティングと整合
+- `references/codex-delegation-guide.md` のタスク性質別ルーティングと整合
 - `references/reviewer-capability-scores.md` のスコアと連携可能
 - `/github-pr` の review-response.md と組み合わせて使用
 

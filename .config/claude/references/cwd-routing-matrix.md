@@ -37,7 +37,7 @@ cwd を取得
 
 この matrix は「cwd レベル」で、その cwd でそもそも関連しうる rules/skills 群を絞る。
 
-言語別 rules（go / typescript / react / rust / python / proto / test）と `config.md` は `paths:` frontmatter を持ち、該当パターンのファイルに触れたときだけ Claude Code 本体がロードする。`common/*.md` は `paths:` を持たず常時ロードされる。
+言語別 rules（go / typescript / react / rust / python / proto / test）と `config.md` は `paths:` frontmatter を持ち、該当パターンのファイルに触れたときだけ Claude Code 本体がロードする。`common/` のうち `testing` / `error-handling` / `comprehension-debt` も `paths:` を持ち、コードを読んだときにロードされる。残りの `common/*.md` は `paths:` を持たず常時ロードされる。
 
 経緯: 2026-08-03 (#207) に一度 `paths:` を削除した。当時は `~/.claude/rules/` が存在せず誰も読んでいなかったため。#235 (2026-08-29) で nix の symlink が足されて前提が反転し、#245 (2026-09-07) で `paths:` を戻した。キーは `paths` であって `globs` ではない（`globs:` と書くと無条件ロードになる）。実配線は InstructionsLoaded hook の `load_reason=path_glob_match` で観測できる。
 
