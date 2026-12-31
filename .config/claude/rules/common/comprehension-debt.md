@@ -19,6 +19,7 @@ paths:
   - "**/*.nix"
   - "**/*.c"
   - "**/*.h"
+  - "**/*rc"
 ---
 
 # Comprehension Debt ルール
