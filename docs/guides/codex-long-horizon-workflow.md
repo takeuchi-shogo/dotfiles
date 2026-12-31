@@ -144,7 +144,6 @@
 必要なら以下を `@.../SKILL.md` で参照してよい。
 
 - `@.config/claude/skills/frontend-design/SKILL.md`
-- `@.config/claude/skills/react-best-practices/SKILL.md`
 - `@.config/claude/skills/senior-architect/SKILL.md`
 - `@.config/claude/skills/senior-backend/SKILL.md`
 - `@.config/claude/skills/senior-frontend/SKILL.md`
