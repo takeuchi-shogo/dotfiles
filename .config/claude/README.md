@@ -615,7 +615,7 @@ flowchart TB
 
 | ファイル | 役割 |
 |---------|------|
-| `codex-delegation.md` | Codex CLI に委譲するタイミングと方法 |
+| `codex-delegation.md` | Codex CLI に委譲するタイミングと方法の要点（詳細は `references/codex-delegation-guide.md`） |
 | `gemini-delegation.md` | `/gemini` (`agy`) に委譲するタイミングと方法 |
 
 ### 共通ルール (`common/`)
