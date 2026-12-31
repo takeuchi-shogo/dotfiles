@@ -11,6 +11,7 @@ Effective TypeScript (2nd Ed.)・TypeScript 公式ドキュメントに基づく
 | 知りたいこと | skill |
 |---|---|
 | 型設計（discriminated union、branded types、narrowing、網羅性チェック、境界での parse） | `typescript-best-practices` |
+| React / Next.js の性能 | `react-best-practices` |
 
 型のテクニック、エラーの返し方、レイヤー構成は、リポジトリの既存の規約と linter 設定に合わせ、その場所で使われていないものを持ち込まない。`any` と lint 抑制の禁止、外部入力の境界での parse は、既存のコードがそうなっていなくても守る。
 

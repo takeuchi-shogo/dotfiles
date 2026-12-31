@@ -37,7 +37,7 @@ Codex CLI の深い推論能力を活用してコードレビューをするエ�
 - **S 規模タスク**: Review Gate として起動（Spec/Plan Gate は skip）
 - **M 規模タスク**: Review Gate として起動（Spec/Plan Gate は codex-plan-reviewer）
 - **L 規模タスク**: Review Gate として起動（Spec/Plan Gate は codex-plan-reviewer）
-- **セキュリティ/API/DB 変更時**: adversarial-review も並列起動を推奨
+- **セキュリティ/API/DB 変更時**: `security-reviewer` も並列起動を推奨
 
 ## Workflow
 

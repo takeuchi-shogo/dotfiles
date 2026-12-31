@@ -7,7 +7,7 @@ description: >
   Triggers: '型設計', 'illegal states', 'branded type', 'discriminated union', 'as キャスト', '型ガード',
   'NonEmpty', 'TypeScript best practices', 'pstack typescript'.
   Do NOT use for: tsconfig・lint・レイヤー構成 (rules/typescript.md が扱う)、strict 化や TS のバージョン更新の手順
-  (microsoft の typescript plugin)。
+  (microsoft の typescript plugin)、React の性能 (use react-best-practices)。
 origin: external
 ---
 

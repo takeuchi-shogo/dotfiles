@@ -13,7 +13,7 @@ last_reviewed: 2026-12-06
 - `/improve` の Step 5 陳腐化チェック（自動）
 - モデルアップグレード後の初回セッション（手動推奨）
 - CLAUDE.md が 150 行を超えた場合（check-claudemd-lines.sh で自動検知）
-- **MEMORY.md が 200 行または索引エントリ 50 件を超えた場合**（2026-04-11 追加。検知は手動（`wc -l` で MEMORY.md の行数を見る）。将来的に `check-memory-lines.sh` として自動化候補）
+- **MEMORY.md が 200 行または索引エントリ 50 件を超えた場合**（2026-04-11 追加。検知は手動（行数は `wc -l MEMORY.md`、索引エントリは `grep -c '^- ' MEMORY.md`）。将来的に `check-memory-lines.sh` として自動化候補）
 - **lessons-learned.md が 50 エントリを超えた場合**（improve-policy.md の容量管理に準拠、検知は `/improve` Garden フェーズで手動確認）
 
 ## スキャン対象と問い
