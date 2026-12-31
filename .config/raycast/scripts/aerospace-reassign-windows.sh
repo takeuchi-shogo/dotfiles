@@ -30,11 +30,15 @@ move_app() {
     done
 }
 
-if [ "$(aerospace list-monitors | wc -l)" -le 1 ]; then
-    # 内蔵画面だけのときは分割すると狭いので、1 枚ずつ別のワークスペースに分ける。
+monitors=$(aerospace list-monitors --format '%{monitor-name}')
+if [ "$(wc -l <<<"$monitors")" -le 1 ]; then
+    # 内蔵画面だけのときは分割すると狭いので、Orca を Dia と別のワークスペースに分ける。
     move_to_workspace com.stablyai.orca R
-    move_to_workspace dev.zed.Zed Z
 else
+    # DELL は縦置きなので、Zed を Brave と同じワークスペースに入れて上下に並べる。
+    if grep -qi dell <<<"$monitors"; then
+        move_to_workspace dev.zed.Zed B
+    fi
     move_app com.stablyai.orca left
     move_app com.brave.Browser up
     # 割り当てただけでは裏に隠れたままなので、一度切り替えて各モニターに表示する。

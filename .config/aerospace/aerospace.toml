@@ -140,7 +140,7 @@ alt-n = 'workspace N'
 alt-o = 'workspace O'
 alt-p = 'workspace P'
 alt-q = 'workspace Q'
-# Orca と Zed はモニターの台数で置き場所が変わるので、ワークスペースではなくウィンドウを指定する
+# Orca と Zed はつながっているモニターで置き場所が変わるので、ワークスペースではなくウィンドウを指定する
 alt-r = '''exec-and-forget aerospace focus --window-id "$(aerospace list-windows --monitor all --app-bundle-id com.stablyai.orca --format '%{window-id}' | head -1)"'''
 alt-s = 'workspace S'
 alt-t = 'workspace T'
@@ -182,7 +182,7 @@ alt-shift-v = 'move-node-to-workspace V'
 alt-shift-w = 'move-node-to-workspace W'
 alt-shift-x = 'move-node-to-workspace X'
 alt-shift-y = 'move-node-to-workspace Y'
-alt-shift-z = 'move-node-to-workspace B'
+alt-shift-z = 'move-node-to-workspace Z'
 
 # See: https://nikitabobko.github.io/AeroSpace/commands#workspace-back-and-forth
 alt-tab = 'workspace-back-and-forth'
@@ -227,10 +227,11 @@ alt-shift-l = ['join-with right', 'mode main']
 
 # チャットとメモは内蔵ディスプレイに固定し、外部モニターを作業用に空ける。
 # 'built-in' などはモニター名への部分一致。つながっていないモニターの指定は無視される。
-# 複数並べると、先に書いたものから順に探す。AW2725D だけのときは A と B を同じ画面に置き、切り替えて使う。固定したワークスペースには Alt+Shift+Tab が効かない
+# 複数並べると、先に書いたものから順に探す。AW2725D だけのときは A、B、Z、4 を同じ画面に置き、切り替えて使う。固定したワークスペースには Alt+Shift+Tab が効かない
 [workspace-to-monitor-force-assignment]
 A = ['BenQ', 'AW2725D'] # 横置き: Orca と Dia を左右に並べる
-B = ['DELL', 'AW2725D'] # DELL は縦置き: Brave と Zed を上下に並べる
+B = ['DELL', 'AW2725D'] # Brave。DELL は縦置きなので、aerospace-reassign-windows.sh が Zed も移して上下に並べる
+Z = 'AW2725D' # Zed
 4 = 'AW2725D' # cmux
 S = 'built-in'
 D = 'built-in'
@@ -297,7 +298,7 @@ run = 'move-node-to-workspace M'
 
 [[on-window-detected]]
 if.app-id = 'dev.zed.Zed'
-run = ['move-node-to-workspace B', 'layout v_tiles']
+run = ['move-node-to-workspace Z', 'layout accordion']
 
 [[on-window-detected]]
 if.app-id = 'com.anthropic.claudefordesktop'
