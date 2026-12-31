@@ -2,7 +2,7 @@
 """Environment bootstrap — inject system snapshot at session start.
 
 Triggered by: hooks.SessionStart
-Input: stdin passthrough
+Input: stdin (ignored)
 Output: stdout with [Environment Snapshot] block (additionalContext)
 
 Meta-Harness (Lee+ 2026): TerminalBench-2 best harness's core was
@@ -273,14 +273,13 @@ def build_snapshot() -> str:
 
 
 def main() -> None:
-    data = sys.stdin.read()
+    sys.stdin.read()
     try:
         snapshot = build_snapshot()
         sys.stdout.write(snapshot + "\n")
     except Exception:
         # Silent failure — don't block session start
         pass
-    sys.stdout.write(data)
 
 
 if __name__ == "__main__":

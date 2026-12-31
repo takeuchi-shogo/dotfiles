@@ -3,7 +3,7 @@
 
 Triggered by: hooks.PostToolUse (Agent)
 Input: JSON with tool_name, tool_input, tool_response on stdin
-Output: passthrough (no warnings; best-effort logger)
+Output: none (no warnings; best-effort logger)
 
 Part of Routing Observability Wave 1:
   docs/plans/2026-04-11-routing-observability-closed-loop.md

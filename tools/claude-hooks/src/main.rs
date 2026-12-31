@@ -11,10 +11,7 @@ fn main() {
     let raw = io::read_stdin();
     let data: serde_json::Value = match serde_json::from_str(&raw) {
         Ok(v) => v,
-        Err(_) => {
-            print!("{}", raw);
-            return;
-        }
+        Err(_) => return,
     };
 
     let args: Vec<String> = std::env::args().collect();
@@ -32,13 +29,11 @@ fn main() {
         "user-prompt" => user_prompt::run(&raw, &data),
         _ => {
             eprintln!("[claude-hooks] unknown subcommand: {}", subcmd);
-            print!("{}", raw);
             Ok(())
         }
     };
 
     if let Err(e) = result {
         eprintln!("[claude-hooks] error: {}", e);
-        print!("{}", raw);
     }
 }

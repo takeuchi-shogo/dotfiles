@@ -2,8 +2,8 @@
 """AutoEvolve session learner — flushes session events to persistent storage.
 
 Triggered by: hooks.Stop / hooks.SessionEnd
-Input: stdin passthrough
-Output: stdout passthrough
+Input: stdin (ignored)
+Output: none
 """
 
 from __future__ import annotations
@@ -687,12 +687,11 @@ def process_session(cwd: str | None = None) -> None:
 
 def main() -> None:
     logger = logging.getLogger("autoevolve")
-    data = sys.stdin.read()
+    sys.stdin.read()
     try:
         process_session(cwd=os.getcwd())
     except Exception as e:
         logger.error("session-learner error: %s", e)
-    sys.stdout.write(data)
 
 
 if __name__ == "__main__":

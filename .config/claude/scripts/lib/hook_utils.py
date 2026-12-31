@@ -23,8 +23,10 @@ def load_hook_input() -> dict[str, Any]:
 
 
 def output_passthrough(data: dict) -> None:
-    """Pass through hook input unchanged."""
-    json.dump(data, sys.stdout)
+    """Allow without output: Claude Code reads empty stdout + exit 0 as "no decision".
+
+    Echoing the input back only bloats the transcript.
+    """
 
 
 def output_context(event_name: str, context: str) -> None:

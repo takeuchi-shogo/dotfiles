@@ -6,8 +6,8 @@ AlphaLab の Supervisor が「エラーレートスパイク時にドメイン�
 5分ウィンドウで同系統エラーが3回以上発生した場合に警告を出力する。
 
 Triggered by: PostToolUse (matcher: Bash)
-Input: stdin (hook JSON passthrough)
-Output: stdout (passthrough), stderr (warnings)
+Input: stdin (hook JSON)
+Output: stderr (warnings)
 """
 
 from __future__ import annotations
@@ -82,9 +82,7 @@ def prune_old_errors(errors: list[dict], now: float) -> list[dict]:
 
 
 def main() -> None:
-    # stdin パススルー
     data = sys.stdin.read()
-    sys.stdout.write(data)
 
     try:
         hook_input = json.loads(data) if data.strip() else {}

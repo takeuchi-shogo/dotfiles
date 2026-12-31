@@ -632,7 +632,7 @@ function loadBoundaries() {
 	}
 }
 
-// Read stdin and pass through
+// Read stdin (session_id is used below)
 let data = "";
 process.stdin.on("data", (chunk) => {
 	data += chunk;
@@ -675,5 +675,4 @@ process.stdin.on("end", () => {
 	suggestTestBaseline();
 	runBaselineCheck();
 	loadBoundaries();
-	process.stdout.write(data);
 });
