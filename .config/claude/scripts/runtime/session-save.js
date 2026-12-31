@@ -35,16 +35,12 @@ function saveState() {
 	process.stderr.write("[Session] State saved.\n");
 }
 
-// Read stdin (required by hook protocol) and pass through
-let data = "";
-process.stdin.on("data", (chunk) => {
-	data += chunk;
-});
+// Drain stdin (required by hook protocol)
+process.stdin.resume();
 process.stdin.on("end", () => {
 	try {
 		saveState();
 	} catch (e) {
 		process.stderr.write(`[Session] Save failed: ${e.message}\n`);
 	}
-	process.stdout.write(data);
 });

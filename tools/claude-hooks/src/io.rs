@@ -7,9 +7,9 @@ pub fn read_stdin() -> String {
     buf
 }
 
-pub fn passthrough(raw: &str) {
-    print!("{}", raw);
-}
+/// Allow without output: Claude Code reads empty stdout + exit 0 as "no decision".
+/// Echoing the input back only bloats the transcript.
+pub fn passthrough(_raw: &str) {}
 
 pub fn context(event_name: &str, msg: &str) {
     let output = serde_json::json!({

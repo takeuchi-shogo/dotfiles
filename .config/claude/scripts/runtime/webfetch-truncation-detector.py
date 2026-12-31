@@ -6,12 +6,12 @@ trusted_domains 外で出力が極端に短い場合 (要約された可能性) 
 
 Triggered by: PostToolUse (matcher: WebFetch)
 Input: stdin JSON {tool_name, tool_input.{url,prompt}, tool_response or tool_output}
-Output: stdout に hook input を passthrough。
+Output: 通常は stdout に何も出さない。
         webfetch_truncation_suspect event を friction-events.jsonl に追記。
 
 Threshold:
 - 出力長 < SHORT_OUTPUT_THRESHOLD かつ trusted 外 → suspect
-- ZeroDivision / 取得失敗等は graceful degradation (passthrough 維持)
+- ZeroDivision / 取得失敗等は graceful degradation (何も出さず許可)
 
 Known limitation (false-negative):
 本 hook は出力長のみで判定するため、入力 100k chars 上限で truncate されたが

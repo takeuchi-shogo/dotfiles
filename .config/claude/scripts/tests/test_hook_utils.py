@@ -109,5 +109,4 @@ def test_real_hook_survives_missing_keys_payload(monkeypatch, capsys):
 
     run_hook("plan-implement-bridge", pib.main, fail_closed=False)
 
-    out = capsys.readouterr().out
-    assert json.loads(out) == {"tool_name": "Edit"}  # output_passthrough(data)
+    assert capsys.readouterr().out == ""  # output_passthrough prints nothing
