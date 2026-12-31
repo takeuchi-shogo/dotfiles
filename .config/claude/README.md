@@ -63,7 +63,7 @@ graph TB
             AG_EVOLVE["AutoEvolve<br><small>autoevolve-core</small>"]
         end
 
-        PLUGINS["Plugins (20)<br><small>superpowers, pr-review-toolkit, etc.</small>"]
+        PLUGINS["Plugins<br><small>superpowers, frontend-design, etc.</small>"]
     end
 
     subgraph external["External CLI Tools"]
@@ -638,26 +638,21 @@ flowchart TB
 | `/spike` | Worktree 隔離プロトタイプ検証 | M |
 | `/security-review` | OWASP Top 10 セキュリティレビュー | M |
 | `/checkpoint` | セッション状態の手動チェックポイント | S |
-| `/memory-status` | メモリシステム状態サマリー | S |
 | `/absorb` | 外部記事・論文の知見統合 | M-L |
-| `/profile-drip` | プロファイル 1日1問漸進構築 | S |
 
 ---
 
-## Plugins (20個)
+## Plugins
 
 | プラグイン | 提供元 | 機能 |
 |-----------|--------|------|
 | `superpowers` | claude-plugins-official | worktree, 並列エージェント, TDD 等のワークフロー |
-| `pr-review-toolkit` | claude-code-plugins | PR レビュー用の専門エージェント群 |
 | `frontend-design` | claude-code-plugins | 高品質 UI デザイン生成 |
 | `code-simplifier` | claude-plugins-official | コードの簡素化・リファクタリング |
-| `code-modernization` | claude-plugins-official | レガシーコード近代化（評価・計画・実装・挙動証明） |
 | `skill-creator` | claude-plugins-official | スキル作成パイプライン |
 | `playground` | claude-plugins-official | インタラクティブ HTML プレイグラウンド |
 | `claude-md-management` | claude-plugins-official | CLAUDE.md 管理 |
 | `ralph-loop` | claude-plugins-official | Ralph Loop（反復自律実行） |
-| `codex` | openai-codex | Codex 連携 plugin |
 | `obsidian` | obsidian-skills | Obsidian 連携 skill 群 |
 | `mattpocock-skills` | mattpocock | TDD/triage/prototype 等の skill 群 |
 | `warp` | claude-code-warp | Warp 連携 |

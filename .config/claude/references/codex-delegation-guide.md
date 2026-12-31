@@ -48,7 +48,6 @@ last_reviewed: 2026-12-31
 - **セキュリティ分析**: `codex exec --skip-git-repo-check -m gpt-6.3-astra --sandbox read-only --config model_reasoning_effort="xhigh" "..." </dev/null`
 - **分析・レビュー (対話ラリー)**: cmux Worker — `scripts/runtime/launch-worker.sh --model codex --task "..."`
 - **コードレビュー**: `codex-reviewer` エージェント（read-only、他レビューアーと並列起動）
-- **手動レビュー**: `/codex:review` または `/codex:adversarial-review` スキル（公式プラグイン）
 - **直接呼び出し**: `codex exec --skip-git-repo-check -m gpt-6.3-astra --sandbox read-only "..." </dev/null 2>/dev/null`
 - **レビュー/セキュリティは必ず xhigh**: `--config model_reasoning_effort="xhigh"` を明示する。`-p <profile>` は使わない（後述）
 
