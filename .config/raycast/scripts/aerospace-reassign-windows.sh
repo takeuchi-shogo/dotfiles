@@ -46,9 +46,8 @@ else
     aerospace workspace A
 fi
 
-if [ -n "$focused_window" ]; then
-    aerospace focus --window-id "$focused_window"
-else
+# 並べ直しているあいだに元のウィンドウが閉じることがあるので、戻れなければワークスペースだけ戻す。
+if [ -z "$focused_window" ] || ! aerospace focus --window-id "$focused_window"; then
     aerospace workspace "$original"
 fi
 echo "全ウィンドウを定位置へ戻した"
