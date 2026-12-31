@@ -235,10 +235,10 @@ alt-shift-l = ['join-with right', 'mode main']
 
 # チャットとメモは内蔵ディスプレイに固定し、外部モニターを作業用に空ける。
 # 'built-in' などはモニター名への部分一致。つながっていないモニターの指定は無視される。
-# 複数並べると、先に書いたものから順に探す。AW2725D だけのときは A、B、Z、4 を同じ画面に置き、切り替えて使う。固定したワークスペースには Alt+Shift+Tab が効かない
+# 複数並べると、先に書いたものから順に探す。AW2725D だけのときは A、Z、4 を同じ画面に置き、切り替えて使う。固定したワークスペースには Alt+Shift+Tab が効かない
 [workspace-to-monitor-force-assignment]
 A = ['BenQ', 'AW2725D'] # 横置き: Orca と Dia を左右に並べる
-B = ['DELL', 'AW2725D'] # Brave。DELL は縦置きなので、aerospace-reassign-windows.sh が Zed も移して上下に並べる
+B = ['DELL', 'built-in'] # Brave。DELL がなければ内蔵に出す。DELL は縦置きなので、aerospace-reassign-windows.sh が Zed も移して上下に並べる
 Z = 'AW2725D' # Zed
 4 = 'AW2725D' # cmux
 S = 'built-in'
