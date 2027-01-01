@@ -48,8 +48,8 @@ OpenAI の frontend blog と公開 `frontend-skill` を、Codex で再利用し�
 ## Codex Settings Rule
 
 - Codex の通常設定に反映する場合は、長い prompt 本文を `AGENTS.md` に貼らない。
-- runtime guidance は `.codex/AGENTS.md` に短い routing rule として残す。
-- reasoning の既定切替は `.codex/config.toml` の `profiles.frontend` に寄せる。
+- runtime guidance は `.codex/AGENTS.md` の生成元 `.config/claude/templates/claude-md/codex.md` に短い routing rule として残し、`task build-claude` で作り直す。
+- reasoning は起動時に `--config model_reasoning_effort="medium"` で指定する。
 - 詳細な frontend 制約、intake、handoff prompt はこの skill の `references/templates.md` と `frontend-skill` に残す。
 - OpenAI 公式記事やモデル guidance を再確認する場合は global `openai-docs` skill と OpenAI docs MCP を使う。
 

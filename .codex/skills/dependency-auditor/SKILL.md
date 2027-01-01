@@ -142,4 +142,4 @@ pip-audit --format json
 
 - コード品質レビュー → built-in subagent へ並列委譲
 - セキュリティ深掘り → `codex exec --sandbox read-only --config model_reasoning_effort="xhigh"`
-  (`.codex/AGENTS.md:105`)。subagent は親の sandbox と effort を継承するため、この経路の代わりにならない
+  (`.codex/AGENTS.md` の「セキュリティ分析」)。subagent は親の sandbox と effort を継承するため、この経路の代わりにならない

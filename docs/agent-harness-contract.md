@@ -107,7 +107,7 @@ OpenDev paper (arxiv 2603.05344) に基づくアーキテクチャ境界:
 
 ### GitHub Actions 上の Claude は別 trust domain
 
-`agent-triage.yml` / `agent-quality.yml` で `claude -p` として走る Claude は、ローカルの harness guard（`~/.claude/settings.json` の deny ルール・PreToolUse/PostToolUse hooks・completion-gate）の**保護下にない**。Actions の checkout は sparse（`.github/agent-config` + `CLAUDE.md` のみ）で `settings.json` も `scripts/` も load されず、これらの hook は発火しない。
+`agent-triage.yml` / `agent-quality.yml` で `claude -p` として走る Claude は、ローカルの harness guard（`~/.claude/settings.json` の deny ルール・PreToolUse/PostToolUse hooks・completion-gate）の**保護下にない**。checkout されるのは、triage ではルート直下の全ファイルと `.github/agent-config`、quality ではリポジトリ全体。どちらも `~/.claude/` は無いので、これらの hook は発火しない。
 
 Actions 上の Claude の guard は workflow YAML 側だけにある:
 

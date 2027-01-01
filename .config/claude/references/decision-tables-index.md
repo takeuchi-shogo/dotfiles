@@ -34,7 +34,7 @@ dotfiles 内に散在する決定表 (decision tables) を 1 ページから一�
 
 | 決定 | 表の場所 | 概要 |
 |---|---|---|
-| タスク規模 S/M/L | `.config/claude/CLAUDE.md` の「ワークフロー」表 | 各規模の必須段階 |
+| タスク規模 S/M/L | dotfiles 直下の `CLAUDE.md` の「ワークフロー」表 | 各規模の必須段階 |
 | /rpi vs /spike | `.config/claude/skills/*/SKILL.md` description 群 | 仕様確定度 × 規模 |
 | 深度レベル (Minimal/Standard/Comprehensive) | [`references/workflow-guide.md`](workflow-guide.md) | 調査深度の判定 |
 | stage transition | [`references/stage-transition-rules.md`](stage-transition-rules.md) | 各 phase の完了条件 |

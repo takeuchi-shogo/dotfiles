@@ -79,7 +79,7 @@ codex execpolicy check --pretty \
 
 1. `.codex/rules/default.rules` を更新する
 2. `codex execpolicy check` で representative command を確認する
-3. `.codex/AGENTS.md` と必要な contract/playbook を更新する
+3. `.config/claude/templates/claude-md/codex.md`（`.codex/AGENTS.md` の生成元。変更後に `task build-claude`）と必要な contract/playbook を更新する
 4. `task validate-configs`
 5. `task validate-symlinks`
 6. docs を変えたら `task validate-readmes`

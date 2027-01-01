@@ -12,7 +12,7 @@ Plan 承認後、低リスクな変更を確認なしで実行するための判
 ### Auto-Accept（確認不要）
 
 以下の **すべて** を満たす変更:
-- 変更対象が `docs/`, `tests/`, `*.md`（CLAUDE.md を除く）のみ
+- 変更対象が `docs/`, `tests/`, `*.md`（CLAUDE.md、AGENTS.md、`templates/claude-md/` を除く）のみ
 - 単一ファイルの変更
 - 既存の動作を変更しない（追加のみ）
 - Plan で明示的に承認済みのスコープ内
@@ -28,7 +28,7 @@ Plan 承認後、低リスクな変更を確認なしで実行するための判
 ### Never Auto-Accept（常に確認必須）
 
 - `settings.json`, `settings.local.json` の変更
-- `CLAUDE.md` の変更
+- `CLAUDE.md`, `AGENTS.md` と、その生成元 `templates/claude-md/` の変更
 - セキュリティ関連ファイル（`*policy*`, `*security*`）
 - `rm`, `git push`, `git reset` 等の破壊的操作
 - 本番環境への影響がある変更

@@ -42,7 +42,8 @@ def _snapshot_harness_status() -> list[str]:
     """Get current uncommitted file paths via git diff."""
     try:
         result = subprocess.run(
-            ["git", "diff", "--name-only", "HEAD"],
+            # gate 側 (lib/harness_review_flag.py) と同じ数え方にする
+            ["git", "diff", "--name-only", "--no-renames", "HEAD"],
             capture_output=True,
             text=True,
             timeout=5,

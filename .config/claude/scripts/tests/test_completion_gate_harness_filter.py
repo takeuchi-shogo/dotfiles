@@ -98,6 +98,35 @@ def test_preexisting_changes_excluded_but_new_ones_kept(tmp_path, monkeypatch):
     assert "CLAUDE.md" in mod._get_changed_harness_files()
 
 
+def test_rename_before_session_start_is_excluded(tmp_path, monkeypatch):
+    """前提: AGENTS.md の改名が、セッション開始前から未 commit で残っている。
+    検証: harness-snapshot.py の記録を差し引くと、改名元の AGENTS.md も対象に残らない。
+    """
+    repo = tmp_path / "repo"
+    repo.mkdir()
+    (repo / "AGENTS.md").write_text("rules\n" * 20)
+    ident = ["-c", "user.name=t", "-c", "user.email=t@example.com"]
+    for args in (
+        ["init", "-q"],
+        ["add", "."],
+        [*ident, "commit", "-qm", "init"],
+        ["mv", "AGENTS.md", "AGENTS.md.example"],
+    ):
+        subprocess.run(["git", *args], cwd=repo, check=True, capture_output=True)
+    monkeypatch.chdir(repo)
+    monkeypatch.setenv("HOME", str(tmp_path))
+    snapshot = SPEC.parent.parent / "runtime" / "harness-snapshot.py"
+    subprocess.run(
+        [sys.executable, str(snapshot)],
+        input=json.dumps({"session_id": "sid-1"}),
+        text=True,
+        check=True,
+    )
+    mod = _load()
+    assert mod._get_changed_harness_files() == ["AGENTS.md"]
+    assert mod._get_changed_harness_files("sid-1") == []
+
+
 def _run_main(mod, monkeypatch, payload, seen):
     """main() を stdin payload つきで走らせ、gate に届いた session_id を捕まえる。"""
 

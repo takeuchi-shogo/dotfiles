@@ -82,7 +82,7 @@
 - `task validate-configs`
 - `task validate-readmes`
 - `task validate-symlinks`
-- `task symlink`
+- `task nix:switch PROFILE=<private|work>`
 - `task restart-wm`
 - その他、対象固有の確認コマンド
 
@@ -132,12 +132,12 @@
 - 外部ネットワーク依存の導入
 - OS 状態を大きく変えるコマンド
 
-## Recommended Profiles
+## 推論の強さ
 
-- 軽い修正: `codex --profile fast`
-- UI 実装・frontend 生成: `codex --profile frontend`
-- レビューや整理: `codex --profile review`
-- 調査や比較: `codex --profile research`
+`--profile` は使わず、起動時に指定する。理由: `.config/claude/rules/codex-delegation.md`
+
+- 軽い修正、UI 実装: `codex --config model_reasoning_effort="medium"`
+- レビュー、調査: `codex --config model_reasoning_effort="xhigh"`
 
 ## Reusable Skills
 

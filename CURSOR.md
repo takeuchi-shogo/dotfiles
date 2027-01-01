@@ -13,16 +13,14 @@
 Karpathy が X で指摘した LLM failure モードに対抗する 4 原則 (Think Before Coding / Simplicity First / Surgical Changes / Goal-Driven Execution) は以下に配置されている:
 
 - **Cursor**: `.cursor/rules/global.mdc` の「Karpathy 4 原則」セクション
-- **Claude Code (プロジェクト)**: `CLAUDE.md` の「1-4」節
-- **Claude Code (グローバル)**: `~/.claude/CLAUDE.md` の Core Principles (同等概念を含む)
-- **Codex**: `AGENTS.md` / `.codex/AGENTS.md` から `CLAUDE.md` を参照
+- **Claude Code / Codex**: 共通テンプレート `.config/claude/templates/claude-md/shared.md`。ここから `~/.claude/CLAUDE.md` と `~/.codex/AGENTS.md` を生成する
 
-4 原則の本体更新は `CLAUDE.md` と `.cursor/rules/global.mdc` の両方を同期すること。
+4 原則の本体更新は `shared.md` と `.cursor/rules/global.mdc` の両方を同期すること。
 
 ## 別のプロジェクトで同じガイドラインを使う
 
 - **Cursor 推奨**: `.cursor/rules/global.mdc` を対象プロジェクトの `.cursor/rules/` にコピーまたは merge する
-- **他ツール**: root の `CLAUDE.md` をコピー (または既存 instruction に merge)
+- **他ツール**: `shared.md` をコピー (または既存 instruction に merge)
 
 ## Claude Code vs Cursor
 
@@ -33,6 +31,5 @@ Karpathy が X で指摘した LLM failure モードに対抗する 4 原則 (Th
 
 Karpathy 4 原則を修正するときは以下を同期する:
 
-1. `CLAUDE.md` (プロジェクト直下)
+1. `.config/claude/templates/claude-md/shared.md`（変更後に `task build-claude`）
 2. `.cursor/rules/global.mdc` の「Karpathy 4 原則」セクション
-3. `AGENTS.md` / `.codex/AGENTS.md` のポインタが正しい参照を維持しているか確認

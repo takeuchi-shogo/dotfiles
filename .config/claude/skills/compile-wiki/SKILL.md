@@ -301,7 +301,7 @@ wiki の知見を schema 層（CLAUDE.md / references/）に昇格させる。�
 
 | 知見の種類 | 昇格先 | 例 |
 |-----------|--------|-----|
-| 行動ルール・禁止事項 | `CLAUDE.md` の core_principles | 「テストモック禁止」→ core_principles に追記 |
+| 行動ルール・禁止事項 | `.config/claude/templates/claude-md/principles.md` の core_principles（変更後に、同じ作業ツリーで `task build-claude`） | 「テストモック禁止」→ core_principles に追記 |
 | 参照用ガイドライン | `references/{topic}.md` | レビューチェックリスト → references/review-checklists/ |
 | ワークフロー改善 | 関連スキルの SKILL.md | Filing loop 改善 → compile-wiki/SKILL.md |
 

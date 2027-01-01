@@ -32,6 +32,8 @@ HARNESS_PATH_MARKERS = [
     "scripts/runtime/",
     "claude/settings",
     "CLAUDE.md",
+    "templates/claude-md/",
+    "scripts/lifecycle/build-claude.sh",
     "/agents/",
     "scripts/lib/harness_review_flag.py",
 ]
@@ -55,14 +57,16 @@ NUL = chr(0)
 
 
 def _has_marker(path: str) -> bool:
-    return any(m in path for m in HARNESS_PATH_MARKERS)
+    return Path(path).name == "AGENTS.md" or any(
+        m in path for m in HARNESS_PATH_MARKERS
+    )
 
 
 def get_changed_harness_files() -> list[str]:
     """Get uncommitted (tracked) harness file changes. [] if git fails."""
     try:
         result = subprocess.run(
-            ["git", "diff", "--name-only", "-z", "HEAD"],
+            ["git", "diff", "--name-only", "--no-renames", "-z", "HEAD"],
             capture_output=True,
             timeout=5,
         )

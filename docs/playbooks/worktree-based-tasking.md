@@ -51,8 +51,7 @@ global settings で以下の git コマンドは allow から外れているた�
 ## Minimum Validation
 
 - `task validate-configs`
-- `task validate-symlinks`
-- 必要なら `task symlink`
+- symlink を変えたら、マージ後に main workspace で `task nix:switch PROFILE=<private|work>` と `task validate-symlinks`（どちらも `~/dotfiles` 側を見るので、worktree の変更は検証できない）
 
 ## Cleanup
 

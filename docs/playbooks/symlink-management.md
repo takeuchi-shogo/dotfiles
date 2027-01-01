@@ -4,32 +4,31 @@
 
 ## Purpose
 
-home 側へ公開する managed symlink を変更するときの playbook。symlink の追加・除外パターン更新・個別公開先 (`~/.claude/` / `~/.codex/` / project-local skill) の運用を一元化する。
+home 側へ公開する managed symlink を変更するときの playbook。symlink の追加・個別公開先 (`~/.claude/` / `~/.codex/` / project-local skill) の運用を一元化する。
 
 ## Read First
 
 - `AGENTS.md`
 - `Taskfile.yml`
-- `.bin/symlink.sh`
+- `nix/home/default.nix`
 - `.bin/validate_symlinks.sh`
 
 ## Typical Scope
 
 - 新しい managed file / directory の追加
-- 除外パターンの更新
 - `~/.claude/` と `~/.codex/` への個別公開
 - project-local skill の公開対象更新
 
 ## Standard Steps
 
-1. 追加したい path が generic symlink か custom symlink かを決める
-2. exclude pattern が必要か確認する
-3. `.bin/symlink.sh` と `.bin/validate_symlinks.sh` をセットで更新する
+1. directory 単位で張るか、file 単位で張るかを決める（実行時に生成されるファイルが同居する directory は file 単位）
+2. アプリが自分で書き換えるファイルは対象にしない
+3. `nix/home/default.nix` と `.bin/validate_symlinks.sh` をセットで更新する
 4. home 側へ不要 artifact を漏らさないか確認する
 
 ## Minimum Validation
 
-- `task symlink`
+- `task nix:switch PROFILE=<private|work>`（sudo が要る）
 - `task validate-symlinks`
 
 ## Watchouts

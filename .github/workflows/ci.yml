@@ -67,6 +67,9 @@ jobs:
       - name: Validate configs
         run: .bin/validate_configs.sh
 
+      - name: Check generated agent instructions
+        run: bash .config/claude/scripts/lifecycle/build-claude.sh --check
+
       - name: Validate readmes
         run: .bin/validate_readmes.sh
 

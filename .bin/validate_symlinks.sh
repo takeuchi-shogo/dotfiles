@@ -61,7 +61,6 @@ managed_links = [
     (home / ".zshrc", root / ".zshrc", ".zshrc"),
 
     # B2.3: root config files at ~
-    (home / "AGENTS.md", root / "AGENTS.md", "AGENTS.md"),
     (home / "Brewfile", root / "Brewfile", "Brewfile"),
     (home / "lefthook.yml", root / "lefthook.yml", "lefthook.yml"),
     (home / "llms.txt", root / "llms.txt", "llms.txt"),
@@ -109,6 +108,11 @@ for link_path, target_path, label in managed_links:
         continue
     if link_path.resolve() != target_path.resolve():
         errors.append(f"wrong target  {label}: {link_path} -> {link_path.resolve()} (expected {target_path})")
+
+# 廃止したリンク。残っていると、CLAUDE.md の無い他プロジェクトの Claude がこのリポジトリ専用の指示を読む
+retired = home / "AGENTS.md"
+if retired.is_symlink() and retired.resolve() == (root / "AGENTS.md").resolve():
+    errors.append(f"retired symlink  AGENTS.md: {retired} (run: task nix:switch PROFILE=<private|work>)")
 
 if errors:
     for error in errors:

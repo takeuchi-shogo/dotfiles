@@ -167,8 +167,9 @@ in
     ".zshrc"            = outLink ".zshrc";
     # NOTE: ~/.gitignore は dotfiles 外 (system 由来 real file)、ここでは管理しない
 
-    # Root config files at ~ (4 + Brewfile は macOS 専用ブロック)
-    "AGENTS.md"     = outLink "AGENTS.md";
+    # Root config files at ~ (3 + Brewfile は macOS 専用ブロック)
+    # AGENTS.md は ~ に置かない: Claude Code は上位ディレクトリの AGENTS.md も読むので、
+    # CLAUDE.md の無い他プロジェクトにこのリポジトリ専用の指示が混ざる
     "lefthook.yml"  = outLink "lefthook.yml";
     "llms.txt"      = outLink "llms.txt";
     "ruff.toml"     = outLink "ruff.toml";
