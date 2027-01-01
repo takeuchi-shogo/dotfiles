@@ -183,7 +183,7 @@ ADR-0008 の compound / molecule / atom レイヤリングに対応した静的�
 
 - 依頼文を通常のユーザー依頼に近づける（skill 名をヒントにしない）
 - without_skill arm で、プロンプト側の skill 名ヒントによる baseline の有利化を防ぐ
-- Competing Pair Analysis / Full Trigger Conflict Scan など、モデルの skill 選択を測る経路では、skill 名を入れないことが直接効く
+- Competing Pair Analysis など、モデルの skill 選択を測る経路では、skill 名を入れないことが直接効く
 
 各スキルのプロンプトを `.skill-eval/{skill-name}/evals/evals.json` に保存する。
 
@@ -294,7 +294,7 @@ iteration 内のすべての `eval-*` サブディレクトリに対して実行
 
 1. **判定基準の弱体化** — `expected_output`（grader）が、失敗を通すために緩められていないか
 2. **テスト細部の写し込み** — eval ケース固有の細部が SKILL.md にコピーされていないか（弱い skill を良く見せる過適合）
-3. **一貫性** — 同じ eval をさらに 3 回走らせ、合否が安定しているかを見る。どれかが fail したら失敗修正に戻る
+3. **一貫性** — 同じ eval をさらに 3 回走らせ、合否が安定しているかを見る
 
 出典: [How to use evals to make GitHub Copilot more effective](https://github.blog/ai-and-ml/github-copilot/how-to-use-evals-to-make-github-copilot-more-effective/)
 
