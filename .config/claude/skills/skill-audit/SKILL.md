@@ -170,6 +170,21 @@ ADR-0008 の compound / molecule / atom レイヤリングに対応した静的�
 2. **Borderline** — このスキルとモデルの汎用能力との境目にあるプロンプト
 3. **Domain-depth** — スキルが提供するはずの深い専門知識を要するプロンプト
 
+#### プロンプト作成時の確認
+
+1. **依頼文に skill 名を入れない** — 各 `prompt` に対象 skill の名前や `/skill-name` を書かない。モデルが skill を自力で選べるかを測るため
+2. **実入力を少なくとも 1 つ含める** — 3 つのうち少なくとも 1 つは、過去に結果を直した実入力から作る（繰り返し直していた依頼や、修正前後が残っている入力）
+
+#### `run_eval.sh` との関係（「skill 名を入れない」の効き方）
+
+`scripts/run_eval.sh` の with_skill arm は、`--append-system-prompt` で skill パッケージ（SKILL.md と scripts/ / references/ / assets/）を**強制注入**する。`--skill` フラグは無く、モデルの選択に任せない。
+
+そのため A/B の with_skill 側では、「依頼文に skill 名を入れない」こと自体は **skill の読み込み有無を測らない**。効く範囲は次のとおり:
+
+- 依頼文を通常のユーザー依頼に近づける（skill 名をヒントにしない）
+- without_skill arm で、プロンプト側の skill 名ヒントによる baseline の有利化を防ぐ
+- Competing Pair Analysis / Full Trigger Conflict Scan など、モデルの skill 選択を測る経路では、skill 名を入れないことが直接効く
+
 各スキルのプロンプトを `.skill-eval/{skill-name}/evals/evals.json` に保存する。
 
 `run_eval.sh` はトップレベルの配列として読む (`jq '.[$i]'`)。`{"evals": [...]}` のようなオブジェクトで包むと `Cannot index object with number` で落ちる。
@@ -272,6 +287,16 @@ bash ~/.claude/skills/skill-audit/scripts/compare.sh ".skill-eval/{skill-name}/i
 ```
 
 iteration 内のすべての `eval-*` サブディレクトリに対して実行する。
+
+#### pass 後の確認（過適合チェック）
+
+採点が pass したあと、次を確かめる。1 回の pass は根拠が弱い。
+
+1. **判定基準の弱体化** — `expected_output`（grader）が、失敗を通すために緩められていないか
+2. **テスト細部の写し込み** — eval ケース固有の細部が SKILL.md にコピーされていないか（弱い skill を良く見せる過適合）
+3. **一貫性** — 同じ eval をさらに 3 回走らせ、合否が安定しているかを見る。どれかが fail したら失敗修正に戻る
+
+出典: [How to use evals to make GitHub Copilot more effective](https://github.blog/ai-and-ml/github-copilot/how-to-use-evals-to-make-github-copilot-more-effective/)
 
 ### Step 5: Aggregate results
 
